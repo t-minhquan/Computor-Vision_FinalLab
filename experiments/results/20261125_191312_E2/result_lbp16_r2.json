@@ -1,0 +1,39 @@
+{
+  "config": {
+    "name": "lbp16_r2",
+    "factor": "lbp",
+    "gamma": 0.2,
+    "sigma1": 1.0,
+    "sigma2": 4.0,
+    "points": 16,
+    "radius": 2
+  },
+  "metrics": {
+    "name": "lbp16_r2",
+    "factor": "lbp",
+    "features": 15552,
+    "accuracy": 0.4228571428571429,
+    "macro_f1": 0.3519577065186254,
+    "feature_seconds": 22.520992300007492,
+    "fit_seconds": 603.7190065999894,
+    "predict_seconds": 141.33136009999726
+  },
+  "tiers": {
+    "C1": {
+      "images": 6,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.3333333333333333
+    },
+    "C2": {
+      "images": 297,
+      "accuracy": 0.4276094276094276,
+      "macro_f1": 0.31153507746717063
+    },
+    "C3": {
+      "images": 397,
+      "accuracy": 0.4156171284634761,
+      "macro_f1": 0.3849629373037983
+    }
+  },
+  "predictions_sha256": "835a3934b6788c21f368dddff57ad798f834711266fa5f47db7a51b274ed29d9"
+}

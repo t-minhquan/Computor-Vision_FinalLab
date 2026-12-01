@@ -1,0 +1,39 @@
+\chapter{KẾT QUẢ THỰC NGHIỆM}
+\section{Toàn bộ test: baseline vẫn cao hơn}
+\ReportNote{5W1H: Accuracy/Macro F1 của HOG và LBP trên 7.178 test để so hai pipeline; hai lượt ngày 25/11/2026 trên CPU local; công cụ evaluate của dự án; cropped\_faces, model mốc C=10/RBF/gamma=scale/class\_weight=balanced; không fit trong đánh giá. Nguồn: hai thư mục hog\_eval và fer\_eval trong manifest.}
+\input{tables/overall}
+HOG cao hơn LBP 1,92 điểm phần trăm Accuracy và khoảng 2,88 điểm phần trăm Macro F1. Đây là kết quả trên ảnh test gốc, không thể phủ nhận bằng việc một vài ảnh demo LBP đúng. Ngược lại, kết quả này cũng không chứng minh LBP luôn kém trong mọi điều kiện vì E4 sẽ thay phân bố đầu vào.
+\input{tables/per_class}
+\begin{figure}[htbp]\centering\includegraphics[width=.95\textwidth]{figures/f1.pdf}\caption{F1 từng lớp của hai model mốc trên cùng test.}\ReportNote{Nguồn: hai summary gốc được đối chiếu với results.json.}\end{figure}
+Hai model có F1 cao ở Vui vẻ, trong khi Sợ hãi thấp hơn đáng kể. Số lượng mẫu không phải lời giải thích duy nhất: Ghê tởm có support thấp nhưng F1 HOG không thấp nhất. Cần đọc precision, recall và nhầm lẫn thay vì suy ra chỉ từ độ dài cột phân bố.
+\begin{figure}[htbp]\centering\includegraphics[width=.98\textwidth]{figures/confusion.pdf}\caption{Hai ma trận nhầm lẫn; số trong ô là ảnh, màu là tỷ lệ trong hàng.}\ReportNote{Nguồn: ma trận của hai lượt đánh giá toàn test; thứ tự lớp theo EMOTIONS.}\end{figure}
+Trong HOG, Sợ hãi bị dự đoán thành Buồn bã 206 lần, Buồn bã thành Bình thường 202 lần. Với LBP, Buồn bã thành Bình thường 203 lần và Bình thường thành Buồn bã 176 lần. Các cặp này chỉ ra nơi ranh giới lớp còn khó. Chưa có nhãn pose/ánh sáng để quy tất cả các nhầm lẫn cho một nguyên nhân.
+\section{E2: độ nhạy tham số}
+\ReportNote{5W1H: so chín cấu hình trên 700 validation để khảo sát tham số; E2 ngày 25/11/2026, CPU local; 2.800 train, seed 42, cùng split; fit riêng từng SVM; nguồn metrics.csv và protocol.json E2.}
+\input{tables/e2}
+Gamma 0,5 có Accuracy 45,00\% và Macro F1 37,74\%, cao nhất trong chín cấu hình này. Reference đạt 43,86\% và 36,77\%. Chênh lệch là bằng chứng chọn hướng khảo sát trong một split, không là điểm test cuối của model mới. Không so 45\% validation với 57,84\% test để nói Gamma 0,5 kém hơn: cả dữ liệu train, validation và model fit đều khác.
+\begin{figure}[htbp]\centering\includegraphics[width=.98\textwidth]{figures/intermediate.png}\caption{Chuỗi ảnh trung gian reference được E2 lưu.}\ReportNote{Nguồn: intermediate\_reference.png; DoG hiển thị có dấu, bản LBP biểu diễn bin chứ không phải ảnh màu thật.}\end{figure}
+\section{E3: đóng góp thành phần}
+\ReportNote{5W1H: so bốn biến thể nhằm kiểm tra vai trò thành phần; E3 ngày 25/11/2026, CPU local; cùng split 2.800/700 của E2; full lấy từ reference đã lưu; không có kiểm định thống kê.}
+\input{tables/e3}
+Bỏ DoG làm giảm 7,14 điểm phần trăm Macro F1 so với full; chuyển thành global LBP giảm 14,47 điểm. Kết quả global hỗ trợ việc giữ cấu trúc không gian trong cấu hình này. Tuy nhiên, bỏ toàn bộ chuẩn hóa ánh sáng lại tăng khoảng 0,20 điểm. Điều đó ngăn kết luận rằng mọi bước của chuỗi đều cần thiết và luôn giúp ích.
+
+Không có mâu thuẫn logic giữa ``bỏ DoG kém'' và ``bỏ toàn chuẩn hóa nhỉnh hơn'': pipeline phi tuyến và các bước tương tác; phân bố đặc trưng và gamma SVM cùng thay đổi. Muốn xác định nguyên nhân cần can thiệp có kiểm soát hơn trên nhiều split và điều kiện ánh sáng phù hợp.
+\section{E4: giảm sáng đồng đều}
+\ReportNote{5W1H: đo hai model cố định trên cùng 350 test để tìm điểm gãy; E4 ngày 25/11/2026, CPU local; lấy mẫu phân tầng seed 42, không fit lại, cùng ảnh qua các mức; nguồn metrics.csv/OBSERVATIONS.md E4.}
+\input{tables/e4_dim}
+\begin{figure}[htbp]\centering\includegraphics[width=.95\textwidth]{figures/dim.pdf}\caption{Macro F1 theo trần mean xám; ảnh gốc là tham chiếu riêng.}\ReportNote{Nguồn: E4; trục không biểu diễn độ rọi vật lý.}\end{figure}
+Ở năm cap dương đã thử, LBP cao hơn HOG. Tại cap 5, HOG còn 28,76\% Macro F1, LBP còn 40,23\%; cap 2 còn lần lượt 13,36\% và 22,30\%. Phép thử hỗ trợ nhận xét về độ bền tương đối trước giảm sáng tổng hợp của toàn pipeline LBP hiện tại. Chưa tách được phần đóng góp của chuẩn hóa khỏi đặc trưng LBP.
+\section{E4: black mask và mất thông tin}
+\input{tables/e4_mask}
+\begin{figure}[htbp]\centering\includegraphics[width=.95\textwidth]{figures/mask.pdf}\caption{Macro F1 theo tỷ lệ chiều rộng bị che đen từ trái.}\ReportNote{Nguồn: E4; mask vừa xóa thông tin vừa thêm biên cứng.}\end{figure}
+Tại 25\% che trái, Macro F1 HOG là 45,79\%, LBP là 4,24\%. CSV LBP cho thấy 350/350 ảnh dự đoán sadness; Accuracy 17,43\% bằng tỷ lệ 61 ảnh sadness trong tập con. Đó là sụp đổ phân biệt lớp, không phải model còn nhận diện đúng một phần biểu cảm theo nghĩa tổng quát.
+
+Khi ảnh đen hoàn toàn, hai model dự đoán anger cho mọi ảnh. Accuracy 13,43\% tương ứng 47 ảnh anger trong 350; Macro F1 3,38\% không chứng minh còn thông tin mặt. Vì mọi đầu vào giống nhau, output phản ánh quyết định cố định của model trên một vector, không phải suy luận biểu cảm từ ảnh.
+\begin{figure}[htbp]\centering\includegraphics[height=.62\textheight,keepaspectratio]{figures/failures.png}\caption{Ba ca đúng ở ảnh gốc, sai sau suy giảm tổng hợp.}\ReportNote{Nguồn: artifact failure-examples của E4; không gán nguyên nhân riêng cho DoG chỉ từ ảnh minh họa.}\end{figure}
+\section{Lượt chọn model bổ sung}
+\ReportNote{5W1H: mười cấu hình trên 2.000 validation nhằm tìm ứng viên cải thiện; chạy từ 25/11 18:33 đến 19:39 UTC theo summary; CPU; 8.000 train, seed 42, loại trùng/xung đột trước chia; không dùng test để xếp cấu hình trong lượt này; nguồn fer\_selection\_v1.}
+\input{tables/selection}
+Reference lbp\_C10 đạt Accuracy 47,65\%, Macro F1 44,01\%. Không ứng viên LBP nào đồng thời đạt điều kiện F1 cao hơn và Accuracy không thấp hơn. HOG control đạt 49,95\% và 45,97\%, nhưng không thuộc tập ứng viên thay model LBP theo protocol. Kết luận artifact là giữ model hiện có; không có bằng chứng model ứng dụng đã được thay bằng một bản mới tốt hơn.
+
+FER2013 test đã được xem trong các nghiên cứu trước. Một lượt test sau này không thể được mô tả là holdout chưa từng quan sát. Tách rõ lịch sử này giúp tránh cảm giác quy trình chọn model mới đã xóa toàn bộ nguy cơ thiên lệch phát triển.

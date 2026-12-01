@@ -96,9 +96,10 @@ def main() -> None:
         help="Use already cropped faces (e.g. FER2013); skip Haar detection during training.",
     )
     args = parser.parse_args()
-    output = args.output or (
-        BASELINE_MODEL_PATH if args.feature_type == "hog" else DEFAULT_MODEL_PATH
-    )
+    default = BASELINE_MODEL_PATH if args.feature_type == "hog" else DEFAULT_MODEL_PATH
+    if args.feature_type in {"lbp_gamma05", "lbp_raw"}:
+        default = DEFAULT_MODEL_PATH.with_name(f"fer_{args.feature_type}.joblib")
+    output = args.output or default
     try:
         print(
             json.dumps(

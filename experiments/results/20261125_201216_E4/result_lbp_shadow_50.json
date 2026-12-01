@@ -1,0 +1,23 @@
+{
+  "model": "lbp",
+  "condition": {
+    "name": "shadow_50",
+    "family": "left_shadow",
+    "value": 0.5
+  },
+  "metrics": {
+    "model": "lbp",
+    "condition": "shadow_50",
+    "family": "left_shadow",
+    "requested_level": 0.5,
+    "images": 350,
+    "accuracy": 0.14285714285714285,
+    "macro_f1": 0.04603369603369604,
+    "actual_mean_gray": 65.26613595145089,
+    "masked_fraction": 0.5,
+    "all_black_images": 0,
+    "unique_predictions": 3,
+    "evaluation_seconds": 35.68609160000051
+  },
+  "predictions_sha256": "1ccdab3c7048b48a296d163997ddd35d013580a03e513a478b902bc8f9d85ac3"
+}

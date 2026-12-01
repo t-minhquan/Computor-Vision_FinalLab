@@ -1,0 +1,849 @@
+{
+  "created_at": "2026-11-26T00:51:06+07:00",
+  "model": "D:\\Download\\Computor-Vision_FinalLab\\models\\hog_baseline.joblib",
+  "model_sha256": "994f4b29fc05f73e43e2ce77ceed8bb2fa87c8c616cea516438fcf9487751f77",
+  "feature_type": "hog",
+  "feature_version": "hog128-cell16-block32-stride16-bins9-l2hys-no-gamma-v1",
+  "rows": [
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\anger.jpg",
+      "sha256": "4e24073453fe81e1427ae231495e4db0adeb21edd2ace840835462745091c91a",
+      "mode": "cropped_faces",
+      "condition": "original",
+      "prediction": "sadness",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "00_4e24073453_cropped_faces_original_face.png",
+      "stages_png": "00_4e24073453_cropped_faces_original_stages.png",
+      "features_npy": "00_4e24073453_cropped_faces_original_features.npy",
+      "face_stats": {
+        "min": 6.0,
+        "max": 222.0,
+        "mean": 125.70794677734375,
+        "std": 52.37183337433734,
+        "unique_values": 216,
+        "pixels_below_40": 0.0626220703125
+      },
+      "descriptor_input_stats": {
+        "min": 6.0,
+        "max": 222.0,
+        "mean": 125.70794677734375,
+        "std": 52.37183337433734,
+        "unique_values": 216,
+        "pixels_below_40": 0.0626220703125
+      },
+      "feature_stats": {
+        "sum": 250.36761474609375,
+        "nonzero": 1764,
+        "max": 0.41481146216392517,
+        "sha256": "6102fbdbe704d9b39ad0b59dbed75ad131a5dd5e96ee30c9a166238e177de50e"
+      },
+      "decision_scores": {
+        "anger": 5.2563660428688355,
+        "disgust": -0.27594504775126366,
+        "fear": 2.0959610778446103,
+        "happiness": 3.1660024446892296,
+        "neutral": 4.239660462240694,
+        "sadness": 6.261377672180651,
+        "surprise": 0.7135506514726708
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\anger.jpg",
+      "sha256": "4e24073453fe81e1427ae231495e4db0adeb21edd2ace840835462745091c91a",
+      "mode": "cropped_faces",
+      "condition": "shadow_25",
+      "prediction": "anger",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "00_4e24073453_cropped_faces_shadow_25_face.png",
+      "stages_png": "00_4e24073453_cropped_faces_shadow_25_stages.png",
+      "features_npy": "00_4e24073453_cropped_faces_shadow_25_features.npy",
+      "face_stats": {
+        "min": 0.0,
+        "max": 222.0,
+        "mean": 99.831298828125,
+        "std": 73.00274139271832,
+        "unique_values": 217,
+        "pixels_below_40": 0.28802490234375
+      },
+      "descriptor_input_stats": {
+        "min": 0.0,
+        "max": 222.0,
+        "mean": 99.831298828125,
+        "std": 73.00274139271832,
+        "unique_values": 217,
+        "pixels_below_40": 0.28802490234375
+      },
+      "feature_stats": {
+        "sum": 224.5577392578125,
+        "nonzero": 1540,
+        "max": 0.4987531304359436,
+        "sha256": "e6ca33fa56bb53335068fde05bf19661f8b258c49eca0a45d74bd367d2fbc8c9"
+      },
+      "decision_scores": {
+        "anger": 6.267217382569632,
+        "disgust": -0.2708328964963924,
+        "fear": 3.1854534344243044,
+        "happiness": 1.8017431693607495,
+        "neutral": 4.228925063507455,
+        "sadness": 5.268032041200624,
+        "surprise": 0.7157452042667007
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\anger.jpg",
+      "mode": "face_detection",
+      "error": "Expected exactly one face; found 0."
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\disgust.jpg",
+      "sha256": "7392cc38c8448519c5f04c17a83404b2b771d043a2cfecbaf69adb2673e5fea8",
+      "mode": "cropped_faces",
+      "condition": "original",
+      "prediction": "fear",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "01_7392cc38c8_cropped_faces_original_face.png",
+      "stages_png": "01_7392cc38c8_cropped_faces_original_stages.png",
+      "features_npy": "01_7392cc38c8_cropped_faces_original_features.npy",
+      "face_stats": {
+        "min": 10.0,
+        "max": 255.0,
+        "mean": 155.3143310546875,
+        "std": 46.156125165832506,
+        "unique_values": 246,
+        "pixels_below_40": 0.02850341796875
+      },
+      "descriptor_input_stats": {
+        "min": 10.0,
+        "max": 255.0,
+        "mean": 155.3143310546875,
+        "std": 46.156125165832506,
+        "unique_values": 246,
+        "pixels_below_40": 0.02850341796875
+      },
+      "feature_stats": {
+        "sum": 241.3689422607422,
+        "nonzero": 1764,
+        "max": 0.37932273745536804,
+        "sha256": "f73652387ec1fc7e3b52cb27c734d33e0974d34c840163bdb750d5b942c6109c"
+      },
+      "decision_scores": {
+        "anger": 1.7690248984444976,
+        "disgust": 0.7513499507684105,
+        "fear": 6.267897557914946,
+        "happiness": -0.3008014743771993,
+        "neutral": 4.254553526704584,
+        "sadness": 5.26818746605661,
+        "surprise": 3.2499407747523725
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\disgust.jpg",
+      "sha256": "7392cc38c8448519c5f04c17a83404b2b771d043a2cfecbaf69adb2673e5fea8",
+      "mode": "cropped_faces",
+      "condition": "shadow_25",
+      "prediction": "sadness",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "01_7392cc38c8_cropped_faces_shadow_25_face.png",
+      "stages_png": "01_7392cc38c8_cropped_faces_shadow_25_stages.png",
+      "features_npy": "01_7392cc38c8_cropped_faces_shadow_25_features.npy",
+      "face_stats": {
+        "min": 0.0,
+        "max": 255.0,
+        "mean": 121.5679931640625,
+        "std": 79.62730809409831,
+        "unique_values": 242,
+        "pixels_below_40": 0.263427734375
+      },
+      "descriptor_input_stats": {
+        "min": 0.0,
+        "max": 255.0,
+        "mean": 121.5679931640625,
+        "std": 79.62730809409831,
+        "unique_values": 242,
+        "pixels_below_40": 0.263427734375
+      },
+      "feature_stats": {
+        "sum": 212.06381225585938,
+        "nonzero": 1540,
+        "max": 0.4987531304359436,
+        "sha256": "87b57f1ab14a4f17e7cd933a9afb82225ac340b4a9bcf0451fcc833713f59993"
+      },
+      "decision_scores": {
+        "anger": 2.1347680356044294,
+        "disgust": 0.7380464656324817,
+        "fear": 5.253549062404108,
+        "happiness": -0.28750172475439306,
+        "neutral": 4.211427939395949,
+        "sadness": 6.259512620913943,
+        "surprise": 3.1518196717568445
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\disgust.jpg",
+      "mode": "face_detection",
+      "error": "Expected exactly one face; found 0."
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\fear.jpg",
+      "sha256": "97419a291ab198bc869c59937413fc115cf40f6088195c4934ba656dad38706f",
+      "mode": "cropped_faces",
+      "condition": "original",
+      "prediction": "neutral",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "02_97419a291a_cropped_faces_original_face.png",
+      "stages_png": "02_97419a291a_cropped_faces_original_stages.png",
+      "features_npy": "02_97419a291a_cropped_faces_original_features.npy",
+      "face_stats": {
+        "min": 2.0,
+        "max": 255.0,
+        "mean": 144.75177001953125,
+        "std": 76.84346940105998,
+        "unique_values": 251,
+        "pixels_below_40": 0.12762451171875
+      },
+      "descriptor_input_stats": {
+        "min": 2.0,
+        "max": 255.0,
+        "mean": 144.75177001953125,
+        "std": 76.84346940105998,
+        "unique_values": 251,
+        "pixels_below_40": 0.12762451171875
+      },
+      "feature_stats": {
+        "sum": 241.42706298828125,
+        "nonzero": 1761,
+        "max": 0.4176749289035797,
+        "sha256": "7105a52c04d2f927f8f4a3f9123c1bc8ea0905a55c66e2c955dfc510fffb3307"
+      },
+      "decision_scores": {
+        "anger": 3.1712831700753963,
+        "disgust": -0.2902020012444363,
+        "fear": 4.223558784540723,
+        "happiness": 1.9560807663338984,
+        "neutral": 6.266289395524042,
+        "sadness": 5.221939446871756,
+        "surprise": 0.7715654923956223
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\fear.jpg",
+      "sha256": "97419a291ab198bc869c59937413fc115cf40f6088195c4934ba656dad38706f",
+      "mode": "cropped_faces",
+      "condition": "shadow_25",
+      "prediction": "neutral",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "02_97419a291a_cropped_faces_shadow_25_face.png",
+      "stages_png": "02_97419a291a_cropped_faces_shadow_25_stages.png",
+      "features_npy": "02_97419a291a_cropped_faces_shadow_25_features.npy",
+      "face_stats": {
+        "min": 0.0,
+        "max": 255.0,
+        "mean": 97.62457275390625,
+        "std": 85.11525882216043,
+        "unique_values": 251,
+        "pixels_below_40": 0.37176513671875
+      },
+      "descriptor_input_stats": {
+        "min": 0.0,
+        "max": 255.0,
+        "mean": 97.62457275390625,
+        "std": 85.11525882216043,
+        "unique_values": 251,
+        "pixels_below_40": 0.37176513671875
+      },
+      "feature_stats": {
+        "sum": 220.68267822265625,
+        "nonzero": 1540,
+        "max": 0.4987531304359436,
+        "sha256": "bd9d0f19c3b2f07a67221020a394503b4d053ff6b3d3106e6214cc761d207061"
+      },
+      "decision_scores": {
+        "anger": 3.1271288176905427,
+        "disgust": -0.2924521073403603,
+        "fear": 4.228185915269939,
+        "happiness": 0.7427476486746107,
+        "neutral": 6.280748997152193,
+        "sadness": 5.262271487096368,
+        "surprise": 1.8127728946697426
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\fear.jpg",
+      "mode": "face_detection",
+      "error": "Expected exactly one face; found 0."
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\happiness.jpg",
+      "sha256": "4ffc96d21e079a56adffa911ae06e75cc380873a103796d06b0b115d3145e64b",
+      "mode": "cropped_faces",
+      "condition": "original",
+      "prediction": "happiness",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "03_4ffc96d21e_cropped_faces_original_face.png",
+      "stages_png": "03_4ffc96d21e_cropped_faces_original_stages.png",
+      "features_npy": "03_4ffc96d21e_cropped_faces_original_features.npy",
+      "face_stats": {
+        "min": 33.0,
+        "max": 248.0,
+        "mean": 177.5567626953125,
+        "std": 40.312852174676976,
+        "unique_values": 208,
+        "pixels_below_40": 0.0003662109375
+      },
+      "descriptor_input_stats": {
+        "min": 33.0,
+        "max": 248.0,
+        "mean": 177.5567626953125,
+        "std": 40.312852174676976,
+        "unique_values": 208,
+        "pixels_below_40": 0.0003662109375
+      },
+      "feature_stats": {
+        "sum": 241.25537109375,
+        "nonzero": 1764,
+        "max": 0.42969033122062683,
+        "sha256": "9bc6e6c621aad6739075e62b3171ebd5cbe868b79bd1a5eafb47bcb5a7d74491"
+      },
+      "decision_scores": {
+        "anger": 0.7309158753733664,
+        "disgust": -0.2952189303799962,
+        "fear": 2.7822907695382444,
+        "happiness": 6.3052726342236465,
+        "neutral": 5.256578769630715,
+        "sadness": 4.167863638932896,
+        "surprise": 1.8044254704400984
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\happiness.jpg",
+      "sha256": "4ffc96d21e079a56adffa911ae06e75cc380873a103796d06b0b115d3145e64b",
+      "mode": "cropped_faces",
+      "condition": "shadow_25",
+      "prediction": "happiness",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "03_4ffc96d21e_cropped_faces_shadow_25_face.png",
+      "stages_png": "03_4ffc96d21e_cropped_faces_shadow_25_stages.png",
+      "features_npy": "03_4ffc96d21e_cropped_faces_shadow_25_features.npy",
+      "face_stats": {
+        "min": 0.0,
+        "max": 248.0,
+        "mean": 135.92559814453125,
+        "std": 86.13052055629001,
+        "unique_values": 207,
+        "pixels_below_40": 0.2503662109375
+      },
+      "descriptor_input_stats": {
+        "min": 0.0,
+        "max": 248.0,
+        "mean": 135.92559814453125,
+        "std": 86.13052055629001,
+        "unique_values": 207,
+        "pixels_below_40": 0.2503662109375
+      },
+      "feature_stats": {
+        "sum": 215.87020874023438,
+        "nonzero": 1540,
+        "max": 0.4987531304359436,
+        "sha256": "0b2afce234962445fe343c350c31155f438dfda65e6b1cee2b580922dafe5e00"
+      },
+      "decision_scores": {
+        "anger": 1.7810357544703654,
+        "disgust": -0.28706191886180477,
+        "fear": 1.7991163681234363,
+        "happiness": 6.288221564575061,
+        "neutral": 5.260601429783132,
+        "sadness": 4.175392129102495,
+        "surprise": 1.802860307627591
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\happiness.jpg",
+      "mode": "face_detection",
+      "error": "Expected exactly one face; found 0."
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\neutral.jpg",
+      "sha256": "e2e0687bc35f5aee9946f1ae0cbc298f03eadccf8a4aec426fca71cdbb6830e2",
+      "mode": "cropped_faces",
+      "condition": "original",
+      "prediction": "neutral",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "04_e2e0687bc3_cropped_faces_original_face.png",
+      "stages_png": "04_e2e0687bc3_cropped_faces_original_stages.png",
+      "features_npy": "04_e2e0687bc3_cropped_faces_original_features.npy",
+      "face_stats": {
+        "min": 35.0,
+        "max": 196.0,
+        "mean": 143.995849609375,
+        "std": 34.46148718475735,
+        "unique_values": 160,
+        "pixels_below_40": 0.000244140625
+      },
+      "descriptor_input_stats": {
+        "min": 35.0,
+        "max": 196.0,
+        "mean": 143.995849609375,
+        "std": 34.46148718475735,
+        "unique_values": 160,
+        "pixels_below_40": 0.000244140625
+      },
+      "feature_stats": {
+        "sum": 248.84104919433594,
+        "nonzero": 1764,
+        "max": 0.37496668100357056,
+        "sha256": "ff6a4ed362277ebbbcc955ccc6e876f8913c55c29c3a98fd0f8322398433fcb6"
+      },
+      "decision_scores": {
+        "anger": 2.9686988459495036,
+        "disgust": -0.26392489353473675,
+        "fear": 4.177035204579237,
+        "happiness": 0.7438499259190351,
+        "neutral": 6.286463703549092,
+        "sadness": 5.23360933324688,
+        "surprise": 1.7658048525217356
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\neutral.jpg",
+      "sha256": "e2e0687bc35f5aee9946f1ae0cbc298f03eadccf8a4aec426fca71cdbb6830e2",
+      "mode": "cropped_faces",
+      "condition": "shadow_25",
+      "prediction": "anger",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "04_e2e0687bc3_cropped_faces_shadow_25_face.png",
+      "stages_png": "04_e2e0687bc3_cropped_faces_shadow_25_stages.png",
+      "features_npy": "04_e2e0687bc3_cropped_faces_shadow_25_features.npy",
+      "face_stats": {
+        "min": 0.0,
+        "max": 196.0,
+        "mean": 117.87823486328125,
+        "std": 71.44609036215093,
+        "unique_values": 142,
+        "pixels_below_40": 0.2501220703125
+      },
+      "descriptor_input_stats": {
+        "min": 0.0,
+        "max": 196.0,
+        "mean": 117.87823486328125,
+        "std": 71.44609036215093,
+        "unique_values": 142,
+        "pixels_below_40": 0.2501220703125
+      },
+      "feature_stats": {
+        "sum": 219.2367401123047,
+        "nonzero": 1537,
+        "max": 0.4987531304359436,
+        "sha256": "d36b5950ebc5434c77a86ce45bef78042b34d353b9d8bd68107663f138bc07c3"
+      },
+      "decision_scores": {
+        "anger": 6.259437290764969,
+        "disgust": -0.2784809518856151,
+        "fear": 3.2350324381740387,
+        "happiness": 0.7330158892437802,
+        "neutral": 5.245121234586413,
+        "sadness": 4.2344083414476685,
+        "surprise": 1.7796886208956644
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\neutral.jpg",
+      "sha256": "e2e0687bc35f5aee9946f1ae0cbc298f03eadccf8a4aec426fca71cdbb6830e2",
+      "mode": "face_detection",
+      "condition": "original",
+      "prediction": "neutral",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        3,
+        3,
+        40,
+        40
+      ],
+      "face_png": "04_e2e0687bc3_face_detection_original_face.png",
+      "stages_png": "04_e2e0687bc3_face_detection_original_stages.png",
+      "features_npy": "04_e2e0687bc3_face_detection_original_features.npy",
+      "face_stats": {
+        "min": 49.0,
+        "max": 196.0,
+        "mean": 148.5946044921875,
+        "std": 29.947534448119562,
+        "unique_values": 148,
+        "pixels_below_40": 0.0
+      },
+      "descriptor_input_stats": {
+        "min": 49.0,
+        "max": 196.0,
+        "mean": 148.5946044921875,
+        "std": 29.947534448119562,
+        "unique_values": 148,
+        "pixels_below_40": 0.0
+      },
+      "feature_stats": {
+        "sum": 249.47616577148438,
+        "nonzero": 1764,
+        "max": 0.3956207036972046,
+        "sha256": "6dbb72503aa646c877873664dc79eaaf9aac6b31a35387c0b1f1ccfef22e7145"
+      },
+      "decision_scores": {
+        "anger": 5.242044138886298,
+        "disgust": 0.743350626448696,
+        "fear": 3.151530710664081,
+        "happiness": 0.7306179242207052,
+        "neutral": 6.282097455009282,
+        "sadness": 4.0983251884113505,
+        "surprise": 0.7836261612572032
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\sadness.jpg",
+      "sha256": "03e518997adb80069bd6e6365ff4e1f971ca548baf655e527f21b796f9f4d7c3",
+      "mode": "cropped_faces",
+      "condition": "original",
+      "prediction": "fear",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "05_03e518997a_cropped_faces_original_face.png",
+      "stages_png": "05_03e518997a_cropped_faces_original_stages.png",
+      "features_npy": "05_03e518997a_cropped_faces_original_features.npy",
+      "face_stats": {
+        "min": 11.0,
+        "max": 221.0,
+        "mean": 134.89874267578125,
+        "std": 53.02011994079534,
+        "unique_values": 204,
+        "pixels_below_40": 0.00823974609375
+      },
+      "descriptor_input_stats": {
+        "min": 11.0,
+        "max": 221.0,
+        "mean": 134.89874267578125,
+        "std": 53.02011994079534,
+        "unique_values": 204,
+        "pixels_below_40": 0.00823974609375
+      },
+      "feature_stats": {
+        "sum": 248.74581909179688,
+        "nonzero": 1764,
+        "max": 0.37364813685417175,
+        "sha256": "47dd6eb77c8ca116f63211cf3942b872305615c2199e48d2e5bfba640825dce9"
+      },
+      "decision_scores": {
+        "anger": 5.215737861237501,
+        "disgust": 0.7960933064257782,
+        "fear": 6.236172990697791,
+        "happiness": -0.2815121188350999,
+        "neutral": 2.1014543169693836,
+        "sadness": 4.182109643243015,
+        "surprise": 3.174658402014287
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\sadness.jpg",
+      "sha256": "03e518997adb80069bd6e6365ff4e1f971ca548baf655e527f21b796f9f4d7c3",
+      "mode": "cropped_faces",
+      "condition": "shadow_25",
+      "prediction": "fear",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "05_03e518997a_cropped_faces_shadow_25_face.png",
+      "stages_png": "05_03e518997a_cropped_faces_shadow_25_stages.png",
+      "features_npy": "05_03e518997a_cropped_faces_shadow_25_features.npy",
+      "face_stats": {
+        "min": 0.0,
+        "max": 221.0,
+        "mean": 111.58544921875,
+        "std": 79.76186571818063,
+        "unique_values": 205,
+        "pixels_below_40": 0.25823974609375
+      },
+      "descriptor_input_stats": {
+        "min": 0.0,
+        "max": 221.0,
+        "mean": 111.58544921875,
+        "std": 79.76186571818063,
+        "unique_values": 205,
+        "pixels_below_40": 0.25823974609375
+      },
+      "feature_stats": {
+        "sum": 217.02981567382812,
+        "nonzero": 1540,
+        "max": 0.4987531304359436,
+        "sha256": "e98ae18743eb7506f2fb0e9f4d8f03944e92611b11b1609378f9f3bb9fe90cbc"
+      },
+      "decision_scores": {
+        "anger": 4.238841742310642,
+        "disgust": 0.7539540693471252,
+        "fear": 6.267920648430982,
+        "happiness": -0.2826027344739902,
+        "neutral": 2.9205925912871438,
+        "sadness": 5.254274204019069,
+        "surprise": 1.8226063659489733
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\sadness.jpg",
+      "mode": "face_detection",
+      "error": "Expected exactly one face; found 0."
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\surprise.jpg",
+      "sha256": "382e7bf31e12e29fad6975f5aaddb5398d84447c078f9efc8ca4cf11c54dc963",
+      "mode": "cropped_faces",
+      "condition": "original",
+      "prediction": "surprise",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "06_382e7bf31e_cropped_faces_original_face.png",
+      "stages_png": "06_382e7bf31e_cropped_faces_original_stages.png",
+      "features_npy": "06_382e7bf31e_cropped_faces_original_features.npy",
+      "face_stats": {
+        "min": 31.0,
+        "max": 254.0,
+        "mean": 182.43414306640625,
+        "std": 42.13667434638943,
+        "unique_values": 221,
+        "pixels_below_40": 0.00067138671875
+      },
+      "descriptor_input_stats": {
+        "min": 31.0,
+        "max": 254.0,
+        "mean": 182.43414306640625,
+        "std": 42.13667434638943,
+        "unique_values": 221,
+        "pixels_below_40": 0.00067138671875
+      },
+      "feature_stats": {
+        "sum": 238.7842559814453,
+        "nonzero": 1764,
+        "max": 0.4140966534614563,
+        "sha256": "c577d09822bfdc38c45c0e55f5b572b3ad442e26590594d4fa2821c48619ed10"
+      },
+      "decision_scores": {
+        "anger": 4.215649349153431,
+        "disgust": -0.29489018382334975,
+        "fear": 5.253826364643465,
+        "happiness": 0.7790375888790073,
+        "neutral": 1.7823349153708363,
+        "sadness": 2.802935007657146,
+        "surprise": 6.2960485123850995
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\surprise.jpg",
+      "sha256": "382e7bf31e12e29fad6975f5aaddb5398d84447c078f9efc8ca4cf11c54dc963",
+      "mode": "cropped_faces",
+      "condition": "shadow_25",
+      "prediction": "surprise",
+      "source_shape": [
+        48,
+        48,
+        3
+      ],
+      "source_aspect_ratio": 1.0,
+      "face_box": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "face_png": "06_382e7bf31e_cropped_faces_shadow_25_face.png",
+      "stages_png": "06_382e7bf31e_cropped_faces_shadow_25_stages.png",
+      "features_npy": "06_382e7bf31e_cropped_faces_shadow_25_features.npy",
+      "face_stats": {
+        "min": 0.0,
+        "max": 251.0,
+        "mean": 133.27191162109375,
+        "std": 83.01281993489302,
+        "unique_values": 202,
+        "pixels_below_40": 0.25
+      },
+      "descriptor_input_stats": {
+        "min": 0.0,
+        "max": 251.0,
+        "mean": 133.27191162109375,
+        "std": 83.01281993489302,
+        "unique_values": 202,
+        "pixels_below_40": 0.25
+      },
+      "feature_stats": {
+        "sum": 210.14236450195312,
+        "nonzero": 1537,
+        "max": 0.4987531304359436,
+        "sha256": "0dafb6a4ac6e43f353f6ed73bedfd1da9de80454548ebaadeac2907c91f4c104"
+      },
+      "decision_scores": {
+        "anger": 4.214249215763316,
+        "disgust": -0.29160776653021814,
+        "fear": 4.136578604986367,
+        "happiness": 0.7993142769460135,
+        "neutral": 4.145788155979419,
+        "sadness": 2.1085400506732075,
+        "surprise": 6.275343550982427
+      }
+    },
+    {
+      "file": "D:\\Download\\Computor-Vision_FinalLab\\src\\api\\static\\evidence\\surprise.jpg",
+      "mode": "face_detection",
+      "error": "Expected exactly one face; found 0."
+    }
+  ],
+  "original_predicted_counts": {
+    "sadness": 1,
+    "fear": 2,
+    "neutral": 3,
+    "happiness": 1,
+    "surprise": 1
+  },
+  "shadow_predicted_counts": {
+    "anger": 2,
+    "sadness": 1,
+    "neutral": 1,
+    "happiness": 1,
+    "fear": 1,
+    "surprise": 1
+  }
+}

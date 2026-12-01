@@ -1,0 +1,23 @@
+{
+  "model": "hog",
+  "condition": {
+    "name": "shadow_25",
+    "family": "left_shadow",
+    "value": 0.25
+  },
+  "metrics": {
+    "model": "hog",
+    "condition": "shadow_25",
+    "family": "left_shadow",
+    "requested_level": 0.25,
+    "images": 350,
+    "accuracy": 0.49714285714285716,
+    "macro_f1": 0.45789661873931653,
+    "actual_mean_gray": 100.11242170061384,
+    "masked_fraction": 0.25,
+    "all_black_images": 0,
+    "unique_predictions": 7,
+    "evaluation_seconds": 16.70690230000764
+  },
+  "predictions_sha256": "228d90ce274c9e52d2e82cf7ca70c2f27ece860dbf304bd99165bb8bf8da2ca4"
+}

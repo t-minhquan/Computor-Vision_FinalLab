@@ -4,61 +4,165 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Thử nhận diện 7 biểu cảm khuôn mặt từ ảnh.">
-  <title>FER Lab · Nhận diện cảm xúc</title>
-  <link rel="icon" href="data:,">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>FER Lab · Nhận diện biểu cảm khuôn mặt</title>
+  <link rel="icon" type="image/svg+xml" href="/static/assets/brand.svg">
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
+  <script src="/static/evidence.js" defer></script>
 </head>
 <body>
-  <main>
-    <header>
-      <a class="brand" href="/" aria-label="FER Lab, trang chủ"><span class="brand-mark">F</span> FER LAB</a>
-      <a href="/docs">Tài liệu API</a>
-    </header>
-
-    <section class="intro" aria-labelledby="title">
-      <p class="eyebrow">THỬ NGHIỆM THỊ GIÁC MÁY TÍNH</p>
-      <h1 id="title">Một khuôn mặt.<br><span>Bảy sắc thái cảm xúc.</span></h1>
-      <p class="subtitle">Chọn một bức ảnh rõ mặt để thử nhận diện biểu cảm.</p>
-    </section>
-
-    <section class="connection" aria-label="Trạng thái kết nối">
-      <div><span id="model-status" class="badge" role="status">Đang kiểm tra backend…</span><p id="model-hint">Đợi một chút để kiểm tra model.</p></div>
-      <button id="refresh" class="secondary" type="button">Kiểm tra lại</button>
-    </section>
-
-    <div class="workspace">
-      <section class="panel" aria-labelledby="upload-heading">
-        <div class="panel-heading"><h2 id="upload-heading">Ảnh của bạn</h2><span>JPEG / PNG</span></div>
-        <form id="upload-form">
-          <div class="preview-area">
-            <div id="placeholder" class="placeholder">
-              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="16" stroke="currentColor" stroke-width="2"/><path d="M22 27h2m16 0h2M23 39c5 6 13 6 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-              <p>Ảnh xem trước</p><span>Một khuôn mặt, nhìn gần trực diện</span>
-            </div>
-            <img id="preview" alt="Ảnh được chọn để nhận diện cảm xúc" hidden>
-          </div>
-          <label for="image-file">Chọn ảnh từ máy</label>
-          <input id="image-file" name="file" type="file" accept="image/jpeg,image/png" aria-describedby="file-hint">
-          <p id="file-hint" class="help">Tối đa 5 MiB, 12 megapixel. Ảnh upload không được lưu.</p>
-          <label class="crop-option"><input id="cropped-faces" type="checkbox" aria-describedby="cropped-hint">Ảnh đã cắt mặt (FER2013)</label>
-          <p id="cropped-hint" class="help">Bật khi ảnh chỉ chứa một khuôn mặt đã cắt sẵn. Ứng dụng sẽ dùng nguyên ảnh và bỏ bước tìm mặt. Với ảnh chụp bình thường, để tắt.</p>
-          <button id="predict" class="primary" type="submit" disabled>Nhận diện cảm xúc</button>
-        </form>
-      </section>
-
-      <section class="panel result-panel" aria-labelledby="result-heading" aria-busy="false" id="result-panel">
-        <div class="panel-heading"><h2 id="result-heading">Kết quả nhận diện</h2><span>FER · 7 lớp</span></div>
-        <div id="result-empty" class="result-empty"><span class="result-symbol" aria-hidden="true">◎</span><h3>Sẵn sàng khám phá?</h3><p>Chọn ảnh rồi nhấn nhận diện.<br>Kết quả sẽ xuất hiện tại đây.</p></div>
-        <div id="result" class="result" hidden aria-live="polite">
-          <p class="eyebrow">BIỂU CẢM ĐƯỢC NHẬN DIỆN</p>
-          <h3 id="emotion"></h3><p id="emotion-label" class="english-label"></p>
-          <dl><div><dt>Thời gian xử lý</dt><dd id="latency"></dd></div><div><dt>Vùng xử lý (x, y, w, h)</dt><dd id="face-box"></dd></div></dl>
-        </div>
-        <p id="error" class="error" role="alert" hidden></p>
-        <p class="note">Kết quả mô tả biểu cảm quan sát được, không kết luận trạng thái tâm lý.</p>
-      </section>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/" aria-label="FER Lab, trang chủ"><img class="brand-mark" src="/static/assets/brand.svg" width="38" height="38" alt=""> FER Lab<span class="brand-caption">EXPRESSION STUDIO</span></a>
+      <nav class="tabs" role="tablist" aria-label="Các mục của FER Lab">
+        <button id="predict-tab" type="button" role="tab" aria-selected="true" aria-controls="predict-page"><img src="/static/assets/face-detection.svg" width="20" height="20" alt="">Nhận diện</button>
+        <button id="camera-tab" type="button" role="tab" aria-selected="false" aria-controls="camera-page" tabindex="-1"><img src="/static/assets/face-detection.svg" width="20" height="20" alt="">Camera</button>
+        <button id="data-tab" type="button" role="tab" aria-selected="false" aria-controls="data-page" tabindex="-1"><img src="/static/assets/dataset.svg" width="20" height="20" alt="">Dữ liệu</button>
+        <button id="evaluation-tab" type="button" role="tab" aria-selected="false" aria-controls="evaluation-page" tabindex="-1"><img src="/static/assets/analytics.svg" width="20" height="20" alt="">Đánh giá</button>
+      </nav>
+      <a class="api-link" href="/docs">Tài liệu API</a>
     </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="predict-page" class="page" role="tabpanel" aria-labelledby="predict-tab" tabindex="0">
+
+      <section class="intro recognition-intro" aria-labelledby="title">
+        <div class="hero-copy">
+        <p class="eyebrow">COMPUTER VISION · FER2013</p>
+        <div class="title-row">
+          <h1 id="title">Khám phá từng <span>biểu cảm.</span></h1>
+        </div>
+        <p class="subtitle">Tải ảnh và khám phá dự đoán biểu cảm từ mô hình Spatial LBP–SVM.</p>
+        </div>
+        <img class="hero-face" src="/static/assets/hero-face.svg" width="144" height="144" alt="">
+        <div id="predict-status-host">
+          <div id="model-connection" class="connection" aria-label="Trạng thái kết nối">
+            <span id="model-status" class="badge" role="status">Đang kiểm tra máy chủ…</span>
+            <button id="refresh" class="refresh-button" type="button" aria-label="Kiểm tra lại trạng thái máy chủ" title="Kiểm tra lại trạng thái máy chủ"><img src="/static/assets/refresh.svg" width="18" height="18" alt=""></button>
+            <p id="model-hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace" id="predict-workspace">
+        <section class="panel" aria-labelledby="upload-heading">
+          <div class="panel-heading"><div class="heading-group"><img class="section-icon" src="/static/assets/upload.svg" width="32" height="32" alt=""><h2 id="upload-heading">Ảnh đầu vào</h2></div><span class="section-number">01 / INPUT</span></div>
+          <form id="upload-form">
+            <input id="image-file" class="visually-hidden" name="file" type="file" accept="image/jpeg,image/png" aria-labelledby="file-picker" aria-describedby="file-hint file-name">
+            <label class="preview-area" id="drop-zone" for="image-file">
+              <span id="placeholder" class="placeholder">
+                <img class="upload-art" src="/static/assets/upload.svg" width="76" height="76" alt="">
+                <span class="drop-title">Kéo thả ảnh vào đây</span>
+                <span class="drop-subtitle">JPEG hoặc PNG · Một ảnh mỗi lần</span>
+              </span>
+              <span class="preview-frame" id="preview-frame" hidden>
+                <img id="preview" alt="Ảnh được chọn để dự đoán biểu cảm" hidden>
+                <span class="face-outline" id="face-outline" aria-hidden="true" hidden></span>
+              </span>
+              <span id="file-picker" class="file-picker">Chọn ảnh</span>
+            </label>
+            <div class="camera-toolbar">
+              <button id="camera-shortcut" class="secondary" type="button">Chụp bằng camera</button>
+            </div>
+            <div class="file-controls">
+              <button id="clear" class="text-button" type="button" hidden>Xóa ảnh</button>
+              <p id="file-name" class="file-name" hidden></p>
+            </div>
+            <p id="file-hint" class="help">JPEG/PNG tối đa 30 MiB. Ảnh lớn tự thu nhỏ theo tỉ lệ, cạnh dài tối đa 1920 px trước khi gửi. Ảnh không được lưu trên máy chủ.</p>
+            <p id="image-status" class="help" role="status" hidden></p>
+            <fieldset>
+              <legend>Loại ảnh</legend>
+              <div class="mode-choice">
+                <label class="mode-option"><input id="normal-faces" name="image-mode" type="radio" value="normal" checked><span>Ảnh thông thường<small>Tự tìm khuôn mặt. Ảnh cần có đúng một mặt rõ nét.</small></span></label>
+                <label class="mode-option"><input id="cropped-faces" name="image-mode" type="radio" value="cropped"><span>Ảnh đã cắt khuôn mặt / FER2013<small>Dùng toàn ảnh, bỏ qua bước tìm khuôn mặt.</small></span></label>
+              </div>
+            </fieldset>
+            <button id="predict" class="primary" type="submit" disabled>Dự đoán biểu cảm</button>
+            <button id="analyze" class="secondary analyze-button" type="button" disabled>Phân tích &amp; so sánh</button>
+          </form>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-heading" aria-busy="false" id="result-panel">
+          <div class="panel-heading"><div class="heading-group"><img class="section-icon" src="/static/assets/prediction.svg" width="32" height="32" alt=""><h2 id="result-heading">Kết quả dự đoán</h2></div><span class="section-number">02 / RESULT</span></div>
+          <p id="processing" class="processing" role="status" hidden>Đang xử lý ảnh và dự đoán biểu cảm…</p>
+          <div id="result-empty" class="result-empty"><img class="empty-art" src="/static/assets/empty-face.svg" width="112" height="112" alt=""><p class="eyebrow">MỖI KHUÔN MẶT, MỘT BIỂU CẢM</p><h3>Ảnh của bạn sẽ nói gì?</h3><p>Chọn ảnh và loại ảnh phù hợp,<br>rồi nhấn Dự đoán biểu cảm.</p></div>
+          <div id="result" class="result" hidden aria-live="polite">
+            <p class="eyebrow">BIỂU CẢM DỰ ĐOÁN</p>
+            <div class="prediction-focus"><img id="emotion-icon" class="emotion-icon" width="96" height="96" alt="" hidden><div><h3 id="emotion"></h3><p id="emotion-label" class="english-label"></p></div></div>
+            <p id="result-mode" class="help"></p>
+            <dl><div id="latency-row" hidden><dt><img src="/static/assets/processing.svg" width="20" height="20" alt="">Thời gian xử lý tại máy chủ</dt><dd id="latency"></dd></div><div id="box-row" hidden><dt><img src="/static/assets/face-detection.svg" width="20" height="20" alt="">Vùng xử lý (x, y, w, h) · px</dt><dd id="face-box"></dd></div></dl>
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <p id="error-hint" class="help" hidden></p>
+          <p class="note">Kết quả dự đoán biểu cảm trên ảnh, không kết luận cảm xúc thực tế của người trong ảnh.</p>
+        </section>
+      </div>
+      <section id="analysis-panel" class="study analysis-panel" aria-labelledby="analysis-heading" aria-live="polite" hidden>
+        <div class="panel-heading"><h2 id="analysis-heading">Ảnh đi qua thuật toán như thế nào?</h2><span class="section-number">PIPELINE</span></div>
+        <p id="analysis-summary" class="scope"></p>
+        <div id="analysis-stages" class="analysis-grid"></div>
+        <h3>Hai model, cùng một vùng mặt</h3>
+        <div class="comparison-scroll">
+          <table class="metrics analysis-comparison">
+            <caption>Thời gian từng model gồm trích đặc trưng và dự đoán, không gồm nạp weights hoặc chuẩn bị vùng mặt. Đây là một lần chạy, không phải benchmark.</caption>
+            <thead><tr><th scope="col">Model / preset</th><th scope="col">Biểu cảm</th><th scope="col">Thời gian</th></tr></thead>
+            <tbody>
+              <tr><th id="analysis-main-name" scope="row"></th><td id="analysis-main-emotion"></td><td id="analysis-main-time"></td></tr>
+              <tr><th scope="row">HOG–SVM · Ảnh xám thô</th><td id="analysis-hog-emotion"></td><td id="analysis-hog-time"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="analysis-comparison-note" class="help"></p>
+        <p class="note">Hai model có thể cùng sai. So sánh một ảnh không xác định model nào tốt hơn và không thay thế đánh giá trên tập dữ liệu. Ảnh thu nhỏ ở đây được trả về trong bộ nhớ, không lưu trên máy chủ.</p>
+      </section>
+    </section>
+
+    <section id="camera-page" class="page" role="tabpanel" aria-labelledby="camera-tab" tabindex="0" hidden>
+      <div class="intro camera-intro">
+        <div><p class="eyebrow">CAMERA · NHẬN DIỆN TRỰC TIẾP</p><h1>Biểu cảm trong từng khung hình.</h1><p class="subtitle">Bật realtime hoặc chụp ảnh để dự đoán. Camera chỉ mở khi bạn nhấn nút, không thu âm.</p></div>
+        <div id="camera-status-host"></div>
+      </div>
+      <div class="workspace camera-workspace" id="camera-workspace">
+        <section class="panel camera-card" aria-label="Nhận diện bằng camera">
+          <div class="camera-toolbar">
+            <button id="open-realtime" class="primary" type="button" aria-expanded="false" aria-controls="camera-panel" disabled>Bật camera realtime</button>
+            <button id="open-camera" class="secondary" type="button" aria-expanded="false" aria-controls="camera-panel">Chụp bằng camera</button>
+          </div>
+          <div id="camera-empty" class="camera-empty"><img src="/static/assets/face-detection.svg" width="80" height="80" alt=""><h2>Camera chưa được bật</h2><p>Chọn một chế độ ở trên và cho phép trình duyệt truy cập camera.</p></div>
+          <section id="camera-panel" class="camera-panel" aria-labelledby="camera-heading" hidden>
+            <div class="camera-heading"><h2 id="camera-heading">Chụp khuôn mặt</h2><button id="close-camera" class="text-button" type="button">Đóng camera</button></div>
+            <div id="camera-frame" class="camera-frame">
+              <video id="camera-video" autoplay muted playsinline aria-label="Hình ảnh trực tiếp từ camera"></video>
+              <div id="camera-outline" class="camera-outline" hidden aria-hidden="true"><span id="camera-emotion"></span></div>
+            </div>
+            <p id="camera-status" class="help" role="status">Đang mở camera…</p>
+            <button id="capture-camera" class="secondary" type="button" disabled>Chụp và dùng ảnh</button>
+            <button id="retry-realtime" class="secondary" type="button" hidden>Thử lại realtime</button>
+          </section>
+        </section>
+      </div>
+    </section>
+
+    <section id="data-page" class="page" role="tabpanel" aria-labelledby="data-tab" tabindex="0" hidden>
+      <div class="intro">
+        <p class="eyebrow">BỘ DỮ LIỆU</p>
+        <h1>Khám phá FER2013</h1>
+        <p class="subtitle">Ảnh khuôn mặt đã cắt, ở thang xám 48 × 48 pixel và được gán một trong bảy nhãn biểu cảm.</p>
+      </div>
+      <div id="data-content"></div>
+    </section>
+
+    <section id="evaluation-page" class="page" role="tabpanel" aria-labelledby="evaluation-tab" tabindex="0" hidden>
+      <div class="intro">
+        <p class="eyebrow">KẾT QUẢ THỰC NGHIỆM</p>
+        <h1>Đánh giá mô hình</h1>
+        <p class="subtitle">So sánh HOG–SVM với Spatial LBP–SVM và xem mô hình thay đổi ra sao khi ảnh suy giảm.</p>
+      </div>
+      <div id="evaluation-content"></div>
+    </section>
     <footer>Nhận diện cảm xúc dưới ánh sáng không đồng đều <span>UTH · Computer Vision</span></footer>
   </main>
 </body>

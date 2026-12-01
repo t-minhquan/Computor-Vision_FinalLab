@@ -19,7 +19,7 @@ from src.preprocessing.face_crop import FaceDetector, decode_image, prepare_crop
 from src.preprocessing.gamma_correction import correct_gamma
 
 
-def extract_features(face: np.ndarray, *, feature_type: str = "lbp") -> np.ndarray:
+def preprocessing_stages(face: np.ndarray, *, feature_type: str = "lbp") -> dict:
     if (
         face.shape != (128, 128)
         or not np.isfinite(face).all()
@@ -27,11 +27,22 @@ def extract_features(face: np.ndarray, *, feature_type: str = "lbp") -> np.ndarr
         or face.max() > 255
     ):
         raise ValueError("Expected a finite 128x128 grayscale face in [0, 255].")
-    if feature_type == "hog":
-        return extract_hog(face)
-    if feature_type != "lbp":
+    if feature_type in {"hog", "lbp_raw"}:
+        return {"gray": face}
+    if feature_type not in {"lbp", "lbp_gamma05"}:
         raise ValueError(f"Unknown feature type: {feature_type}")
-    return extract_lbp(normalize_contrast(filter_dog(correct_gamma(face))))
+    gamma = 0.5 if feature_type == "lbp_gamma05" else 0.2
+    gamma_image = correct_gamma(face, gamma)
+    dog = filter_dog(gamma_image)
+    return {"gray": face, "gamma": gamma_image, "dog": dog,
+            "contrast": normalize_contrast(dog)}
+
+
+def extract_features(face: np.ndarray, *, feature_type: str = "lbp") -> np.ndarray:
+    stages = preprocessing_stages(face, feature_type=feature_type)
+    if feature_type == "hog":
+        return extract_hog(stages["gray"])
+    return extract_lbp(stages.get("contrast", stages["gray"]))
 
 
 class EmotionPipeline:
@@ -48,10 +59,7 @@ class EmotionPipeline:
     def ready(self) -> bool:
         return self.classifier is not None
 
-    def predict(self, content: bytes, *, cropped_faces: bool = False) -> dict:
-        if not self.ready:
-            raise RuntimeError("No trained model. Train a model and restart the backend.")
-        start = perf_counter()
+    def prepare_face(self, content: bytes, *, cropped_faces: bool = False) -> tuple[np.ndarray, dict]:
         image = decode_image(content)
         if cropped_faces:
             face = prepare_cropped_face(image)
@@ -59,12 +67,19 @@ class EmotionPipeline:
             box = (0, 0, width, height)
         else:
             face, box = self.detector.crop(image)
+        return face, dict(zip(("x", "y", "width", "height"), box))
+
+    def predict(self, content: bytes, *, cropped_faces: bool = False) -> dict:
+        if not self.ready:
+            raise RuntimeError("No trained model. Train a model and restart the backend.")
+        start = perf_counter()
+        face, box = self.prepare_face(content, cropped_faces=cropped_faces)
         emotion = predict_emotion(
             self.classifier, extract_features(face, feature_type=self.feature_type)
         )
         return {
             "emotion": emotion,
-            "face_box": dict(zip(("x", "y", "width", "height"), box)),
+            "face_box": box,
             "latency_ms": round((perf_counter() - start) * 1000, 3),
         }
 

@@ -1,0 +1,62 @@
+{
+  "started_at": "2026-11-25T19:57:26+07:00",
+  "finished_at": "2026-11-25T20:00:34+07:00",
+  "source_e2": "D:\\Download\\Computor-Vision_FinalLab\\experiments\\results\\20261125_191312_E2",
+  "train_images": 2800,
+  "validation_images": 700,
+  "subset_study": true,
+  "results": [
+    {
+      "name": "full",
+      "features": 3776,
+      "accuracy": 0.43857142857142856,
+      "macro_f1": 0.3677317786880088,
+      "feature_seconds": 12.263781199988443,
+      "fit_seconds": 44.763985799989314,
+      "predict_seconds": 8.655243200002587,
+      "origin": "cached_e2_reference",
+      "delta_accuracy_pp": 0.0,
+      "delta_macro_f1_pp": 0.0
+    },
+    {
+      "name": "no_dog",
+      "features": 3776,
+      "accuracy": 0.3485714285714286,
+      "macro_f1": 0.2963592235118849,
+      "feature_seconds": 17.18569969999953,
+      "fit_seconds": 40.300520799995866,
+      "predict_seconds": 14.747876900000847,
+      "origin": "fit_e3",
+      "delta_accuracy_pp": -8.999999999999996,
+      "delta_macro_f1_pp": -7.137255517612395
+    },
+    {
+      "name": "no_illumination",
+      "features": 3776,
+      "accuracy": 0.45,
+      "macro_f1": 0.3696853371120638,
+      "feature_seconds": 16.695521800007555,
+      "fit_seconds": 55.13248359999852,
+      "predict_seconds": 11.657654399998137,
+      "origin": "fit_e3",
+      "delta_accuracy_pp": 1.1428571428571455,
+      "delta_macro_f1_pp": 0.19535584240549797
+    },
+    {
+      "name": "global_lbp",
+      "features": 59,
+      "accuracy": 0.24857142857142858,
+      "macro_f1": 0.22300507547720416,
+      "feature_seconds": 13.859988299998804,
+      "fit_seconds": 1.0435129999968922,
+      "predict_seconds": 0.1874517999967793,
+      "origin": "fit_e3",
+      "delta_accuracy_pp": -18.999999999999996,
+      "delta_macro_f1_pp": -14.472670321080466
+    }
+  ],
+  "test_used": false,
+  "production_model_changed": false,
+  "intermediate_sample": "angry/Training_11185740.jpg",
+  "reference_note": "Gamma=0.2 reference is the original deployed pipeline, not the E2 validation winner; reference times come from E2."
+}

@@ -1,0 +1,8 @@
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+Dự án đã hiện thực một pipeline FER truyền thống có thể giải thích, từ chuẩn bị mặt, chuẩn hóa quang học đến đặc trưng không gian và SVM. Cùng logic trích đặc trưng được dùng cho train và inference; artifact gắn version giúp tránh nạp sai biểu diễn. Hệ thống có CLI train/evaluate/diagnose, công cụ xuất nhãn và frontend phục vụ demo ảnh, camera, EDA và đánh giá.
+
+Đóng góp thực nghiệm là bộ bằng chứng phân tầng, khảo sát tham số, ablation và điểm gãy có nguồn truy vết. HOG vẫn cao hơn LBP trên test gốc. Gamma 0,5 chỉ tốt nhất trong E2 trên validation nhỏ; lượt chọn model rộng hơn không tìm được ứng viên LBP thỏa điều kiện thay model. E4 chỉ ra độ bền tương đối khi giảm sáng đồng đều và failure mode rõ dưới black mask.
+
+Hạn chế lớn nhất là dữ liệu chưa xác nhận ánh sáng không đều thật, chưa xác minh tách người và chưa có phân tích thống kê nhiều lần chạy. Các giới hạn này không được bù bằng ảnh demo hoặc bằng việc resize ảnh lên kích thước lớn hơn. Vì vậy, kết luận cuối là hệ thống triển khai được và có các quan sát hữu ích, nhưng giả thuyết tổng quát về xử lý ánh sáng thực còn cần kiểm chứng.
+
+Hướng phát triển tiếp theo ưu tiên chất lượng giao thức và bằng chứng trước việc thêm tính năng giao diện: dữ liệu ánh sáng có kiểm soát, tách người, holdout mới, ablation đúng failure mode và đo end-to-end trên phần cứng xác định. Nhãn đầu ra tiếp tục được xem là dự đoán biểu cảm trên ảnh, không kết luận trạng thái cảm xúc thật của con người.

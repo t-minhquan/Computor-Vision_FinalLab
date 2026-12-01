@@ -19,7 +19,7 @@ def test_frontend_and_assets_are_served(tmp_path):
         assert 'id="upload-form"' in response.text
         assert response.headers["cache-control"] == "no-store"
         static_dir = Path(__file__).resolve().parents[1] / "src/api/static"
-        for asset in ("app.js", "style.css"):
+        for asset in ("app.js", "evidence.js", "style.css"):
             version = sha256((static_dir / asset).read_bytes()).hexdigest()[:12]
             assert f'/static/{asset}?v={version}' in response.text
             assert client.get(f"/static/{asset}?v={version}").status_code == 200

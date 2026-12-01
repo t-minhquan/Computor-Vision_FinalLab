@@ -20,9 +20,13 @@ def test_colab_bundle_contains_code_data_and_pinned_versions(tmp_path, image_byt
         assert bundle.testzip() is None
         names = bundle.namelist()
         assert "src/training/train.py" in names
+        assert "src/experiment_utils.py" in names
+        assert "src/experiments/exp_05_model_selection.py" in names
+        assert "src/evaluation/diagnose.py" in names
         assert "data/raw/train/happy/sample.png" in names
         assert all(not name.startswith(("models/", "data/raw/test/", ".venv/")) for name in names)
         manifest = json.loads(bundle.read("colab_manifest.json"))
+        assert "matplotlib" in manifest["dependencies"]
         requirements = bundle.read("requirements-colab.txt").decode()
         assert manifest["training_images"] == 1
         for name, value in manifest["dependencies"].items():
@@ -197,6 +201,7 @@ def test_training_cell_uses_setup_interpreter_instead_of_stale_variable(tmp_path
     commands = []
 
     def popen(command, **kwargs):
+        assert kwargs["env"]["MPLBACKEND"] == "Agg"
         commands.append(command)
         return SimpleNamespace(stdout=iter(["Extracting neutral: 2 images\n"]), wait=lambda: 0)
 

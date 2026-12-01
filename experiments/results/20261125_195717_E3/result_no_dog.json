@@ -1,0 +1,14 @@
+{
+  "variant": "no_dog",
+  "metrics": {
+    "name": "no_dog",
+    "features": 3776,
+    "accuracy": 0.3485714285714286,
+    "macro_f1": 0.2963592235118849,
+    "feature_seconds": 17.18569969999953,
+    "fit_seconds": 40.300520799995866,
+    "predict_seconds": 14.747876900000847,
+    "origin": "fit_e3"
+  },
+  "predictions_sha256": "f21f918fb7afcbee902be8d38faa1308dea4e9afd3e018f1f26d8e17225251a1"
+}

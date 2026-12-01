@@ -1,0 +1,14 @@
+{
+  "variant": "full",
+  "metrics": {
+    "name": "full",
+    "features": 3776,
+    "accuracy": 0.43857142857142856,
+    "macro_f1": 0.3677317786880088,
+    "feature_seconds": 12.263781199988443,
+    "fit_seconds": 44.763985799989314,
+    "predict_seconds": 8.655243200002587,
+    "origin": "cached_e2_reference"
+  },
+  "predictions_sha256": "a92acc5a0118ad7569b615cf39b09f60dff2e3a678cf60c7a47ecb242deae5e5"
+}

@@ -1,0 +1,37 @@
+\chapter{TRUY VẾT BẰNG CHỨNG VÀ CẤU HÌNH}
+\input{tables/traceability}
+\section{Các tham số chính}
+\begin{longtable}{p{.38\textwidth}p{.55\textwidth}}
+\caption{Cấu hình mốc được đối chiếu với mã nguồn.}\\\toprule Thành phần & Giá trị\\\midrule\endfirsthead
+\toprule Thành phần & Giá trị (tiếp)\\\midrule\endhead
+\multicolumn{2}{r}{Còn tiếp ở trang sau}\\\endfoot\bottomrule\endlastfoot
+Mặt chuẩn hóa & Xám, 128×128; resize không khôi phục chi tiết 48×48.\\
+Gamma ảnh & 0,2; preset gamma05 dùng 0,5 với artifact riêng.\\
+DoG & Sigma 1 và 4; kernel 17×17; giữ dấu.\\
+Contrast & Alpha 0,1; tau 10; epsilon $10^{-8}$.\\
+Spatial LBP & P8/R1; 59 bins/ô; 64 ô; 3.776 chiều; L1.\\
+HOG & Cell 16, block 32, stride 16, 9 bins; 1.764 chiều.\\
+SVM & RBF, C=10, gamma=scale, class\_weight=balanced.\\
+API & 5 MiB, 12 megapixel; một ảnh và đúng một mặt ở chế độ thường.\\
+Camera & Một request đang chạy; tối đa 4 lần/giây; frame giới hạn; không là tracker 30 fps.\\
+\end{longtable}
+\chapter{MÃ NGUỒN CHỌN LỌC VÀ CÁCH TÁI LẬP}
+\section{Chuỗi đặc trưng dùng chung}
+\lstinputlisting[language=Python,caption={Phần trích đặc trưng và kiểm tra artifact được chụp từ source hiện tại.},basicstyle=\ttfamily\scriptsize,breaklines=true]{listings/core.py}
+\section{Chạy ứng dụng}
+Các lệnh dưới đây chạy từ thư mục gốc dự án FER, không phải thư mục report. Việc cài dependency cần kết nối mạng và chỉ thực hiện khi được người dùng cho phép; báo cáo này không tự tải dữ liệu hoặc gói phần mềm.
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+.venv\Scripts\python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python -m src.pipeline --input data/sample_test/face.jpg --cropped-faces
+.venv\Scripts\python -m src.evaluation.export_labels
+\end{lstlisting}
+Huấn luyện hoặc đánh giá phải dùng đúng feature type và model path. Không chạy lại chỉ để tạo số liệu mới cho báo cáo này. Artifact cũ giữ nguyên; một thay đổi inference không được ghép với weights cũ nếu version không phù hợp.
+\section{Tái tạo bảng và hình báo cáo}
+Chạy \texttt{.venv\textbackslash Scripts\textbackslash python scripts/build\_fer\_report.py} từ gốc dự án để đồng bộ tài nguyên. Script đọc JSON/CSV, tạo bảng, hình vector và manifest hash. Chạy script biên dịch trong report khi có XeLaTeX/BibTeX; không bật tự tải package khi chưa có đồng ý truy cập mạng.
+\chapter{THÔNG TIN NHÓM VÀ NỘI DUNG CHỜ XÁC NHẬN}
+\section{Danh tính và phân công}
+Danh sách thành viên, MSSV, giảng viên và tỷ lệ đóng góp chưa được cung cấp cho báo cáo FER. Không sao chép danh sách nhóm Data Mining chỉ vì sử dụng cùng mẫu trình bày. Bảng dưới là vị trí chờ xác nhận, không phải phân công đã xảy ra.
+\begin{tabularx}{\textwidth}{lXXX}\toprule STT & Họ tên / MSSV & Nhiệm vụ thực tế & Tỷ lệ xác nhận\\\midrule
+--- & Chưa xác nhận & Chưa xác nhận & Chưa xác nhận\\\bottomrule\end{tabularx}
+\section{Những giới hạn kiểm chứng của bản báo cáo}
+Ba tài liệu nghiên cứu được lấy từ đề cương có sẵn; hai nguồn dữ liệu/phần mềm từ README và tài liệu API liên quan. Chưa truy cập internet để xác minh lại thư mục tham khảo. Số liệu dự án đối chiếu artifact cục bộ; không khẳng định đã chạy lại toàn bộ huấn luyện. Trạng thái biên dịch và kiểm tra PDF được ghi riêng trong BUILD\_VALIDATION.json, không sao chép chứng nhận của repo mẫu.

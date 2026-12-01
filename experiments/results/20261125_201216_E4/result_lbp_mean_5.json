@@ -1,0 +1,23 @@
+{
+  "model": "lbp",
+  "condition": {
+    "name": "mean_5",
+    "family": "mean_cap",
+    "value": 5
+  },
+  "metrics": {
+    "model": "lbp",
+    "condition": "mean_5",
+    "family": "mean_cap",
+    "requested_level": 5,
+    "images": 350,
+    "accuracy": 0.4342857142857143,
+    "macro_f1": 0.4022954579915324,
+    "actual_mean_gray": 4.506959402901786,
+    "masked_fraction": 0.0,
+    "all_black_images": 0,
+    "unique_predictions": 7,
+    "evaluation_seconds": 37.40689030000067
+  },
+  "predictions_sha256": "9687812519f89119733ae63fc191b2dd518a45df908409cc23cbb83af8efec77"
+}

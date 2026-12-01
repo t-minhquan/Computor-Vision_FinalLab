@@ -1,0 +1,13 @@
+file,true_label,tier,std_gray,shadow_ratio,mean_gray,measurement_error,hog_prediction,lbp_prediction,hog_correct,lbp_correct
+neutral/PublicTest_9076186.jpg,neutral,C1,23.55795355456534,0.00421142578125,86.00762939453125,,neutral,neutral,True,True
+disgust/PublicTest_89570683.jpg,disgust,C1,24.76249233132118,0.00225830078125,116.498046875,,disgust,disgust,True,True
+angry/PrivateTest_56252993.jpg,anger,C1,24.531386833583774,0.00030517578125,145.49932861328125,,anger,anger,True,True
+sad/PublicTest_26039746.jpg,sadness,C1,21.116307054226894,0.00042724609375,148.06500244140625,,sadness,happiness,True,False
+happy/PrivateTest_8861456.jpg,happiness,C2,46.3631899957163,0.023193359375,113.03778076171875,,fear,happiness,False,True
+happy/PrivateTest_61167984.jpg,happiness,C2,48.67553503303164,0.0205078125,163.8294677734375,,happiness,sadness,True,False
+happy/PrivateTest_42875973.jpg,happiness,C2,33.72898353963606,0.00738525390625,176.80169677734375,,happiness,happiness,True,True
+fear/PrivateTest_89129667.jpg,fear,C2,45.43469128686377,0.0001220703125,201.48126220703125,,fear,fear,True,True
+fear/PrivateTest_54158185.jpg,fear,C3,66.75852380329533,0.3662109375,84.99969482421875,,neutral,neutral,False,False
+fear/PrivateTest_22731792.jpg,fear,C3,60.763737245291374,0.03515625,156.41851806640625,,surprise,surprise,False,False
+sad/PublicTest_23355730.jpg,sadness,C3,48.32410025769033,0.336669921875,75.00482177734375,,neutral,happiness,False,False
+angry/PrivateTest_91043500.jpg,anger,C3,66.26744273801883,0.060302734375,136.2769775390625,,happiness,happiness,False,False

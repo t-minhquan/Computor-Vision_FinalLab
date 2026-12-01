@@ -80,6 +80,7 @@ data_mining/logs/
 /experiments/runs/*
 !/experiments/runs/.gitkeep
 /experiments/results/**/*.npz
+/experiments/results/**/features_*.npy
 /experiments/results/**/*.pt
 /experiments/tb_logs/
 /experiments/*.db
@@ -111,3 +112,15 @@ pdf/use_api.md
 !/models/
 /models/*
 !/models/.gitkeep
+
+# Portable report compiler and downloaded TeX cache.
+/.tools/
+/report/*.aux
+/report/*.bbl
+/report/*.blg
+/report/*.log
+/report/*.toc
+/report/*.lof
+/report/*.lot
+/report/*.out
+/report/compile-output.txt

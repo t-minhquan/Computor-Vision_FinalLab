@@ -1,0 +1,26 @@
+\chapter{THIẾT LẬP THỰC NGHIỆM}
+\section{Các phạm vi đo độc lập}
+\input{tables/protocol}
+Các số liệu lịch sử phải được đọc theo phạm vi của từng lượt chạy. Toàn test cung cấp kết quả của hai artifact mốc; E2/E3 là nghiên cứu trên split phát triển nhỏ; E4 là can thiệp tổng hợp trên tập con test. Lượt chọn model mới dùng tập phát triển khác sau xử lý trùng, vì vậy thay đổi điểm số không thể quy hết cho thay tham số.
+\section{Định nghĩa chỉ số}
+Với ma trận $M$, hàng $i$ là nhãn thật và cột $j$ là dự đoán. $TP_i=M_{ii}$, $FP_i=\sum_j M_{ji}-TP_i$, $FN_i=\sum_j M_{ij}-TP_i$. Khi mẫu số bằng 0, phải giữ cùng quy ước thư viện đánh giá đã dùng, không tự đổi để cải thiện điểm.
+\begin{align}
+\mathrm{Accuracy}&=\frac{\sum_i M_{ii}}{\sum_{ij}M_{ij}},\\
+\mathrm{Precision}_i&=\frac{TP_i}{TP_i+FP_i},\qquad
+\mathrm{Recall}_i=\frac{TP_i}{TP_i+FN_i},\\
+F1_i&=\frac{2TP_i}{2TP_i+FP_i+FN_i},\qquad
+\mathrm{MacroF1}=\frac17\sum_{i=1}^7F1_i.
+\end{align}
+Macro F1 cho các lớp trọng số ngang nhau nhưng vẫn chịu bất định khi support rất thấp. Tỷ lệ theo hàng trong heatmap tương ứng phân bố dự đoán có điều kiện theo nhãn thật, không phải precision theo cột. Số đếm và tỷ lệ cần ghi rõ để tránh hiểu nhầm màu đậm do lớp nhiều mẫu.
+\section{Thiết kế E2 và E3}
+E2 khảo sát Gamma, DoG và cấu hình LBP quanh reference. Mỗi cấu hình fit SVM riêng trên cùng split. Biến thể P16/R2 thay đồng thời P và R, nên không thể tách tác động từng tham số. Contrast cố định; báo cáo không mô tả như đã khảo sát đầy đủ mọi tham số chính.
+
+E3 so full, no\_dog, no\_illumination và global\_lbp. Reference được tái sử dụng từ E2 theo artifact. Vì gamma=scale phụ thuộc phương sai đầu vào, khi thay biểu diễn thì kernel SVM hiệu dụng cũng thay đổi. Ablation là so sánh các pipeline hoàn chỉnh sau can thiệp, không phải kiểm nghiệm thuần một cơ chế độc lập trong mọi điều kiện.
+\section{Thiết kế E4}
+E4 dùng 350 ảnh phân tầng theo nhãn, cùng ảnh ở mọi mức. Hai model được đóng băng, không fit lại theo độ khó. Một nhánh chặn mean xám ở các cap 20, 15, 10, 5, 2, 0; nhánh khác che trái 0, 25, 50, 75, 90, 100\% chiều rộng. Ảnh gốc là tham chiếu riêng của nhánh dim, không gán cap giả cho ảnh gốc để vẽ đường.
+
+Mean cap là biến đổi pixel có kiểm soát, không là đo lux. Black mask xóa nội dung đồng thời thêm biên cứng. Hai phép thử kiểm tra các failure mode khác nhau; không gộp chúng thành một thước đo chung tên ``ánh sáng thực''.
+\section{Lượt chọn model bổ sung}
+Trên tập 8.000/2.000, so ba preset LBP với $C=1,10,100$ và một HOG $C=10$, tổng mười cấu hình. Chỉ ứng viên LBP có Macro F1 cao hơn lbp\_C10 và Accuracy không thấp hơn mới đủ điều kiện; xếp theo F1, Accuracy và C nhỏ hơn. HOG là control, không tự động thay model ứng dụng bằng một loại đặc trưng khác.
+
+Protocol lưu seed, split và môi trường; cache có version/checksum. Resume giữ các fit hoàn tất, không lưu trạng thái bên trong một SVC.fit đang bị ngắt. Refit tùy chọn lưu artifact mới ở output riêng, không ghi đè models/fer.joblib. Báo cáo chỉ xác nhận kết quả đã có artifact, không mặc định refit đã được thực hiện.

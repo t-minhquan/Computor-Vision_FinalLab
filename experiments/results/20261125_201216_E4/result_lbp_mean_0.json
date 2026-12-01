@@ -1,0 +1,23 @@
+{
+  "model": "lbp",
+  "condition": {
+    "name": "mean_0",
+    "family": "mean_cap",
+    "value": 0
+  },
+  "metrics": {
+    "model": "lbp",
+    "condition": "mean_0",
+    "family": "mean_cap",
+    "requested_level": 0,
+    "images": 350,
+    "accuracy": 0.13428571428571429,
+    "macro_f1": 0.03382511694854264,
+    "actual_mean_gray": 0.0,
+    "masked_fraction": 0.0,
+    "all_black_images": 350,
+    "unique_predictions": 1,
+    "evaluation_seconds": 0.17111579999618698
+  },
+  "predictions_sha256": "e5c43c58cb348723cf30748c119005971f4c8887e4491036cc278faae3254b6f"
+}

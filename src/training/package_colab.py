@@ -15,6 +15,7 @@ TRAINING_PACKAGES = (
     "joblib",
     "Pillow",
     "opencv-python-headless",
+    "matplotlib",
 )
 
 

@@ -1,0 +1,38 @@
+{
+  "selection": "Post-evaluation illustrations, up to one original-correct/degraded-wrong case in each slot: HOG/mean20, HOG/shadow50, LBP/shadow25; distinct true labels, filename order. Does not change the test sample or metrics; not frequency estimates.",
+  "cases": [
+    {
+      "file": "angry/PrivateTest_51716447.jpg",
+      "true_label": "anger",
+      "prediction": "fear",
+      "actual_mean_gray": "19.4986572265625",
+      "unique_intensities": "34",
+      "masked_fraction": "0.0",
+      "model": "hog",
+      "condition": "mean_20",
+      "original_prediction": "anger"
+    },
+    {
+      "file": "disgust/PrivateTest_79216084.jpg",
+      "true_label": "disgust",
+      "prediction": "sadness",
+      "actual_mean_gray": "52.2027587890625",
+      "unique_intensities": "234",
+      "masked_fraction": "0.5",
+      "model": "hog",
+      "condition": "shadow_50",
+      "original_prediction": "disgust"
+    },
+    {
+      "file": "fear/PrivateTest_14639804.jpg",
+      "true_label": "fear",
+      "prediction": "sadness",
+      "actual_mean_gray": "111.69183349609375",
+      "unique_intensities": "240",
+      "masked_fraction": "0.25",
+      "model": "lbp",
+      "condition": "shadow_25",
+      "original_prediction": "fear"
+    }
+  ]
+}

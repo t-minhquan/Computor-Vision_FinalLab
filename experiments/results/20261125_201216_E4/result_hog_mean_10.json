@@ -1,0 +1,23 @@
+{
+  "model": "hog",
+  "condition": {
+    "name": "mean_10",
+    "family": "mean_cap",
+    "value": 10
+  },
+  "metrics": {
+    "model": "hog",
+    "condition": "mean_10",
+    "family": "mean_cap",
+    "requested_level": 10,
+    "images": 350,
+    "accuracy": 0.5257142857142857,
+    "macro_f1": 0.48289186841337767,
+    "actual_mean_gray": 9.504520786830357,
+    "masked_fraction": 0.0,
+    "all_black_images": 0,
+    "unique_predictions": 7,
+    "evaluation_seconds": 16.63633619999746
+  },
+  "predictions_sha256": "56c5d7d937da94ede9edb0c9e220c6e0370dd9aa65fde95cf35522f6685b87f7"
+}

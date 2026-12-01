@@ -1,0 +1,14 @@
+{
+  "variant": "global_lbp",
+  "metrics": {
+    "name": "global_lbp",
+    "features": 59,
+    "accuracy": 0.24857142857142858,
+    "macro_f1": 0.22300507547720416,
+    "feature_seconds": 13.859988299998804,
+    "fit_seconds": 1.0435129999968922,
+    "predict_seconds": 0.1874517999967793,
+    "origin": "fit_e3"
+  },
+  "predictions_sha256": "4927121bd0a6aa678eea9d05f4d12f947ca66362b9b22d865b87efb44d489f6b"
+}

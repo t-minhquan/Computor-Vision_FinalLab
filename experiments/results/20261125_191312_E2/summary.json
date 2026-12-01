@@ -1,0 +1,112 @@
+{
+  "started_at": "2026-11-25T19:18:02+07:00",
+  "finished_at": "2026-11-25T19:40:12+07:00",
+  "protocol": "protocol.json",
+  "train_images": 2800,
+  "validation_images": 700,
+  "source_unique_images": 27434,
+  "subset_study": true,
+  "excluded_images": 1275,
+  "results": [
+    {
+      "name": "reference",
+      "factor": "reference",
+      "features": 3776,
+      "accuracy": 0.43857142857142856,
+      "macro_f1": 0.3677317786880088,
+      "feature_seconds": 12.263781199988443,
+      "fit_seconds": 44.763985799989314,
+      "predict_seconds": 8.655243200002587
+    },
+    {
+      "name": "gamma_0.1",
+      "factor": "gamma",
+      "features": 3776,
+      "accuracy": 0.43714285714285717,
+      "macro_f1": 0.364903619220226,
+      "feature_seconds": 12.52859200000239,
+      "fit_seconds": 44.632328899999266,
+      "predict_seconds": 7.929992600009427
+    },
+    {
+      "name": "gamma_0.5",
+      "factor": "gamma",
+      "features": 3776,
+      "accuracy": 0.45,
+      "macro_f1": 0.37743593058611624,
+      "feature_seconds": 10.113563999999315,
+      "fit_seconds": 42.81266080000205,
+      "predict_seconds": 9.112410600006115
+    },
+    {
+      "name": "gamma_1",
+      "factor": "gamma",
+      "features": 3776,
+      "accuracy": 0.4342857142857143,
+      "macro_f1": 0.36092273533847047,
+      "feature_seconds": 10.147400499990908,
+      "fit_seconds": 54.839323099993635,
+      "predict_seconds": 10.556148500007112
+    },
+    {
+      "name": "sigma1_1.5",
+      "factor": "sigma1",
+      "features": 3776,
+      "accuracy": 0.4442857142857143,
+      "macro_f1": 0.3702150893529147,
+      "feature_seconds": 13.614445500003058,
+      "fit_seconds": 43.17207080000662,
+      "predict_seconds": 10.043892500005313
+    },
+    {
+      "name": "sigma1_2",
+      "factor": "sigma1",
+      "features": 3776,
+      "accuracy": 0.44285714285714284,
+      "macro_f1": 0.3635536729585612,
+      "feature_seconds": 14.301387900006375,
+      "fit_seconds": 45.46267690000241,
+      "predict_seconds": 7.6284611000010045
+    },
+    {
+      "name": "sigma2_2",
+      "factor": "sigma2",
+      "features": 3776,
+      "accuracy": 0.43,
+      "macro_f1": 0.3337070637313277,
+      "feature_seconds": 10.451063800006523,
+      "fit_seconds": 44.61699690000387,
+      "predict_seconds": 9.07456190000812
+    },
+    {
+      "name": "sigma2_8",
+      "factor": "sigma2",
+      "features": 3776,
+      "accuracy": 0.44857142857142857,
+      "macro_f1": 0.36459827518068055,
+      "feature_seconds": 12.956509099996765,
+      "fit_seconds": 43.62655269999232,
+      "predict_seconds": 8.062109700011206
+    },
+    {
+      "name": "lbp16_r2",
+      "factor": "lbp",
+      "features": 15552,
+      "accuracy": 0.4228571428571429,
+      "macro_f1": 0.3519577065186254,
+      "feature_seconds": 22.520992300007492,
+      "fit_seconds": 603.7190065999894,
+      "predict_seconds": 141.33136009999726
+    }
+  ],
+  "best_observed_config": "gamma_0.5",
+  "intermediate_sample": {
+    "file": "angry/Training_11185740.jpg",
+    "true_label": "anger",
+    "sha256": "5f8e66312c05ab22007592a78ab6dd8d42a618f32ffac81a36987e848c828a36",
+    "split": "validation"
+  },
+  "selection_rule": "Highest validation Macro-F1 among tested one-factor configurations; first configuration breaks ties. Not a joint optimum.",
+  "test_used": false,
+  "production_model_changed": false
+}

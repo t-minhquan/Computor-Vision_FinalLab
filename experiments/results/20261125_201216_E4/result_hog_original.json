@@ -1,0 +1,23 @@
+{
+  "model": "hog",
+  "condition": {
+    "name": "original",
+    "family": "original",
+    "value": null
+  },
+  "metrics": {
+    "model": "hog",
+    "condition": "original",
+    "family": "original",
+    "requested_level": null,
+    "images": 350,
+    "accuracy": 0.6228571428571429,
+    "macro_f1": 0.6175523104325794,
+    "actual_mean_gray": 129.17232840401786,
+    "masked_fraction": 0.0,
+    "all_black_images": 0,
+    "unique_predictions": 7,
+    "evaluation_seconds": 21.66270440000517
+  },
+  "predictions_sha256": "36f0a52fc14b4b193c23fad02c84f69b69214aade7b3565b8f613253669c6cc0"
+}

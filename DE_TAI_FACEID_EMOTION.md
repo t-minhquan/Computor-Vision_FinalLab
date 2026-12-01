@@ -6,7 +6,7 @@
 - **Detailed Plan**: Thách thức, giải pháp, tiêu chí đánh giá, dữ liệu, thí nghiệm E1–E4 và tham khảo.
 - **References**: [Kiến trúc pipeline](PIPELINE_ARCHITECTURE.md), [hướng dẫn BTL](TOM_TAT_HUONG_DAN_BTL.md), [quy ước Markdown](agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-11-23T23:07:16+07:00
-- **Last Updated**: 2026-11-25T17:19:50+07:00
+- **Last Updated**: 2026-11-26T00:58:24+07:00
 
 ---
 
@@ -14,7 +14,7 @@
 **Trường Đại học Giao thông Vận tải TP. Hồ Chí Minh (UTH)**  
 **Đề tài:** Nhận diện cảm xúc khuôn mặt trong điều kiện ánh sáng không đồng đều
 
-**Trạng thái:** Đề xuất nghiên cứu; chưa có kết quả thực nghiệm. Các tham số và quy mô bên dưới là cấu hình dự kiến cần kiểm chứng.
+**Trạng thái:** Đã có demo, baseline và kết quả E1–E4 trên FER2013. Chưa xác nhận lợi ích đối với ánh sáng không đồng đều thực tế; RAF-DB và dữ liệu tự chụp bên dưới là kế hoạch ban đầu, chưa thu thập. Xem [đối chiếu PDF và cải thiện model](docs/PDF_ALIGNMENT_AND_IMPROVEMENT.md).
 
 ---
 
@@ -27,8 +27,9 @@
   - **Ứng dụng thực tế:** Demo phân loại biểu cảm khuôn mặt từ ảnh hoặc webcam khi ánh sáng thay đổi. Nhãn biểu cảm không dùng để kết luận mức độ chú ý hoặc trạng thái tâm lý của người được chụp.
 
 * **2. Dữ liệu thực tế:**  
-  - Dữ liệu dự kiến: *Real-world Affective Faces Database (RAF-DB)* và ảnh tự chụp bằng webcam/camera điện thoại tại môi trường lớp học có cửa sổ đón nắng xiên và đèn trần. Mỗi ảnh phải có nhãn một trong 7 cảm xúc.
-  - Quy mô: Tách biệt rõ ràng tập phát triển (Development set - 70%) dùng để khảo sát tham số và tập đánh giá (Evaluation set - 30%) được phân tầng độc lập.
+  - Dữ liệu đã dùng: FER2013, 28.709 ảnh train và 7.178 ảnh test theo hai thư mục gốc; E2/E3 dùng split phát triển từ train, E4 dùng 350 ảnh test. Thí nghiệm mới lọc file train trùng/xung đột nhãn trước khi chia.
+  - Dữ liệu bổ sung dự kiến: *Real-world Affective Faces Database (RAF-DB)* hoặc ảnh tự chụp bằng webcam/camera điện thoại dưới ánh sáng lệch. Chưa được dùng để báo cáo kết quả hiện tại.
+  - Chia tập thực tế: giữ FER2013 train/test riêng; E2/E3 chia nội bộ tập con train theo 80/20 seed 42. Tỉ lệ 70/30 thuộc kế hoạch dữ liệu mới ban đầu, không phải mô tả các lượt đã chạy.
   - Chia tập trước khi tạo biến thể ánh sáng; giữ ảnh cùng người/phiên chụp trong cùng tập khi có thông tin nhóm. Tập phát triển dùng huấn luyện và chọn tham số qua validation; tập đánh giá chỉ dùng sau khi khóa cấu hình.
 
 * **3. Thách thức chính ($C$):**  
@@ -105,6 +106,7 @@
 ## III. DỮ LIỆU ẢNH THỰC TẾ VÀ PHÂN TẦNG
 
 ### 1. Nguồn dữ liệu
+- **Dữ liệu đã thực nghiệm:** FER2013; nguồn và hướng dẫn chuẩn bị trong [README](README.md). Các kết quả E1–E4 không sử dụng RAF-DB hoặc dữ liệu lớp học dưới đây.
 - **Tập Real-world Affective Faces Database (RAF-DB):** Bộ dữ liệu cảm xúc thực tế chứa các ảnh có ánh sáng phức tạp tự nhiên.
 - **Tập kiểm thử hiện trường (In-house Classroom Dataset):** Dự kiến 10 tình nguyện viên thể hiện 7 biểu cảm dưới 3 điều kiện: đèn chuẩn, ánh sáng nghiêng $45^\circ$, và ngược sáng. Ghi nhãn cảm xúc theo biểu cảm được hướng dẫn, kiểm tra thủ công và loại ảnh mơ hồ.
 
@@ -128,15 +130,20 @@ Các ngưỡng là quy ước dự kiến, tính trên ảnh xám trước chu�
 * **Thí nghiệm E1 (Chứng cứ thách thức):**
   - Đánh giá baseline HOG thô + SVM trên 3 tầng $C_1, C_2, C_3$.
   - Mục tiêu: Kiểm tra giả thuyết hiệu năng FER giảm khi $C$ tăng, báo cáo cả trường hợp giả thuyết không được xác nhận.
-  - Trình bày 3 cặp ảnh nhận diện sai tiêu biểu cùng biểu đồ gradient giả do bóng đổ gây ra.
+  - Trình bày 3 ảnh nhận diện sai tiêu biểu cùng mask pixel tối và biểu đồ gradient; kiểm tra trực quan để phân biệt bóng đổ với biên biểu cảm, tóc, nền và góc mặt, không mặc định nguyên nhân là ánh sáng.
+  - Đã triển khai [CLI E1](src/experiments/exp_01_illumination.py), dùng lại dự đoán HOG/LBP trên cùng ảnh test; [hướng dẫn chạy](README.md#e1-đánh-giá-theo-ba-tầng-ánh-sáng). Các chỉ báo phân tầng chưa có nhãn ánh sáng để xác nhận, nên kết quả chỉ là bằng chứng thăm dò.
 
 * **Thí nghiệm E2 (Khảo sát tham số tiền xử lý và trích đặc trưng):**
+  - Đã triển khai [CLI E2](src/experiments/exp_02_parameters.py) và [hướng dẫn](README.md#e2-khảo-sát-tham-số-trên-validation): split phát triển cố định, một yếu tố mỗi lượt, checkpoint sau từng cấu hình. Mặc định khảo sát tập con 3.500 ảnh; có tùy chọn chạy toàn bộ tập phát triển. Không chọn tham số trên test và không ghi đè model ứng dụng.
+  - [Lượt E2 local](experiments/results/20261125_191312_E2/REPORT.md) đã hoàn tất 9 cấu hình trên 2.800 train / 700 validation. Đây là khảo sát tập con một seed, chưa phải xác nhận cấu hình tối ưu trên toàn bộ dữ liệu phát triển.
   - Khảo sát hệ số nén dải động Gamma $\gamma \in [0.1, 0.2, 0.5, 1.0]$.
   - Khảo sát độ lệch chuẩn Gaussian $\sigma_1 \in \{1.0, 1.5, 2.0\}$ và $\sigma_2 \in \{2.0, 4.0, 8.0\}$, chỉ xét $\sigma_1 < \sigma_2$ trong bộ lọc DoG.
   - Khảo sát cấu hình bán kính và số lân cận của LBP ($P=8, R=1$ so với $P=16, R=2$).
   - Xuất ảnh trung gian: Ảnh gốc $\rightarrow$ Gamma $\rightarrow$ DoG $\rightarrow$ chuẩn hóa tương phản $\rightarrow$ bản đồ LBP. Thay đổi một yếu tố mỗi lượt, giữ các yếu tố còn lại cố định; chọn tham số trên validation trong tập phát triển.
 
 * **Thí nghiệm E3 (Ablation Study - Đánh giá loại bỏ thành phần):**
+  - [Báo cáo E3 local](experiments/results/20261125_195717_E3/REPORT.md) đã hoàn tất bốn biến thể trên split phát triển E2; có CSV dự đoán, chênh lệch, ảnh trung gian và giới hạn diễn giải.
+  - Đã triển khai [CLI E3](src/experiments/exp_03_ablation.py), [hướng dẫn chạy](README.md#e3-đo-đóng-góp-từng-thành-phần): dùng nguyên split E2, kiểm tra hash ảnh, giữ mốc Gamma=0.2 và xuất chênh lệch từng biến thể so với full. Đây là ablation trên split phát triển, chưa phải xác nhận trên test độc lập.
   - Tiến hành tắt lần lượt:
     1. Bỏ bước lọc DoG (giữ Gamma + chuẩn hóa tương phản + Spatial-LBP + SVM).
     2. Bỏ toàn bộ chuỗi tiền xử lý ánh sáng (chạy trực tiếp LBP trên ảnh thô).
@@ -144,6 +151,8 @@ Các ngưỡng là quy ước dự kiến, tính trên ảnh xám trước chu�
   - So sánh Accuracy và Macro-F1 với pipeline đầy đủ trên cùng tập đánh giá, báo cáo chênh lệch thực đo cho từng biến thể. Giữ split và cấu hình SVM cố định, huấn luyện lại cho mỗi biểu diễn đặc trưng.
 
 * **Thí nghiệm E4 (Kiểm tra điểm gãy - Failure Mode Analysis):**
+  - [Báo cáo E4 local](experiments/results/20261125_201216_E4/REPORT.md) đã hoàn tất 350 ảnh test × hai model × 12 điều kiện; [nhận xét](experiments/results/20261125_201216_E4/OBSERVATIONS.md) ghi cả ưu thế khi giảm sáng đồng đều và failure mode của LBP khi che đen cứng, không quy đổi pixel thành lux.
+  - Đã triển khai [CLI E4](src/experiments/exp_04_failure.py), [hướng dẫn](README.md#e4-kiểm-tra-giới-hạn-khi-giảm-sáng-và-tăng-vùng-tối): hai model đóng băng, cùng mẫu test phân tầng seed 42, hai chuỗi giảm mean và tăng mask trái độc lập. Mặc định 350 ảnh, có tùy chọn toàn test; checkpoint theo model/điều kiện, kiểm tra hash ảnh và model khi resume.
   - Tăng độ khó nhân tạo bằng cách giảm cường độ sáng trung bình của ảnh xuống các mức cực hạn ($[20, 15, 10, 5, 2, 0]$ giá trị pixel) và tăng tỷ lệ bóng tối nhân tạo.
   - Chỉ tạo biến thể từ ảnh tập đánh giá, không thay đổi nhãn hoặc huấn luyện lại. Vẽ Accuracy và Macro-F1 theo mức suy giảm, phân tích các ca mất chi tiết và so với giả thuyết ở Mục I.B.3. Không đặt trước ngưỡng thất bại hoặc quy đổi pixel thành lux.
 

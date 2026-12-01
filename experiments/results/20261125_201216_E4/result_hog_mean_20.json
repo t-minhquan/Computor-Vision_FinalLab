@@ -1,0 +1,23 @@
+{
+  "model": "hog",
+  "condition": {
+    "name": "mean_20",
+    "family": "mean_cap",
+    "value": 20
+  },
+  "metrics": {
+    "model": "hog",
+    "condition": "mean_20",
+    "family": "mean_cap",
+    "requested_level": 20,
+    "images": 350,
+    "accuracy": 0.5742857142857143,
+    "macro_f1": 0.5535709092310702,
+    "actual_mean_gray": 19.502053571428572,
+    "masked_fraction": 0.0,
+    "all_black_images": 0,
+    "unique_predictions": 7,
+    "evaluation_seconds": 21.815133399999468
+  },
+  "predictions_sha256": "2006fb1b73920bff82c7ca6c4ec05bc148f6e0b26c30ebb224452d2878419c87"
+}

@@ -1,0 +1,23 @@
+{
+  "model": "lbp",
+  "condition": {
+    "name": "original",
+    "family": "original",
+    "value": null
+  },
+  "metrics": {
+    "model": "lbp",
+    "condition": "original",
+    "family": "original",
+    "requested_level": null,
+    "images": 350,
+    "accuracy": 0.6028571428571429,
+    "macro_f1": 0.5850413328509484,
+    "actual_mean_gray": 129.17232840401786,
+    "masked_fraction": 0.0,
+    "all_black_images": 0,
+    "unique_predictions": 7,
+    "evaluation_seconds": 38.43951820000075
+  },
+  "predictions_sha256": "6c9960686284fca1e2c5627e2ee186b852fbc6ce9807e5a8c21c0b7bde32da47"
+}

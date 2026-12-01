@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-02T00:17:02+07:00",
+  "data_dir": "D:\\Download\\Computor-Vision_FinalLab\\data\\real_photos",
+  "input_images": 90,
+  "duplicate_policy": "Keep first sorted file per SHA256; record exclusions.",
+  "input_policy": "Pillow primary frame (including phone MPO .jpg), EXIF transpose, RGB, longest edge <=1920, LANCZOS; no JPEG re-encoding.",
+  "roi_policy": "Haar exactly one face, shared 128x128 ROI; no fallback or manual crop.",
+  "label_policy": "Emotion from filename; condition from folder; not independently verified.",
+  "fitting": false,
+  "parameter_selection": false,
+  "production_model_changed": false,
+  "models": {
+    "lbp": {
+      "path": "D:\\Download\\Computor-Vision_FinalLab\\models\\fer.joblib",
+      "sha256": "b307f43e2fb0c6ba964d9a4ab8f2bf27d43a3d109db21c660734c86021e2dca2"
+    },
+    "hog": {
+      "path": "D:\\Download\\Computor-Vision_FinalLab\\models\\hog_baseline.joblib",
+      "sha256": "994f4b29fc05f73e43e2ce77ceed8bb2fa87c8c616cea516438fcf9487751f77"
+    }
+  },
+  "environment": {
+    "python": "3.12.6",
+    "numpy": "2.2.6",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "4.12.0.88",
+    "scikit-learn": "1.9.1"
+  },
+  "source_sha256": {
+    "D:\\Download\\Computor-Vision_FinalLab\\src\\evaluation\\real_photos.py": "c0b4062b46a4c113570dab76e5c615d4e5a3dc3e7789aa9c854cb3276f7fae23",
+    "src\\pipeline.py": "2250f7fa33b156c4f14c4fb36091e20d3c96bacd9b2494d8160afa6e58e771f3",
+    "src\\preprocessing\\face_crop.py": "44eb050f680465c46e63d60741ee0a6ef44e124cc1e3caf6cf8f75ecd8603370",
+    "src\\experiment_utils.py": "f49b9ae6bc6ec135f6af6447c4a2865181a1b2a8014e3a43df3ba7c45ffce62f",
+    "src\\feature_extraction\\lbp_descriptor.py": "e32f87bdecae9e2c98c55a78794c4ea05dee50d1a1dd94d565ddb31538a4eb25",
+    "src\\feature_extraction\\hog_descriptor.py": "e4ee97e5bce4767e0469d8951ff24fb5964e3b96c9c7c3d1d775ef1614e28ef5",
+    "src\\preprocessing\\gamma_correction.py": "1158b0c0144d60e5ffb62f9d3f09b926525c41fdfdc47f9267751ca0bf57f60a",
+    "src\\preprocessing\\dog_filter.py": "7ceb646d5c169a9a0e799aedc4da6d34d142b100b85bcb848db401ca23f9e95e",
+    "src\\preprocessing\\contrast_equalization.py": "64387b9868cabaa36c28f7f12f33de7ea63ab6c6c7abb96286e0b173d46be0a1",
+    "src\\emotion_recognition\\svm_fer_classifier.py": "dc54d2cad0d6dd661c58323288f5bc030b324914b7319bcbc02ae1f86b4faa06"
+  }
+}

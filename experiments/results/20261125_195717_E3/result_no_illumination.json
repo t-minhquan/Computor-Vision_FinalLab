@@ -1,0 +1,14 @@
+{
+  "variant": "no_illumination",
+  "metrics": {
+    "name": "no_illumination",
+    "features": 3776,
+    "accuracy": 0.45,
+    "macro_f1": 0.3696853371120638,
+    "feature_seconds": 16.695521800007555,
+    "fit_seconds": 55.13248359999852,
+    "predict_seconds": 11.657654399998137,
+    "origin": "fit_e3"
+  },
+  "predictions_sha256": "78654be26910cd64f99ef242a747ea4ee1e88273fb02d07f39aeabedb6fbc42b"
+}

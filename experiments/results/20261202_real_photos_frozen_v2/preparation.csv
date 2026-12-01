@@ -1,0 +1,90 @@
+file,condition,subject,source_subject,take,true_label,sha256,duplicate_of,source_width,source_height,source_format,exif_orientation,prepared_width,prepared_height,face_box,error
+backlight/P01_anger_01.JPG,backlight,P01,P01,01,anger,51369adcb8edb6913735f9386270b51db628e76cdb0c8c1745f976c5e756151d,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_anger_02.JPG,backlight,P01,P01,02,anger,5640470df9f086b213db3cfbeb328f48f4456c83de248b08a4970b545d927da0,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_disgust_01.JPG,backlight,P01,P01,01,disgust,4cc2e1a72b0d0682cb8c6982ad3d3baf6e519703e338b1d47c2667f6a2ddd6dc,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_fear_01.JPG,backlight,P01,P01,01,fear,481f0635ab20b78a98ca53e56b1a0bcf66e74de0ef351447d4664b786c9908d3,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_happiness_01.JPG,backlight,P01,P01,01,happiness,0769e6aeb1f42f8fc29f5691d6ebda7292864a3b69eeb82a013787f1a407314f,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_happiness_02.JPG,backlight,P01,P01,02,happiness,1f133968842ab25c5f8d2f90f50687820197cefae038224ff162a3cce83a7742,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_neutral_01.JPG,backlight,P01,P01,01,neutral,5bfecfed54e1b0f72adcfd5876d8efd756d65af0492a2239691ac5fb646da078,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_sadness_01.JPG,backlight,P01,P01,01,sadness,4cc84d0d64fa2543fd396ccffde7a4381b55343ee15e7aa8aa728c3b9f87370d,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_surprise_01.JPG,backlight,P01,P01,01,surprise,83bd19e4baea161cc691b7882da14d01009e8e9370a93b65ebb72fca2c519f00,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P01_surprise_02.JPG,backlight,P01,P01,02,surprise,dc80ad690baac064365fb39118f1724bc9818976788035093532cdd31099e989,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 0.
+backlight/P02_anger_1.jpg,backlight,P02,P02,1,anger,186530565e93e9f06cb5e0f85e8e52d6380c4ad1f8ce9d99d255b7a335da2fd4,,2316,3088,MPO,1,1440,1920,"[320, 384, 766, 766]",
+backlight/P02_disgust_1.jpg,backlight,P02,P02,1,disgust,2e95649cc729c3dfeaf606df66a8f1f8b2795e5785b3e3611505fd115659a2ce,,2316,3088,MPO,1,1440,1920,"[280, 332, 758, 758]",
+backlight/P02_disgust_2.jpg,backlight,P02,P02,2,disgust,4929c1b56cdb72e4635cbe2f70e5a50f531d3329eb9840713838ed47106423a2,,2316,3088,JPEG,1,1440,1920,,Expected exactly one face; found 2.
+backlight/P02_fear_1.jpg,backlight,P02,P02,1,fear,8f457355c5762ffdd51603e5493896524fb25e4a919a7164595993f0e4669836,,2316,3088,MPO,1,1440,1920,"[320, 338, 378, 378]",
+backlight/P02_happiness_1.jpg,backlight,P02,P02,1,happiness,bb6e04b3c95c266413d3e1cc5866aa94a72458d8e279ead17e504e26c921fc87,,1925,2567,MPO,1,1440,1920,,Expected exactly one face; found 2.
+backlight/P02_happiness_2.jpg,backlight,P02,P02,2,happiness,836170709a6f637407b0493fb1cee44dc02cfc3bcb9fb17e8f8c71b6b12ccd47,,2316,3088,MPO,1,1440,1920,"[334, 386, 656, 656]",
+backlight/P02_sadness_1.jpg,backlight,P02,P02,1,sadness,1dfc5d2d190155a66487418fb21b6106ceb45342bb5ff24b8970fbd31cf6e38a,,2316,3088,MPO,1,1440,1920,,Expected exactly one face; found 0.
+backlight/P02_surprise_1.jpg,backlight,P02,P02,1,surprise,41213577219700b2cfa456fe837679367b18844b8d31ad0c173c9d93adf358d0,,2316,3088,MPO,1,1440,1920,"[546, 708, 272, 272]",
+backlight/P02_surprise_2.jpg,backlight,P02,P02,2,surprise,33a392b53069cf0800d717875249f07bd5a808baec91ab93caf706c982b62a3c,,2316,3088,MPO,1,1440,1920,"[320, 222, 398, 398]",
+backlight/P03_anger_01.jpg,backlight,P03,P03,01,anger,a9d0184b1f6a80d23c1d69a6d3ec4a830065c1f6422c724c64813e9ba8c0c77b,,800,1067,JPEG,1,800,1067,"[217, 107, 438, 438]",
+backlight/P03_disgust_01.jpg,backlight,P03,P03,01,disgust,58e066bf501385a05916cf2068171e81132032d40c09fa0340372ddefd3b1bc6,,800,1067,JPEG,1,800,1067,"[239, 182, 372, 372]",
+backlight/P03_fear_01.jpg,backlight,P03,P03,01,fear,ebd61d6f7b55be2ad501bb4e8ee07fe15fb7f7daee0b2066cd7581e13bc24cb7,,800,1067,JPEG,1,800,1067,"[219, 101, 379, 379]",
+backlight/P03_fear_02.jpg,backlight,P03,P03,02,fear,17269c87889f1884aac82d700197cd60fb5a39c14799dafa0f2def18e8420f66,,800,1067,JPEG,1,800,1067,"[191, 195, 388, 388]",
+backlight/P03_happiness_01.jpg,backlight,P03,P03,01,happiness,0c59323e05d7d0c6cafad91dead5ad99529e99ab2d6665f08ba29ef810b1d01f,,800,1067,JPEG,1,800,1067,"[229, 80, 441, 441]",
+backlight/P03_neutral_01.jpg,backlight,P03,P03,01,neutral,09a7aea11f6720fc6605f0aaf71d1b24dbcdbf2cee1dfffee4550f8b7f222d70,,800,1067,JPEG,1,800,1067,"[179, 223, 438, 438]",
+backlight/P03_neutral_02.jpg,backlight,P03,P03,02,neutral,a4d4c2e1c8958b7f421d4c731f22d28ae1b45e7aa3177ce1ebb154b024984458,,800,1067,JPEG,1,800,1067,"[198, 148, 408, 408]",
+backlight/P03_sadness_01.jpg,backlight,P03,P03,01,sadness,5f669ee2285765669fe8ec0acbd8cd54c5a973daba097cd6c49e2ced6d8b435e,,800,1067,JPEG,1,800,1067,"[209, 129, 456, 456]",
+backlight/P03_surprise_01.jpg,backlight,P03,P03,01,surprise,f820392949b5676834a42262c889ec5a76990dbf0c992de41015c3fd07010243,,800,1067,JPEG,1,800,1067,"[199, 82, 433, 433]",
+backlight/P03_surprise_02.jpg,backlight,P03,P03,02,surprise,310f363c5b296464309d957895689bf61f6b0c1a464fef5d09db3bb6db05dbfd,,800,1067,JPEG,1,800,1067,"[199, 63, 469, 469]",
+backlight/Po2_neutral_1.jpg,backlight,P02,Po2,1,neutral,192f13b3603f4e8fdda01be461a6839a59b6607e892cc596e8675820c4178d06,,2316,3088,MPO,1,1440,1920,"[296, 388, 364, 364]",
+even_light/P01_anger_01.JPG,even_light,P01,P01,01,anger,c150ac3db71abe00fac26f550c48f20e0333cc17341c731204c1f7b943bc7388,,3088,2316,JPEG,5,1440,1920,"[282, 658, 872, 872]",
+even_light/P01_anger_02.JPG,even_light,P01,P01,02,anger,83559dbbb4cc64655ac1e7cdead4d0b5cfe26f8e2cbf4532ad50227e01d15902,,3088,2316,JPEG,5,1440,1920,"[246, 634, 914, 914]",
+even_light/P01_disgust_01.JPG,even_light,P01,P01,01,disgust,9f0350d61d3e4d527a56e0c3fccdb0e5f264c4e85076770ceef92e819a5d56d2,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 2.
+even_light/P01_fear_01.JPG,even_light,P01,P01,01,fear,0fbfaa19ef89f64e5293850a673066fa9988c82c46f96810d03f14dbc16ddbd9,,3088,2316,JPEG,5,1440,1920,"[236, 534, 918, 918]",
+even_light/P01_happiness_01.JPG,even_light,P01,P01,01,happiness,f7b6c01b71041d82b799064dfdc02b42952ca394568d6b384e005b954f013541,,3088,2316,JPEG,5,1440,1920,"[260, 572, 872, 872]",
+even_light/P01_happiness_02.JPG,even_light,P01,P01,02,happiness,3c351579378dd76eb5bcc59d5ebca32524ccebab77a96c6dd99c93f5404f7bde,,3088,2316,JPEG,5,1440,1920,"[184, 528, 972, 972]",
+even_light/P01_neutral_01.JPG,even_light,P01,P01,01,neutral,6b4c2c6b6479d5bde827efda52d28cc4fa62c00f0f3551208456af7aaf5b7eda,,3088,2316,JPEG,5,1440,1920,"[252, 594, 888, 888]",
+even_light/P01_sadness_01.JPG,even_light,P01,P01,01,sadness,0a82f92ed63e60d9c0c9e6c48e85e23b7aee839fd932c162ab7cc16bb2f8696e,,3088,2316,JPEG,5,1440,1920,"[260, 508, 910, 910]",
+even_light/P01_surprise_01.JPG,even_light,P01,P01,01,surprise,6f12bf1ddec8b161df96c96be5a4a7e4a3c60c66d02e0637b30026a85a973d0d,,3088,2316,JPEG,5,1440,1920,"[260, 586, 868, 868]",
+even_light/P02_anger_01.jpg,even_light,P02,P02,01,anger,4658df65ec0cce140d1c56a6346144bf726412591e2e5969f7e00121a7e243d5,,3088,2316,MPO,6,1440,1920,"[96, 348, 1110, 1110]",
+even_light/P02_disgust_1.jpg,even_light,P02,P02,1,disgust,089e081ad3f8722c7ddaf4fc4dd0d2bdb7960c0ca7bacc267c01d38da4123894,,3088,2316,MPO,6,1440,1920,,Expected exactly one face; found 2.
+even_light/P02_disgust_2.jpg,even_light,P02,P02,2,disgust,0b71b72e48c375b40f463a49041640d3eae17d3a90fd85493808c456d66807d4,,3088,2316,MPO,6,1440,1920,"[168, 384, 964, 964]",
+even_light/P02_fear_1.jpg,even_light,P02,P02,1,fear,8ac56a238391889a30b0286b1b51905b64a47429293b5fefc7b5f872bc334183,,3088,2316,MPO,6,1440,1920,"[142, 244, 1012, 1012]",
+even_light/P02_happiness_1.jpg,even_light,P02,P02,1,happiness,dada385822e9baafee4a7dc1b80e5ba546d33f91e3a9d8dad58dc1b07021a6d0,,3088,2316,MPO,6,1440,1920,"[178, 140, 966, 966]",
+even_light/P02_neutral_01.jpg,even_light,P02,P02,01,neutral,d511013c06b2fb108810442ffa19eed8af3ebb2166fb03c2dc7eee9c34828a97,,3088,2316,MPO,6,1440,1920,,Expected exactly one face; found 2.
+even_light/P02_neutral_2.jpg,even_light,P02,P02,2,neutral,d8d7a6bfdcaf5aa75368c7f4b96df5f6a51183bddda5ee7212cc2dfed7d60cd0,,3088,2316,MPO,6,1440,1920,"[198, 150, 940, 940]",
+even_light/P02_sadness_01.jpg,even_light,P02,P02,01,sadness,360ad0f8999a3b2dbde73ae9149bd055251c0152e7146a51209354fef30ca949,,3088,2316,MPO,6,1440,1920,"[88, 118, 1142, 1142]",
+even_light/P02_surprise_1.jpg,even_light,P02,P02,1,surprise,32617e6ca6aab9fa7f45e1ea70f4001b873d43663ab18af7459e7f579423ecb7,,3088,2316,MPO,6,1440,1920,"[192, 118, 966, 966]",
+even_light/P02_surprise_2.jpg,even_light,P02,P02,2,surprise,59cf6f5f8d33f3639c44ab419d268c6ee7d85fdc2ab5bce7991a42aa0b267114,,3088,2316,MPO,6,1440,1920,,Expected exactly one face; found 2.
+even_light/P03_anger_01.jpg,even_light,P03,P03,01,anger,c741c8920c8e13455f9af071b4f38b3fa3ca452cfdc7663c58b881b63948add0,,800,1067,JPEG,1,800,1067,"[217, 109, 445, 445]",
+even_light/P03_disgust_01.jpg,even_light,P03,P03,01,disgust,ead6d5c5120f17b36ec176ead5bf81ae50a42997a1c394648269fd56a553b70c,,800,1067,JPEG,1,800,1067,"[245, 187, 365, 365]",
+even_light/P03_fear_01.jpg,even_light,P03,P03,01,fear,6f17403f823b8430f341bbebf64de443f2640f0a112526ded9455e0942941342,,800,1067,JPEG,1,800,1067,"[213, 97, 396, 396]",
+even_light/P03_fear_02.jpg,even_light,P03,P03,02,fear,f90b658e8988c083e6039802e16ea0cebbcd39ea82ee1eba421cfeaf2869bacc,,800,1067,JPEG,1,800,1067,"[193, 192, 389, 389]",
+even_light/P03_happiness_01.jpg,even_light,P03,P03,01,happiness,253376ba1f7c09a6adbdb6ebefb682f24e6ab41d3c948772416e00650081bc5f,,800,1067,JPEG,1,800,1067,"[217, 73, 463, 463]",
+even_light/P03_neutral_01.jpg,even_light,P03,P03,01,neutral,6e5663d6bef3ff9234865dd2665bc87942216bee16ebf1eeeae87a81af605bfe,,800,1067,JPEG,1,800,1067,"[177, 223, 442, 442]",
+even_light/P03_neutral_02.jpg,even_light,P03,P03,02,neutral,7c1667c0768a877447ad54c9a1d7929fda89cfa71accbe6eecd282df8e9f38ce,,800,1067,JPEG,1,800,1067,"[201, 158, 393, 393]",
+even_light/P03_sadness_01.jpg,even_light,P03,P03,01,sadness,9372cf7543a4a08922fdb36728845682033d30be33e70ffa539d5360fe694b6d,,800,1067,JPEG,1,800,1067,"[212, 132, 453, 453]",
+even_light/P03_surprise_01.jpg,even_light,P03,P03,01,surprise,0258398057ffa3ad4c72c3aac59e6078bcd8db4ca0572528c2909298e696f303,,800,1067,JPEG,1,800,1067,"[196, 84, 431, 431]",
+even_light/P03_surprise_02.jpg,even_light,P03,P03,02,surprise,dd14bae4bbf52a1a33938298f72191c44cc31b79194b06c822137f2ab6a3d2ad,,800,1067,JPEG,1,800,1067,"[200, 64, 473, 473]",
+side_light/P01_anger_01.JPG,side_light,P01,P01,01,anger,1e2accb48fe60cd34b79f81cdf76adeddbdc0372cc1e8c2253e18875debb14b2,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 2.
+side_light/P01_anger_02.JPG,side_light,P01,P01,02,anger,7e2f64d017c41b0986cbe5b4c81157b216af4d82ee5bf5382145d2bb78794b91,,3088,2316,JPEG,5,1440,1920,"[532, 890, 314, 314]",
+side_light/P01_disgust_01.JPG,side_light,P01,P01,01,disgust,0c7d6904e2fdd576c25a02a61668925e3301050213689aa4fce90e191f88b140,,3088,2316,JPEG,5,1440,1920,"[290, 464, 924, 924]",
+side_light/P01_fear_01.JPG,side_light,P01,P01,01,fear,b2cd21d63a54064132517c41650b95ab8b9c0f67fa65763ce285db49c9c602a6,,3088,2316,JPEG,5,1440,1920,"[334, 474, 876, 876]",
+side_light/P01_happiness_01.JPG,side_light,P01,P01,01,happiness,4667acb093af157c72c14c9075c9a79eb84db480943a99ec13a0cc19ddd427b4,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 2.
+side_light/P01_happiness_02.JPG,side_light,P01,P01,02,happiness,2c65ac1605404bb733c08d77f67a4b2d0bf688a29c2359be4623e2ff5be41420,,3088,2316,JPEG,5,1440,1920,,Expected exactly one face; found 2.
+side_light/P01_neutral_01.JPG,side_light,P01,P01,01,neutral,3a04e826f4f7d29d942d4e31f6dc0df69a48ba79ea09990f7202ef357b3b48c8,,3088,2316,JPEG,5,1440,1920,"[308, 490, 818, 818]",
+side_light/P01_sadness_01.JPG,side_light,P01,P01,01,sadness,20b65b116d99568fc1270c8e989b63c78ddc0112835460623ee2da12a59ae3fe,,3088,2316,JPEG,5,1440,1920,"[324, 580, 782, 782]",
+side_light/P01_surprise_01.JPG,side_light,P01,P01,01,surprise,c58edab48e64dc8b427092d26f5c4f0a3a2c210497bea42762db0fdbd67d0be1,,3088,2316,JPEG,5,1440,1920,"[314, 518, 792, 792]",
+side_light/P01_surprise_02.JPG,side_light,P01,P01,02,surprise,b49eb2aff65cac2fda7a1831f8773653379d07471afcfa25a32ade70e7b40f81,,3088,2316,JPEG,5,1440,1920,"[328, 536, 756, 756]",
+side_light/P02_anger_1.jpg,side_light,P02,P02,1,anger,d7ffe57bc0739c109e7df7cd6d2bffec8ff7773b58aeb8616b923eb3e10b3c97,,3088,2316,MPO,6,1440,1920,"[144, 434, 1040, 1040]",
+side_light/P02_anger_2.jpg,side_light,P02,P02,2,anger,559d283419b4c9eb35098617135d052a6acb21a2255fe616f72621efcf5bdc81,,3088,2316,MPO,6,1440,1920,"[132, 416, 1068, 1068]",
+side_light/P02_disgust_1.jpg,side_light,P02,P02,1,disgust,7bbf2cc73487ca0e55ebc037b3fd5b0ecd8aed7c7ac88bb1b31f8af96b214e18,,3088,2316,MPO,6,1440,1920,"[182, 440, 940, 940]",
+side_light/P02_fear_1.jpg,side_light,P02,P02,1,fear,a5594762034d67d6252fa7433ec9b44ff1ea438402c05af1887f150285acdf26,,3088,2316,MPO,6,1440,1920,"[112, 442, 1002, 1002]",
+side_light/P02_happiness_1.jpg,side_light,P02,P02,1,happiness,215f0ceedb81718f9d6a3482138b46618488801b759e338c34f496c68c2978aa,,3088,2316,MPO,6,1440,1920,"[170, 408, 916, 916]",
+side_light/P02_happiness_2.jpg,side_light,P02,P02,2,happiness,9911143bb2964d4194c133838e75f16fd7224abd3fed63db32a65e6aa85a684d,,3088,2316,MPO,6,1440,1920,"[168, 400, 926, 926]",
+side_light/P02_neutral_1.jpg,side_light,P02,P02,1,neutral,280c131f21bdb2de96ee26248796851a06880b9a336aa4b552b7dbacd75735f8,,3088,2316,MPO,6,1440,1920,"[162, 418, 958, 958]",
+side_light/P02_sadness_1.jpg,side_light,P02,P02,1,sadness,19d93c56e46a0f2d56b31108bb07bf5048d636de32590b5d94b92b405d2f6930,,3088,2316,MPO,6,1440,1920,"[108, 486, 1030, 1030]",
+side_light/P02_surprise_1.jpg,side_light,P02,P02,1,surprise,dba99d2d71d115b0b1447ab9ad2f12c029e8a958bb7bc63fb96257d79271b97a,,3088,2316,MPO,6,1440,1920,,Expected exactly one face; found 3.
+side_light/P02_surprise_2.jpg,side_light,P02,P02,2,surprise,957f18149d3a5e9f833c0e419a62b5c4fd619f85277933c75087c174564018ea,,3088,2316,MPO,6,1440,1920,,Expected exactly one face; found 2.
+side_light/P03_anger_01.jpg,side_light,P03,P03,01,anger,dbd0239fe9a5578e47ea1a6c77ddd8fc74919a8a2b7f3bfb9722a42ffbcc49d0,,800,1067,JPEG,1,800,1067,"[212, 100, 456, 456]",
+side_light/P03_disgust_01.jpg,side_light,P03,P03,01,disgust,f5606708442851a0e924ad604aed82ba2cf698006e0fb292a1087cf36253bc76,,800,1067,JPEG,1,800,1067,"[241, 185, 371, 371]",
+side_light/P03_fear_01.jpg,side_light,P03,P03,01,fear,fa41cb481171ee931c54392fed5e9ebe14219198fba218ba666d5b133b7f74d3,,800,1067,JPEG,1,800,1067,"[212, 99, 393, 393]",
+side_light/P03_fear_02.jpg,side_light,P03,P03,02,fear,3331de49923da236b469721eb39fe63673cc8541171fc4745fc9c2fe2ea0e15d,,800,1067,JPEG,1,800,1067,"[193, 195, 388, 388]",
+side_light/P03_happiness_01.jpg,side_light,P03,P03,01,happiness,613e7da32e7e60fa3ca864c9390233f9cac26c2fba2469db1d6660a61ce43fb4,,800,1067,JPEG,1,800,1067,"[219, 72, 462, 462]",
+side_light/P03_neutral_01.jpg,side_light,P03,P03,01,neutral,05cf87c1e64b78ae4411607c7a211e7ede7ce4bfabbe02c2065ec9509c6360f7,,800,1067,JPEG,1,800,1067,"[181, 225, 436, 436]",
+side_light/P03_neutral_02.jpg,side_light,P03,P03,02,neutral,c818cebad74f283478f69f3ab971c242677c9905f39e4582456beadda05c440d,,800,1067,JPEG,1,800,1067,"[199, 154, 400, 400]",
+side_light/P03_sadness_01.jpg,side_light,P03,P03,01,sadness,88d10761b6454d6486c3de74b65bf11b5c43b6f7cdf62d5a428903d2089961b8,,800,1067,JPEG,1,800,1067,"[213, 136, 449, 449]",
+side_light/P03_surprise_01.jpg,side_light,P03,P03,01,surprise,6372315f21aaf839f6e142b051738b487d0125069e9f90f226f2a9311153f475,,800,1067,JPEG,1,800,1067,"[193, 83, 435, 435]",
+side_light/P03_surprise_02.jpg,side_light,P03,P03,02,surprise,98fdc99314c47bd822b71baeeacb92db906686d54c132f371f8494d1d26a04c9,,800,1067,JPEG,1,800,1067,"[195, 62, 480, 480]",

@@ -13,6 +13,8 @@ DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "fer.jobli
 BASELINE_MODEL_PATH = DEFAULT_MODEL_PATH.with_name("hog_baseline.joblib")
 FEATURE_SPECS = {
     "lbp": (FEATURE_SIZE, FEATURE_VERSION),
+    "lbp_gamma05": (FEATURE_SIZE, "gamma05-dog1-4-contrast01-10-lbp8r1-grid8-l1-v1"),
+    "lbp_raw": (FEATURE_SIZE, "gray128-lbp8r1-grid8-l1-v1"),
     "hog": (HOG_FEATURE_SIZE, HOG_FEATURE_VERSION),
 }
 

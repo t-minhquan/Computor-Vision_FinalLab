@@ -1,0 +1,25 @@
+\chapter{CƠ SỞ LÝ THUYẾT}
+\section{Mô hình ảnh và kỳ vọng chuẩn hóa}
+Mô hình gần đúng $I(x,y)=L(x,y)R(x,y)$ tách thành phần chiếu sáng $L$ và phản xạ $R$. Trong thực tế, ảnh còn chịu giới hạn cảm biến, lượng tử hóa, pose và phản xạ phức tạp. Chuỗi chuẩn hóa không ước lượng hoàn chỉnh hai thành phần này; nó chỉ tạo biểu diễn được kỳ vọng ít nhạy hơn với một số biến thiên quang học.
+\section{Gamma Correction}
+\begin{equation}I_\gamma=255\left(\frac{I}{255}\right)^{\gamma_{img}}.\label{eq:gamma}\end{equation}
+Với $0<\gamma_{img}<1$, các mức thấp được nâng lên tương đối mạnh hơn mức cao. Phép biến đổi đơn điệu này không đổi thứ tự pixel trong điều kiện số thực lý tưởng, nhưng việc lượng tử hóa và clipping có thể làm nhiều giá trị trùng nhau. Model mốc dùng 0,2; E2 khảo sát các giá trị khác. Không nhầm tham số này với gamma trong kernel SVM.
+\section{Difference of Gaussians}
+\begin{equation}D=G_{\sigma_1}*I_\gamma-G_{\sigma_2}*I_\gamma,\qquad\sigma_1<\sigma_2.\label{eq:dog}\end{equation}
+DoG dùng hai mức làm mịn để giảm thành phần biến thiên chậm. Mốc hiện tại là $\sigma_1=1$, $\sigma_2=4$, kernel $17\times17$. Phép trừ phải giữ dấu; ép uint8 sớm sẽ làm mất phần âm và làm sai chuỗi xử lý. DoG cũng không thể phân biệt hoàn hảo biên bóng với biên hình thái nếu chúng cùng nằm trong dải tần còn lại.
+\section{Chuẩn hóa tương phản bền vững}
+\begin{align}
+I_1&=\frac{D}{\max\{(\operatorname{mean}|D|^\alpha)^{1/\alpha},\epsilon\}},\\
+I_2&=\frac{I_1}{\max\{(\operatorname{mean}\min(\tau,|I_1|)^\alpha)^{1/\alpha},\epsilon\}},\\
+I_{norm}&=127.5[\tanh(I_2/\tau)+1].\label{eq:contrast}
+\end{align}
+Code dùng $\alpha=0.1$, $\tau=10$, $\epsilon=10^{-8}$ và chuyển về uint8 ở cuối. Chuẩn hóa hai lần hạn chế ảnh hưởng của giá trị cực trị; tanh nén dải động. Epsilon bảo vệ trường hợp ảnh hằng hoặc năng lượng rất thấp, không có nghĩa ảnh không còn thông tin sẽ được phục hồi. Pipeline mốc không bổ sung CLAHE.
+\section{Spatial Uniform LBP}
+\begin{equation}\operatorname{LBP}_{P,R}=\sum_{p=0}^{P-1}s(g_p-g_c)2^p,\quad s(z)=\begin{cases}1&z\geq0\\0&z<0.\end{cases}\end{equation}
+Với $P=8,R=1$, điểm lân cận được lấy trên vòng tròn và nội suy song tuyến. Code dùng biên phản xạ. Một mẫu uniform có không quá hai lần chuyển bit khi đi hết vòng tròn. Có 58 mẫu như vậy và một bin gom non-uniform, tổng 59 bins. Không áp dụng bất biến xoay vì cấu trúc định hướng của vùng mặt có ý nghĩa đối với biểu cảm.
+
+Ảnh $128\times128$ chia thành $8\times8$ ô, mỗi ô $16\times16$. Nối 64 histogram cho vector $64\cdot59=3776$ chiều, chuẩn hóa L1 bằng tổng vector; vector toàn 0 được bảo vệ khỏi chia 0. Global LBP chỉ còn 59 chiều, làm mất vị trí tương đối các cấu trúc. Tính bất biến của LBP dưới biến đổi đơn điệu áp dụng chung không suy ra bất biến trước bóng cục bộ hoặc nhiễu đảo thứ tự pixel.
+\section{HOG và SVM}
+HOG mốc dùng cửa sổ 128, ô 16, block 32, stride 16 và 9 bins hướng, cho $7\times7\times4\times9=1764$ chiều. Gamma nội bộ HOG bị tắt để baseline dùng ảnh xám thô. Chuẩn hóa block giảm phần nhạy tương phản nhưng không làm HOG miễn nhiễm với che khuất.
+\begin{equation}K(\mathbf{x},\mathbf{x}')=\exp[-\gamma_{svm}\|\mathbf{x}-\mathbf{x}'\|^2].\end{equation}
+SVM RBF tạo ranh giới phi tuyến trên đặc trưng thủ công. Mốc là $C_{svm}=10$, gamma=scale, class\_weight=balanced. SVC dùng chiến lược huấn luyện đa lớp One-vs-One. Đây không phải MLP, không có lớp Softmax trong pipeline. Giá trị decision function là điểm phân biệt, không được tự chuyển thành phần trăm tin cậy \cite{svc}.

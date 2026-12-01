@@ -1,0 +1,18 @@
+\chapter{DỮ LIỆU VÀ PHÂN TÍCH KHÁM PHÁ}
+\section{Nguồn và tổ chức dữ liệu}
+Dữ liệu thực tế nằm trong \path{data/raw/train} và \path{data/raw/test}, gồm lần lượt 28.709 và 7.178 ảnh mặt xám $48\times48$. Nguồn sử dụng được README trỏ tới bản FER2013 trên Kaggle \cite{ferdata}. Báo cáo mô tả bản dữ liệu đang có trong workspace, không khẳng định đã tự kiểm chứng toàn bộ chuỗi nguồn gốc hay điều kiện gán nhãn của dữ liệu gốc.
+
+Ground truth lấy từ thư mục lớp, không lấy từ output model. Các alias \texttt{angry}, \texttt{happy}, \texttt{sad} được ánh xạ sang \texttt{anger}, \texttt{happiness}, \texttt{sadness}; những lớp còn lại giữ nguyên. Thứ tự chuẩn trong mã nguồn là neutral, happiness, sadness, surprise, anger, disgust, fear. Giữ cùng thứ tự là điều kiện cần để đọc đúng ma trận và vector chỉ số.
+\input{tables/distribution}
+\begin{figure}[htbp]\centering\includegraphics[width=.95\textwidth]{figures/distribution.pdf}\caption{Phân bố nhãn trong hai tập dữ liệu.}\label{fig:distribution}\ReportNote{Nguồn: results.json; số lượng đếm từ thư mục dữ liệu được frontend sử dụng.}\end{figure}
+\section{Mất cân bằng và chất lượng quan sát}
+Lớp Vui vẻ chiếm nhiều ảnh nhất trong cả hai tập; Ghê tởm ít nhất. Vì vậy, Accuracy có thể che giấu lớp khó hoặc ít mẫu. Macro F1 và chỉ số từng lớp được sử dụng song song, không thay bằng biểu đồ xác suất do model không xuất xác suất đã hiệu chuẩn.
+
+Kích thước nhỏ làm mất nếp mặt, chi tiết mống mắt và vùng khóe miệng. Resize 128 pixel giúp chuẩn hóa hình học và cách chia ô, nhưng không tạo thêm bằng chứng thị giác. Ảnh mẫu chỉ giúp đọc tính đa dạng và nhãn; không được chọn vài ảnh đẹp để suy ra chất lượng tổng thể.
+\begin{figure}[htbp]\centering\includegraphics[width=.95\textwidth]{figures/samples.pdf}\caption{Bảy ảnh test cố định theo thứ tự lớp trong ứng dụng.}\ReportNote{Nguồn: ảnh mẫu cục bộ trong src/api/static/evidence; không phải tập đánh giá thay thế.}\end{figure}
+\section{Tập phát triển và kiểm soát trùng ảnh}
+Các lượt E2/E3 lịch sử dùng 3.500 ảnh từ train, chia phân tầng 2.800/700 với seed 42. Lượt chọn model bổ sung xử lý file trùng cùng nhãn và nhóm file giống hệt nhưng xung đột nhãn trước khi chia. Summary ghi 27.434 ảnh unique còn lại, 1.275 file bị loại; lấy 10.000 ảnh để chia 8.000 train và 2.000 validation. Không áp dụng ngược quy trình làm sạch này rồi gán lại cho kết quả test cũ.
+
+Kiểm tra trùng chính xác không tương đương kiểm tra cùng danh tính hoặc ảnh gần trùng. Phân tầng nhãn không bảo đảm tách người. Những giới hạn này ảnh hưởng diễn giải khả năng tổng quát hóa, đặc biệt khi chuyển từ FER2013 sang webcam hay ảnh điện thoại.
+\section{CSV nhãn dự đoán và nguyên tắc sử dụng}
+Công cụ export nhãn tạo CSV chứa đường dẫn tương đối, nhãn thật, nhãn dự đoán, trạng thái đúng/sai, latency và lỗi. Tên tiếng Việt là trường bổ sung để đọc, không sửa nhãn gốc. Bản export 7.178 dòng tái sử dụng dự đoán LBP đã lưu; không phải lượt suy luận mới và không được dùng dự đoán của model như ground truth để tự đánh giá chính model đó.

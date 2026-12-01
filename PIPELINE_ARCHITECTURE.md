@@ -6,7 +6,7 @@
 - **Detailed Plan**: Kiến trúc, module, dữ liệu, E1–E4 và giao diện triển khai dự kiến.
 - **References**: [Bản đề tài](DE_TAI_FACEID_EMOTION.md), [hướng dẫn BTL](TOM_TAT_HUONG_DAN_BTL.md), [quy ước Markdown](agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-11-23T23:07:16+07:00
-- **Last Updated**: 2026-11-25T16:30:28+07:00
+- **Last Updated**: 2026-11-26T09:19:49+07:00
 
 ---
 
@@ -14,7 +14,7 @@
 **Môn học:** Xử Lý Ảnh và Thị Giác Máy Tính (121036)  
 **Trường:** Đại học Giao thông Vận tải TP. Hồ Chí Minh (UTH)
 
-**Trạng thái:** Đã triển khai backend FastAPI, giao diện thử ảnh tại `/`, pipeline FER, CLI huấn luyện và kiểm thử. Frontend HTML/CSS/JavaScript nằm trong [thư mục static](src/api/static/), dùng cùng cổng và API backend. Chưa có dữ liệu thực tế, model đã huấn luyện hoặc kết quả E1–E4. Hướng dẫn chạy hiện tại xem [README](README.md); phần thí nghiệm bên dưới vẫn là thiết kế dự kiến.
+**Trạng thái:** Đã triển khai backend FastAPI, giao diện thử ảnh tại `/`, pipeline FER, CLI huấn luyện và kiểm thử. Frontend HTML/CSS/JavaScript nằm trong [thư mục static](src/api/static/), dùng cùng cổng và API backend. Đã có FER2013, hai model LBP/HOG, kết quả đánh giá và [E1](experiments/results/20261125_190458_E1/REPORT.md). E2 khảo sát tham số, E3 ablation có CLI dùng split phát triển; E4 có CLI kiểm tra hai model đóng băng trên test suy giảm nhân tạo. Hướng dẫn chạy xem [README](README.md).
 
 ## 1. TỔNG QUAN KIẾN TRÚC
 
@@ -108,9 +108,9 @@ Không huấn luyện lại hoặc điều chỉnh tham số từ kết quả t�
 
 ---
 
-## 4. CẤU TRÚC TRIỂN KHAI DỰ KIẾN
+## 4. CẤU TRÚC TRIỂN KHAI
 
-Các module xử lý ảnh, huấn luyện và API đã tồn tại; các script E1–E4 và notebook trong cây vẫn là phần dự kiến.
+Các module xử lý ảnh, huấn luyện, API và E1–E4 đã tồn tại. E2/E3 là thí nghiệm phát triển; E4 dùng model đóng băng và ảnh test.
 
 ```text
 Computor-Vision_FinalLab/
@@ -122,42 +122,61 @@ Computor-Vision_FinalLab/
 ├── requirements-dev.txt           # Công cụ kiểm thử và lint
 ├── models/                        # Model SVM cục bộ, không commit
 ├── data/
-│   ├── raw/                       # RAF-DB và ảnh tự chụp có nhãn cảm xúc
+│   ├── raw/                       # FER2013 train/test; dữ liệu bổ sung nếu có
 │   ├── processed/                 # train, validation, evaluation
 │   ├── stratified/                # C1_uniform, C2_sidelight, C3_harsh
 │   └── sample_test/
 ├── src/
 │   ├── __init__.py
+│   ├── experiment_utils.py        # I/O, hash, split, phân tầng, metrics; không import plotting/CLI
 │   ├── api/
-│   │   └── main.py                # FastAPI: health, emotions, predict
+│   │   ├── main.py                # FastAPI: health, emotions, predict
+│   │   └── static/                # FE ảnh/camera realtime, dữ liệu và đánh giá
 │   ├── preprocessing/
 │   │   ├── face_crop.py
 │   │   ├── gamma_correction.py
 │   │   ├── dog_filter.py
 │   │   └── contrast_equalization.py
 │   ├── feature_extraction/
-│   │   └── lbp_descriptor.py
+│   │   ├── lbp_descriptor.py
+│   │   └── hog_descriptor.py
 │   ├── emotion_recognition/
 │   │   └── svm_fer_classifier.py
 │   ├── training/
-│   │   └── train.py               # Huấn luyện SVM từ thư mục 7 nhãn
+│   │   ├── train.py               # Huấn luyện SVM từ thư mục 7 nhãn
+│   │   └── package_colab.py       # Đóng gói code và train cho Colab
+│   ├── evaluation/
+│   │   ├── evaluate.py
+│   │   ├── diagnose.py
+│   │   └── export_labels.py
+│   ├── experiments/
+│   │   ├── exp_01_illumination.py
+│   │   ├── exp_02_parameters.py
+│   │   ├── exp_03_ablation.py
+│   │   ├── exp_04_failure.py
+│   │   └── exp_05_model_selection.py
 │   └── pipeline.py
 ├── experiments/
-│   ├── run_experiment_E1.py
-│   ├── run_experiment_E2.py
-│   ├── run_experiment_E3.py
-│   └── run_experiment_E4.py
+│   └── results/                   # CSV, JSON, báo cáo và ảnh từng lượt
 ├── notebooks/
-│   └── experiment_analysis.ipynb
+│   ├── 01_train_fer_colab.ipynb
+│   ├── 02_train_hog_baseline_colab.ipynb
+│   ├── 02_select_fer_colab.ipynb
+│   └── 03_label_fer_test.ipynb
+├── docs/images/demo/              # Ảnh giao diện/ảnh kiểm tra tỉ lệ, giữ nguyên chất lượng
 ├── tests/
 └── README.md
 ```
 
+E1–E5 và CLI chẩn đoán dùng `src.experiment_utils` trực tiếp thay vì import helper từ script thí nghiệm khác. Module chung không import Matplotlib hoặc CLI; có thể dùng trên tiến trình train mà không kéo theo backend inline của notebook. Notebook đặt `MPLBACKEND=Agg` riêng cho subprocess train, không đổi backend hiển thị của kernel.
+
+Refactor không sửa công thức tiền xử lý, vector đặc trưng, model version hoặc file kết quả. Protocol/checkpoint lịch sử giữ nguyên; E5 vẫn từ chối resume khi source hash đã thay đổi. Các lệnh và notebook được giữ để tái lập; kết quả chọn cấu hình không cải thiện cũng là bằng chứng thực nghiệm cần bảo toàn.
+
 ---
 
-## 5. LỆNH CHẠY BACKEND VÀ THÍ NGHIỆM DỰ KIẾN
+## 5. LỆNH CHẠY BACKEND VÀ THÍ NGHIỆM
 
-Backend và CLI đã có mã nguồn. Cần chuẩn bị dữ liệu có nhãn để huấn luyện trước khi dự đoán; API chưa có model trả HTTP 503. Bốn lệnh thí nghiệm cuối mục vẫn là minh họa, chưa được triển khai.
+Backend và CLI đã có mã nguồn. API chưa có model trả HTTP 503. E1 dùng lại hai lượt đánh giá trên cùng ảnh; E2 fit SVM riêng trên split phát triển. Cài requirements-dev để có thư viện vẽ biểu đồ.
 
 ### Môi trường Windows
 
@@ -174,18 +193,20 @@ python -m venv .venv
 .venv\Scripts\python -m src.pipeline --input data/sample_test/sample_face.jpg
 ```
 
-### Bốn thí nghiệm
+### E1–E4
 
 ```powershell
 # E1: HOG + SVM trên ba tầng ánh sáng
-python experiments/run_experiment_E1.py --data_dir data/stratified
+.venv\Scripts\python -m src.experiments.exp_01_illumination --data-dir data/raw/test --hog-results experiments/results/20261125_183000_hog_eval --lbp-results experiments/results/20261125_165436_fer_eval
 
 # E2: Khảo sát tham số và xuất ảnh trung gian
-python experiments/run_experiment_E2.py --output_dir experiments/results/E2_params
+.venv\Scripts\python -m src.experiments.exp_02_parameters --train-dir data/raw/train --max-samples 3500
 
-# E3: Minh họa biến thể bỏ DoG; chạy các biến thể còn lại theo mục 3
-python experiments/run_experiment_E3.py --disable_dog True
+# E3: Ablation trên đúng split phát triển của E2
+.venv\Scripts\python -m src.experiments.exp_03_ablation --e2-results experiments/results/20261125_191312_E2
 
-# E4: Mức sáng trung bình theo pixel, không phải lux
-python experiments/run_experiment_E4.py --brightness_levels 20 15 10 5 2 0
+# E4: Hai model đóng băng, cùng mẫu test và mức suy giảm định trước
+.venv\Scripts\python -m src.experiments.exp_04_failure --data-dir data/raw/test --max-samples 350
 ```
+
+E2 mặc định khảo sát tập con 3.500 ảnh, split 80/20 với seed 42; `--max-samples 0` dùng toàn bộ ảnh phát triển hợp lệ. E3 dùng nguyên split E2, kiểm tra hash và fit ba ablation với mốc full Gamma=0.2. Kết quả phát triển chưa phải kiểm chứng cuối trên test. E4 mặc định lấy mẫu phân tầng 350 ảnh test với seed 42, không huấn luyện; đo giảm mean grayscale và mask trái riêng, có thể dùng `--max-samples 0` để chạy toàn test. Có thể chạy tiếp bằng `--resume --output-dir <thư_mục_kết_quả>` với cùng dữ liệu, model và tham số. Pixel không quy đổi thành lux, mask cứng chưa mô phỏng bóng đổ vật lý.

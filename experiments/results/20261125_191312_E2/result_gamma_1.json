@@ -1,0 +1,39 @@
+{
+  "config": {
+    "name": "gamma_1",
+    "factor": "gamma",
+    "gamma": 1.0,
+    "sigma1": 1.0,
+    "sigma2": 4.0,
+    "points": 8,
+    "radius": 1
+  },
+  "metrics": {
+    "name": "gamma_1",
+    "factor": "gamma",
+    "features": 3776,
+    "accuracy": 0.4342857142857143,
+    "macro_f1": 0.36092273533847047,
+    "feature_seconds": 10.147400499990908,
+    "fit_seconds": 54.839323099993635,
+    "predict_seconds": 10.556148500007112
+  },
+  "tiers": {
+    "C1": {
+      "images": 6,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.3333333333333333
+    },
+    "C2": {
+      "images": 297,
+      "accuracy": 0.45454545454545453,
+      "macro_f1": 0.34644522880762896
+    },
+    "C3": {
+      "images": 397,
+      "accuracy": 0.4156171284634761,
+      "macro_f1": 0.3790268899400688
+    }
+  },
+  "predictions_sha256": "682f6d07790e5b6c50cdae3942e7a44db957f5e352551bba3c9522ffd55901ca"
+}

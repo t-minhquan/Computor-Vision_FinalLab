@@ -1,0 +1,29 @@
+{
+  "measured_at": "2026-11-25T20:02:14+07:00",
+  "sample_file": "angry/Training_11185740.jpg",
+  "sample_sha256": "5f8e66312c05ab22007592a78ab6dd8d42a618f32ffac81a36987e848c828a36",
+  "stage": "128x128 grayscale immediately before LBP",
+  "scope": "One fixed validation sample; not a dataset-wide audit",
+  "variants": {
+    "full": {
+      "min": 8,
+      "max": 224,
+      "unique_intensities": 210
+    },
+    "no_dog": {
+      "min": 135,
+      "max": 141,
+      "unique_intensities": 7
+    },
+    "no_illumination": {
+      "min": 12,
+      "max": 221,
+      "unique_intensities": 206
+    },
+    "global_lbp": {
+      "min": 8,
+      "max": 224,
+      "unique_intensities": 210
+    }
+  }
+}

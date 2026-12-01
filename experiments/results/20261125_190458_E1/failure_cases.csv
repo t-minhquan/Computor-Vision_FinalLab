@@ -1,0 +1,4 @@
+file,true_label,tier,std_gray,shadow_ratio,mean_gray,measurement_error,hog_prediction,lbp_prediction,hog_correct,lbp_correct
+angry/PrivateTest_10131363.jpg,anger,C3,52.37183337433734,0.0626220703125,125.70794677734375,,sadness,sadness,False,False
+disgust/PrivateTest_19671520.jpg,disgust,C3,50.26766152328105,0.13665771484375,107.91748046875,,happiness,happiness,False,False
+fear/PrivateTest_10153550.jpg,fear,C3,76.84346940105998,0.12762451171875,144.75177001953125,,neutral,fear,False,True
