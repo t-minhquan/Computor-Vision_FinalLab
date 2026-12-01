@@ -6,7 +6,7 @@
 - **Detailed Plan**: Cài đặt, API, dữ liệu huấn luyện, kiểm thử và giới hạn hiện tại.
 - **References**: [Đề tài](DE_TAI_FACEID_EMOTION.md), [kiến trúc](PIPELINE_ARCHITECTURE.md), [FastAPI upload](https://fastapi.tiangolo.com/tutorial/request-files/), [giới hạn request](https://fastapi.tiangolo.com/advanced/request-body-limits/).
 - **Created**: 2026-11-23T23:23:17+07:00
-- **Last Updated**: 2026-11-26T14:48:10+07:00
+- **Last Updated**: 2026-12-02
 
 ---
 
@@ -15,6 +15,25 @@
 **Sau refactor:** các hàm nghiên cứu dùng chung nằm trong [experiment_utils.py](src/experiment_utils.py); các lệnh CLI và thuật toán giữ nguyên. Các ZIP Colab hiện có được giữ làm snapshot code cũ. Muốn đóng gói code refactor, dùng tên mới như `.tmp/fer2013_refactored_colab.zip`, không ghi đè gói trước. E5 kiểm tra hash source nên không resume lượt cũ bằng code đã thay đổi; vẫn đọc được kết quả cũ và không sửa protocol để bỏ qua kiểm tra. Xem [ghi nhận refactor](docs/REFACTOR.md).
 
 ## 1. Cài đặt và chạy
+
+### Tải model đã huấn luyện
+
+**[Tải hai model từ Google Drive](https://drive.google.com/drive/folders/1_mXlAjPgEFiLA6ckQ1wx76UzfQm7UhkH?usp=drive_link)** rồi đặt trực tiếp vào thư mục `models/` ở gốc project, giữ đúng tên:
+
+```text
+models/
+├── fer.joblib
+└── hog_baseline.joblib
+```
+
+| File | Vai trò |
+|---|---|
+| `fer.joblib` | Model chính LBP–SVM, cần cho dự đoán ảnh và camera/realtime |
+| `hog_baseline.joblib` | Baseline HOG–SVM, cần để dùng đầy đủ chức năng **Phân tích & so sánh** |
+
+Các file model không được theo dõi trong Git; clone repo chưa bao gồm model. **Dùng model tải sẵn thì không cần huấn luyện lại hoặc tải dataset để chạy demo.** Nếu thiếu model chính, backend vẫn mở được giao diện nhưng không dự đoán được; thiếu HOG thì dự đoán LBP vẫn dùng được. Chỉ nạp artifact từ nguồn tin cậy.
+
+### Cài môi trường và khởi động
 
 Dùng Python 3.12, chạy lệnh từ thư mục gốc dự án trên PowerShell:
 
@@ -26,7 +45,7 @@ python -m venv .venv
 
 Mở [giao diện thử ảnh](http://127.0.0.1:8000/) để chọn JPEG/PNG, xem trước và nhận diện cảm xúc. Frontend dùng HTML/CSS/JavaScript thuần, chạy cùng backend; không cần npm hoặc cổng riêng. Nếu server đang chạy từ trước khi cập nhật, dừng bằng Ctrl+C rồi chạy lại lệnh uvicorn trên.
 
-Giao diện hiển thị trạng thái model, kết quả tiếng Việt, thời gian xử lý và vùng mặt. Khi chưa có model, bạn vẫn xem trước ảnh được nhưng nút nhận diện bị khóa; huấn luyện và khởi động lại backend rồi nhấn **Kiểm tra lại**. Backend thiếu model trả HTTP 503. [Swagger UI](http://127.0.0.1:8000/docs) vẫn dùng được để thử API. Chỉ cần [requirements.txt](requirements.txt) khi chạy ứng dụng, [requirements-dev.txt](requirements-dev.txt) thêm công cụ kiểm thử.
+Giao diện hiển thị trạng thái model, kết quả tiếng Việt, thời gian xử lý và vùng mặt. Khi chưa có model, bạn vẫn xem trước ảnh được nhưng nút nhận diện bị khóa; tải model theo hướng dẫn trên (hoặc tự huấn luyện), khởi động lại backend rồi nhấn **Kiểm tra lại**. Backend thiếu model trả HTTP 503. [Swagger UI](http://127.0.0.1:8000/docs) vẫn dùng được để thử API. Chỉ cần [requirements.txt](requirements.txt) khi chạy ứng dụng, [requirements-dev.txt](requirements-dev.txt) thêm công cụ kiểm thử.
 
 **Phân tích & so sánh:** chọn ảnh hoặc chụp ảnh rồi quay về tab Nhận diện, chọn đúng loại ảnh và nhấn nút này. Giao diện hiện mặt 128×128 thực sự dùng để dự đoán, Gamma/DoG/contrast/bản đồ LBP và kết quả model chính cạnh HOG trên cùng ROI. Các bước không dùng trong preset được ghi rõ là bỏ qua. HOG được nạp một lần khi phân tích đầu tiên; thiếu/sai baseline vẫn xem được pipeline chính. Không áp dụng phần phân tích này cho realtime. Xem [API và giới hạn](docs/ANALYSIS_DEMO.md).
 
