@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
   <script src="/static/evidence.js" defer></script>
+  <script src="/static/system.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
@@ -22,6 +23,7 @@
         <button id="camera-tab" type="button" role="tab" aria-selected="false" aria-controls="camera-page" tabindex="-1"><img src="/static/assets/face-detection.svg" width="20" height="20" alt="">Camera</button>
         <button id="data-tab" type="button" role="tab" aria-selected="false" aria-controls="data-page" tabindex="-1"><img src="/static/assets/dataset.svg" width="20" height="20" alt="">Dữ liệu</button>
         <button id="evaluation-tab" type="button" role="tab" aria-selected="false" aria-controls="evaluation-page" tabindex="-1"><img src="/static/assets/analytics.svg" width="20" height="20" alt="">Đánh giá</button>
+        <button id="system-tab" type="button" role="tab" aria-selected="false" aria-controls="system-page" tabindex="-1"><img src="/static/assets/model-status.svg" width="20" height="20" alt="">Hệ thống</button>
       </nav>
       <a class="api-link" href="/docs">Tài liệu API</a>
     </div>
@@ -94,6 +96,16 @@
             <div class="prediction-focus"><img id="emotion-icon" class="emotion-icon" width="96" height="96" alt="" hidden><div><h3 id="emotion"></h3><p id="emotion-label" class="english-label"></p></div></div>
             <p id="result-mode" class="help"></p>
             <dl><div id="latency-row" hidden><dt><img src="/static/assets/processing.svg" width="20" height="20" alt="">Thời gian xử lý tại máy chủ</dt><dd id="latency"></dd></div><div id="box-row" hidden><dt><img src="/static/assets/face-detection.svg" width="20" height="20" alt="">Vùng xử lý (x, y, w, h) · px</dt><dd id="face-box"></dd></div></dl>
+            <div id="resource-block" class="resource-block" hidden>
+              <p class="eyebrow">PHẦN CỨNG &amp; TÀI NGUYÊN</p>
+              <dl class="resource-list">
+                <div><dt>Thiết bị xử lý</dt><dd id="res-device"></dd></div>
+                <div><dt>Tổng thời gian request (nhận file + pipeline)</dt><dd id="res-server"></dd></div>
+                <div id="res-stages-row" hidden><dt>Giải mã · Tìm mặt · Đặc trưng · SVM</dt><dd id="res-stages"></dd></div>
+                <div><dt>RAM tiến trình (thay đổi sau request)</dt><dd id="res-ram"></dd></div>
+                <div><dt>VRAM tiến trình (riêng / chia sẻ)</dt><dd id="res-vram"></dd></div>
+              </dl>
+            </div>
           </div>
           <p id="error" class="error" role="alert" hidden></p>
           <p id="error-hint" class="help" hidden></p>
@@ -162,6 +174,93 @@
         <p class="subtitle">So sánh HOG–SVM với Spatial LBP–SVM và xem mô hình thay đổi ra sao khi ảnh suy giảm.</p>
       </div>
       <div id="evaluation-content"></div>
+    </section>
+
+    <section id="system-page" class="page" role="tabpanel" aria-labelledby="system-tab" tabindex="0" hidden>
+      <div class="intro system-intro">
+        <div>
+          <p class="eyebrow">HỆ THỐNG · PHẦN CỨNG</p>
+          <h1>Mô hình đang chạy trên đâu?</h1>
+          <p class="subtitle">Tên phần cứng máy chủ đang dùng, RAM và VRAM tiến trình chiếm dụng, thời gian xử lý từng bước tính bằng mili giây.</p>
+        </div>
+        <div class="system-actions">
+          <label class="switch"><input id="system-auto" type="checkbox" checked> Tự cập nhật 2 giây</label>
+          <button id="system-refresh" class="secondary" type="button">Làm mới</button>
+        </div>
+      </div>
+      <p id="system-error" class="error" role="alert" hidden></p>
+
+      <section class="panel device-hero" aria-labelledby="device-heading">
+        <div class="device-chip">CPU</div>
+        <div class="device-copy">
+          <p class="eyebrow" id="device-heading">THIẾT BỊ XỬ LÝ CỦA PIPELINE</p>
+          <h2 id="sys-device">Đang nhận diện phần cứng…</h2>
+          <p id="sys-note" class="help"></p>
+        </div>
+      </section>
+
+      <div class="system-grid">
+        <article class="panel stat-card">
+          <h3>CPU</h3>
+          <p id="sys-cpu" class="stat-name">—</p>
+          <p id="sys-cpu-cores" class="help"></p>
+        </article>
+        <article class="panel stat-card">
+          <h3>GPU phát hiện được</h3>
+          <ul id="sys-gpus" class="gpu-list"><li class="help">—</li></ul>
+        </article>
+        <article class="panel stat-card">
+          <h3>RAM</h3>
+          <p class="stat-value"><span id="sys-ram-process">—</span><small>MB tiến trình</small></p>
+          <p id="sys-ram-peak" class="help"></p>
+          <div class="meter" aria-hidden="true"><span id="sys-ram-bar"></span></div>
+          <p id="sys-ram-system" class="help"></p>
+        </article>
+        <article class="panel stat-card">
+          <h3>VRAM</h3>
+          <p class="stat-value"><span id="sys-vram-process">—</span><small>MB riêng của tiến trình</small></p>
+          <p id="sys-vram-shared" class="help"></p>
+          <p id="sys-vram-note" class="help"></p>
+        </article>
+      </div>
+
+      <section class="study" aria-labelledby="history-heading">
+        <div class="panel-heading"><h2 id="history-heading">Các request gần đây</h2><span class="section-number">ms · MB</span></div>
+        <p class="scope">Ghi lại các lần Dự đoán, Phân tích và khung hình realtime trong phiên trình duyệt này (tối đa 20 dòng).</p>
+        <div class="comparison-scroll">
+          <table class="metrics history-table">
+            <thead><tr><th scope="col">Lúc</th><th scope="col">Loại</th><th scope="col">Biểu cảm</th><th scope="col">Pipeline</th><th scope="col">Toàn request</th><th scope="col">RAM</th><th scope="col">VRAM</th></tr></thead>
+            <tbody id="history-body"><tr><td colspan="7" class="empty-row">Chưa có request nào. Hãy dự đoán một ảnh ở tab Nhận diện.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="study" aria-labelledby="bench-heading">
+        <div class="panel-heading"><h2 id="bench-heading">Đo hiệu năng (benchmark)</h2><span class="section-number">PREDICT × N</span></div>
+        <p class="scope">Chạy pipeline dự đoán nhiều lần trên cùng một ảnh tại máy chủ (bỏ qua một lần khởi động), rồi tính trung bình, trung vị, p95 và thông lượng.</p>
+        <form id="bench-form" class="bench-form">
+          <label class="bench-file">Ảnh JPEG/PNG (≤ 5 MiB)<input id="bench-file" type="file" accept="image/jpeg,image/png" required></label>
+          <label>Số lần chạy<input id="bench-runs" type="number" min="1" max="100" value="20" required></label>
+          <label class="bench-check"><input id="bench-cropped" type="checkbox"> Ảnh đã cắt khuôn mặt</label>
+          <button id="bench-run" class="primary" type="submit" disabled>Chạy benchmark</button>
+        </form>
+        <p id="bench-status" class="help" role="status"></p>
+        <div id="bench-result" hidden>
+          <div class="bench-stats" id="bench-stats"></div>
+          <div class="comparison-scroll">
+            <table class="metrics">
+              <caption>Thời gian trung bình theo bước (ms)</caption>
+              <thead><tr><th scope="col">Bước</th><th scope="col">Trung bình</th><th scope="col">Tỉ lệ</th></tr></thead>
+              <tbody id="bench-stages"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="study" aria-labelledby="env-heading">
+        <div class="panel-heading"><h2 id="env-heading">Môi trường phần mềm</h2><span class="section-number">ENV</span></div>
+        <dl id="sys-env" class="env-list"></dl>
+      </section>
     </section>
     <footer>Nhận diện cảm xúc dưới ánh sáng không đồng đều <span>UTH · Computer Vision</span></footer>
   </main>

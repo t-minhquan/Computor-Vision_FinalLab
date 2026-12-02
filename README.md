@@ -68,6 +68,10 @@ Chọn hoặc kéo thả một ảnh, chọn **Ảnh thông thường** (phát h
 | GET | `/api/v1/emotions` | Danh sách 7 nhãn cảm xúc |
 | POST | `/api/v1/predict` | Multipart có trường `file`; trả `emotion`, `face_box`, `latency_ms` |
 | POST | `/api/v1/analyze` | Cùng input/chế độ cropped; trả ảnh pipeline PNG base64 và kết quả model chính/HOG trên cùng ROI |
+| GET | `/api/v1/system` | Tên CPU/GPU, thiết bị xử lý, RAM/VRAM tiến trình đang chiếm, phiên bản thư viện |
+| POST | `/api/v1/benchmark?runs=20` | Chạy dự đoán N lần (1–100) trên một ảnh; trả mean/median/p95/min/max ms, thời gian từng bước, ảnh/giây, RAM/VRAM |
+
+**Phần cứng & tài nguyên:** `/predict` và `/analyze` trả thêm `resources` (thiết bị xử lý, `server_ms`, RAM tiến trình và thay đổi sau request, RAM đỉnh, VRAM riêng/chia sẻ); `/predict` có thêm `timings_ms` (giải mã, tìm mặt, đặc trưng, SVM). Tab **Hệ thống** trên web (hoặc `/?tab=system`) hiển thị các số liệu này, lịch sử request và benchmark. Khi khởi động, server in một dòng `[FER] Thiết bị xử lý: ...` (tắt bằng `FER_LOG_HARDWARE=0`); xem báo cáo ở terminal bằng `python -m src.hardware` (thêm `--json` nếu cần). Pipeline chạy trên CPU (OpenCV + scikit-learn), nên VRAM tiến trình ≈ 0 MB; VRAM được đo qua bộ đếm *GPU Process Memory* của Windows, không cần cài thêm thư viện.
 
 ```powershell
 curl.exe -X POST http://127.0.0.1:8000/api/v1/predict -F "file=@data/sample_test/face.jpg"

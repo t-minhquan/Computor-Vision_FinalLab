@@ -59,28 +59,41 @@ class EmotionPipeline:
     def ready(self) -> bool:
         return self.classifier is not None
 
-    def prepare_face(self, content: bytes, *, cropped_faces: bool = False) -> tuple[np.ndarray, dict]:
+    def prepare_face(
+        self, content: bytes, *, cropped_faces: bool = False, timings: dict | None = None
+    ) -> tuple[np.ndarray, dict]:
+        start = perf_counter()
         image = decode_image(content)
+        decoded = perf_counter()
         if cropped_faces:
             face = prepare_cropped_face(image)
             height, width = image.shape[:2]
             box = (0, 0, width, height)
         else:
             face, box = self.detector.crop(image)
+        if timings is not None:
+            timings["decode_ms"] = round((decoded - start) * 1000, 3)
+            timings["face_ms"] = round((perf_counter() - decoded) * 1000, 3)
         return face, dict(zip(("x", "y", "width", "height"), box))
 
     def predict(self, content: bytes, *, cropped_faces: bool = False) -> dict:
         if not self.ready:
             raise RuntimeError("No trained model. Train a model and restart the backend.")
+        timings: dict = {}
         start = perf_counter()
-        face, box = self.prepare_face(content, cropped_faces=cropped_faces)
-        emotion = predict_emotion(
-            self.classifier, extract_features(face, feature_type=self.feature_type)
-        )
+        face, box = self.prepare_face(content, cropped_faces=cropped_faces, timings=timings)
+        features_start = perf_counter()
+        features = extract_features(face, feature_type=self.feature_type)
+        classify_start = perf_counter()
+        emotion = predict_emotion(self.classifier, features)
+        end = perf_counter()
+        timings["features_ms"] = round((classify_start - features_start) * 1000, 3)
+        timings["classify_ms"] = round((end - classify_start) * 1000, 3)
         return {
             "emotion": emotion,
             "face_box": box,
-            "latency_ms": round((perf_counter() - start) * 1000, 3),
+            "latency_ms": round((end - start) * 1000, 3),
+            "timings_ms": timings,
         }
 
 

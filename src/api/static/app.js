@@ -54,6 +54,7 @@ function resetResult() {
   faceBox = null;
   get("face-outline").hidden = true;
   get("result").hidden = true;
+  get("resource-block").hidden = true;
   get("emotion-icon").hidden = true;
   get("emotion-icon").removeAttribute("src");
   get("result-empty").hidden = false;
@@ -479,6 +480,8 @@ function renderPrediction(body, cropped, realtime = false) {
   get("face-box").textContent = hasBox ? `${box.x}, ${box.y}, ${box.width}, ${box.height}` : "";
   faceBox = !realtime && hasBox ? box : null;
   if (!realtime) showFaceOutline();
+  // Defined by system.js: shows hardware, RAM/VRAM and per-stage timings for this request.
+  if (typeof renderResources === "function") renderResources(body, realtime ? "Realtime" : requestKind === "analyze" ? "Phân tích" : "Dự đoán");
   get("result-empty").hidden = true;
   get("result").hidden = false;
 }
@@ -523,7 +526,7 @@ function renderAnalysis(body) {
     card.appendChild(description);
     cards.push(card);
   }
-  renderPrediction({ ...main, face_box: body.face_box, latency_ms: Math.round((body.preparation_ms + main.latency_ms) * 1000) / 1000 }, croppedInput.checked);
+  renderPrediction({ ...main, face_box: body.face_box, resources: body.resources, latency_ms: Math.round((body.preparation_ms + main.latency_ms) * 1000) / 1000 }, croppedInput.checked);
   get("result-mode").textContent += " · Phân tích pipeline; thời gian trên không gồm baseline và tạo ảnh minh họa.";
   get("analysis-stages").replaceChildren(...cards);
   get("analysis-main-name").textContent = presets[body.feature_type];
