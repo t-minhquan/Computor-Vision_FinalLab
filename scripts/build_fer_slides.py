@@ -12,6 +12,8 @@ LABELS = ['Bình thường', 'Vui vẻ', 'Buồn bã', 'Ngạc nhiên', 'Giận 
 BLUE, PURPLE, ORANGE, GREEN = '#2546c9', '#5f3dc4', '#c2410c', '#237a35'
 MODELS = ['HOG–SVM', 'LBP–SVM']
 COLORS = [BLUE, PURPLE]
+FER2013_URL = 'https://www.kaggle.com/datasets/msambare/fer2013'
+REPORT_PDF = 'Nhóm J_Báo cáo-Nhận diện biểu cảm khuôn mặt trong nhiều điều kiện ánh sáng.pdf'
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -336,7 +338,7 @@ slides[0]['content'] = (
     + ''.join(f'<p><span>{student}</span><b>{name}</b></p>' for student, name in members)
     + '<p class="micro">TP. Hồ Chí Minh · 03/12/2026</p></div></div>'
 )
-slides[0]['source'] = 'Báo cáo FER Lab · docs/main.pdf'
+slides[0]['source'] = 'Báo cáo FER Lab · ' + REPORT_PDF
 slides[KEYS.index('split')]['title'] = 'Validation để chọn tham số;<br>test đã dùng cho đánh giá bổ sung'
 NOTES['cover'] = (title, 'GVHD là TS. Võ Thượng Anh. Giới thiệu năm thành viên trước khi vào bài toán.', 'Bắt đầu từ ảnh chụp ở ba điều kiện sáng.')
 NOTES['split'] = ('Các lượt đo có phạm vi và mục đích riêng.', 'E6 dùng lại 1.000 ảnh từ tập test đã được quan sát. Lượt này khảo sát độ nhạy của hai mô hình cố định.', 'Theo dõi hai đường chuẩn bị ảnh.')
@@ -432,6 +434,20 @@ slides[KEYS.index('references')]['content'] = (
 slides[KEYS.index('references')]['source'] = (
     'docs/main.pdf · src/pipeline.py · experiments/results/'
 )
+slides[KEYS.index('dataset')]['source'] = FER2013_URL + ' · 28.709 train / 7.178 test · 48×48 pixel'
+slides[KEYS.index('dataset')]['content'] += (
+    '<p class="micro">Nguồn dữ liệu: <a href="' + FER2013_URL
+    + '" target="_blank" rel="noopener noreferrer">FER2013 · msambare / Kaggle</a></p>'
+)
+references_slide = slides[KEYS.index('references')]
+references_slide['content'] = references_slide['content'].replace(
+    '<p><b>FER2013 và E1–E4:</b>',
+    '<p><b>Dữ liệu:</b> <a href="' + FER2013_URL + '" target="_blank" rel="noopener noreferrer">FER2013 · msambare / Kaggle</a>.</p><p><b>E1–E4:</b>'
+).replace(
+    'href="main.pdf"', 'href="' + esc(REPORT_PDF) + '"'
+).replace('Báo cáo đầy đủ · docs/main.pdf', 'Báo cáo đầy đủ của nhóm')
+for slide_data in slides:
+    slide_data['source'] = slide_data['source'].replace('docs/main.pdf', 'Báo cáo PDF trong docs/')
 NOTES['references'] = (
     'Các đường dẫn thực nghiệm tính từ thư mục gốc của kho mã nguồn.',
     'Báo cáo PDF và kho GitHub có liên kết để mở. Các số liệu và ảnh cần cho trình chiếu đã nhúng trong HTML.',

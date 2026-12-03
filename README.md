@@ -112,7 +112,7 @@ PDF và slides là bản trình bày đã xuất. Source LaTeX/công cụ biên 
 
 ## 6. Train và tái lập thí nghiệm khi cần
 
-Nguồn FER2013 đã dùng là phân phối Kaggle `msambare/fer2013`. Giải nén vào `data/raw/train/<nhãn>/` và `data/raw/test/<nhãn>/`, giữ riêng train/test. Code chấp nhận bảy nhãn chuẩn và alias FER2013 `angry`, `happy`, `sad`.
+Nguồn FER2013 đã dùng là [phân phối Kaggle của msambare](https://www.kaggle.com/datasets/msambare/fer2013), gồm 28.709 ảnh train và 7.178 ảnh test, kích thước gốc 48×48 pixel. Giải nén vào `data/raw/train/<nhãn>/` và `data/raw/test/<nhãn>/`, giữ riêng train/test. Code chấp nhận bảy nhãn chuẩn và alias FER2013 `angry`, `happy`, `sad`.
 
 Không phải train lại để chạy demo. Nếu chủ động tạo model mới, dùng tên output mới để giữ model gốc:
 

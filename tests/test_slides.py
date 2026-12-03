@@ -50,7 +50,10 @@ def test_deck_has_unique_ids_resolvable_navigation_and_embedded_images(deck):
             assert all(key in ids for key in attrs["aria-labelledby"].split())
         for name in ("src", "href"):
             target = attrs.get(name, "")
-            if name == "href" and target == "https://github.com/t-minhquan/Computor-Vision_FinalLab":
+            if name == "href" and target in (
+                "https://github.com/t-minhquan/Computor-Vision_FinalLab",
+                "https://www.kaggle.com/datasets/msambare/fer2013",
+            ):
                 continue
             assert not target.startswith(("http:", "https:", "//"))
         if tag == "img":
@@ -71,8 +74,9 @@ def test_sources_survive_report_source_cleanup(deck):
     for filename in ("reviewed_boxes.csv", "reviewed_predictions.csv"):
         assert (ROOT / built["reviewed_dir"] / filename).is_file()
     links = [attrs["href"] for _, attrs in tags if "href" in attrs]
-    assert "main.pdf" in links
-    assert (ROOT / "docs/main.pdf").is_file()
+    assert built["REPORT_PDF"] in links
+    assert (ROOT / "docs" / built["REPORT_PDF"]).is_file()
+    assert "https://www.kaggle.com/datasets/msambare/fer2013" in links
     assert "https://github.com/t-minhquan/Computor-Vision_FinalLab" in links
 
 
