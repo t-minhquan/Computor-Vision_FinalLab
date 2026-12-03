@@ -1,6 +1,7 @@
 param(
     [string]$PdfPath = "$PSScriptRoot\main.pdf",
-    [string]$OutputDir = "$PSScriptRoot\preview"
+    [string]$OutputDir = "$PSScriptRoot\preview",
+    [int[]]$Pages = @(1, 2, 3, 6, 11, 16, 21, 26, 31, 36, 41, 46)
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -18,7 +19,7 @@ $file = Await-Result ([Windows.Storage.StorageFile]::GetFileFromPathAsync([IO.Pa
 $document = Await-Result ([Windows.Data.Pdf.PdfDocument]::LoadFromFileAsync($file)) ([Windows.Data.Pdf.PdfDocument])
 New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
 $actionTask = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and -not $_.IsGenericMethod -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncAction' } | Select-Object -First 1
-$selected = @(0, 1, 2, 5, 10, 15, 20, 25, 30, 35, 40, 45, ([int]$document.PageCount - 1)) | Sort-Object -Unique | Where-Object { $_ -lt $document.PageCount }
+$selected = @($Pages + [int]$document.PageCount) | Sort-Object -Unique | Where-Object { $_ -ge 1 -and $_ -le $document.PageCount } | ForEach-Object { $_ - 1 }
 foreach ($index in $selected) {
     $page = $document.GetPage([uint32]$index)
     $stream = [Windows.Storage.Streams.InMemoryRandomAccessStream]::new()

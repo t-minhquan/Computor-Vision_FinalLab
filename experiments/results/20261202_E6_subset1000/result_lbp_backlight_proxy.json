@@ -1,0 +1,148 @@
+{
+  "model": "lbp",
+  "condition": "backlight_proxy",
+  "images": 1000,
+  "failed_images": 0,
+  "accuracy": 0.558,
+  "macro_f1": 0.5694230276255944,
+  "predicted_counts": {
+    "anger": 167,
+    "fear": 100,
+    "neutral": 163,
+    "sadness": 182,
+    "happiness": 278,
+    "disgust": 10,
+    "surprise": 100
+  },
+  "per_class": {
+    "neutral": {
+      "precision": 0.48466257668711654,
+      "recall": 0.45930232558139533,
+      "f1-score": 0.4716417910447761,
+      "support": 172.0
+    },
+    "happiness": {
+      "precision": 0.6906474820143885,
+      "recall": 0.7773279352226721,
+      "f1-score": 0.7314285714285714,
+      "support": 247.0
+    },
+    "sadness": {
+      "precision": 0.4065934065934066,
+      "recall": 0.42528735632183906,
+      "f1-score": 0.4157303370786517,
+      "support": 174.0
+    },
+    "surprise": {
+      "precision": 0.8,
+      "recall": 0.6896551724137931,
+      "f1-score": 0.7407407407407407,
+      "support": 116.0
+    },
+    "anger": {
+      "precision": 0.437125748502994,
+      "recall": 0.5488721804511278,
+      "f1-score": 0.4866666666666667,
+      "support": 133.0
+    },
+    "disgust": {
+      "precision": 0.9,
+      "recall": 0.6,
+      "f1-score": 0.72,
+      "support": 15.0
+    },
+    "fear": {
+      "precision": 0.51,
+      "recall": 0.35664335664335667,
+      "f1-score": 0.41975308641975306,
+      "support": 143.0
+    },
+    "accuracy": 0.558,
+    "macro avg": {
+      "precision": 0.6041470305425579,
+      "recall": 0.5510126180905978,
+      "f1-score": 0.5694230276255944,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.562066868545889,
+      "recall": 0.558,
+      "f1-score": 0.5555996078048614,
+      "support": 1000.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      79,
+      29,
+      31,
+      3,
+      20,
+      0,
+      10,
+      0
+    ],
+    [
+      15,
+      192,
+      20,
+      1,
+      13,
+      0,
+      6,
+      0
+    ],
+    [
+      30,
+      24,
+      74,
+      2,
+      29,
+      0,
+      15,
+      0
+    ],
+    [
+      9,
+      5,
+      6,
+      80,
+      7,
+      0,
+      9,
+      0
+    ],
+    [
+      12,
+      16,
+      21,
+      1,
+      73,
+      1,
+      9,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      1,
+      2,
+      9,
+      0,
+      0
+    ],
+    [
+      18,
+      11,
+      28,
+      12,
+      23,
+      0,
+      51,
+      0
+    ]
+  ],
+  "delta_accuracy_pp": -1.19999999999999,
+  "delta_macro_f1_pp": -0.6111474333358125
+}

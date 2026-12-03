@@ -151,10 +151,10 @@
 \renewcommand{\chaptertitlename}{CHƯƠNG}
 
 % Tiêu đề chương có đánh số: CHƯƠNG X (dòng 1), TÊN CHƯƠNG (dòng 2) - IN HOA, MÀU ĐEN, IN ĐẬM, CĂN GIỮA
-\titleformat{\chapter}[display]
+\titleformat{\chapter}[hang]
   {\normalfont\bfseries\fontsize{16pt}{20pt}\selectfont\color{black}\centering}
-  {\MakeUppercase{\chaptertitlename\ \thechapter}}
-  {0.6ex}
+  {\MakeUppercase{\chaptertitlename\ \thechapter}:}
+  {.5em}
   {\MakeUppercase}
 \titlespacing*{\chapter}{0pt}{-40pt}{18pt}
 
@@ -232,8 +232,8 @@
   citecolor=ForestGreen,
   urlcolor=BlueViolet,
   pdfborder={0 0 0},
-  pdftitle={BTL Khai thác Dữ liệu - UTH},
-  pdfauthor={Nhóm 1 - UTH AI/DS}
+  pdftitle={FER Lab - UTH},
+  pdfauthor={Tống Minh Quân, Ngô Văn Tuấn, Trần Hoàng Thông, Thái Đăng Khôi, Phạm Văn Tiền}
 }
 
 % --- Chú thích hình & bảng ---
@@ -269,14 +269,14 @@
 \renewcommand{\cftaftertoctitle}{\hfill}
 
 % Thu nhỏ kích thước dấu chấm nối dòng và khoảng cách trong Mục lục & Danh mục
-\renewcommand{\cftdot}{\scalebox{0.6}{.}}
-\renewcommand{\cftdotsep}{2.5}
-\renewcommand{\cftchapdotsep}{2.5}
-\renewcommand{\cftsecdotsep}{2.5}
-\renewcommand{\cftsubsecdotsep}{2.5}
-\renewcommand{\cftsubsubsecdotsep}{2.5}
-\renewcommand{\cftfigdotsep}{2.5}
-\renewcommand{\cfttabdotsep}{2.5}
+\renewcommand{\cftdot}{{\rmfamily\mdseries\upshape\fontsize{13}{16}\selectfont.}}
+\renewcommand{\cftdotsep}{1}
+\renewcommand{\cftchapdotsep}{1}
+\renewcommand{\cftsecdotsep}{1}
+\renewcommand{\cftsubsecdotsep}{1}
+\renewcommand{\cftsubsubsecdotsep}{1}
+\renewcommand{\cftfigdotsep}{1}
+\renewcommand{\cfttabdotsep}{1}
 
 % Đường chấm nối dài tự động cho toàn bộ các cấp đề mục
 \renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}}

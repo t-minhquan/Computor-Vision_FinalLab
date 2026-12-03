@@ -1,18 +1,25 @@
 # Ứng dụng nhận diện cảm xúc khuôn mặt
 
-- **Motivation/Background**: Xây dựng backend cho đề tài FER dưới ánh sáng không đồng đều.
-- **Purpose**: Hướng dẫn chạy giao diện thử ảnh, huấn luyện và gọi API nhận diện 7 cảm xúc.
-- **Overview Pipeline**: JPEG/PNG → Haar Cascade → Gamma → DoG → chuẩn hóa tương phản → Spatial-LBP → SVM.
-- **Detailed Plan**: Cài đặt, API, dữ liệu huấn luyện, kiểm thử và giới hạn hiện tại.
-- **References**: [Đề tài](DE_TAI_FACEID_EMOTION.md), [kiến trúc](PIPELINE_ARCHITECTURE.md), [FastAPI upload](https://fastapi.tiangolo.com/tutorial/request-files/), [giới hạn request](https://fastapi.tiangolo.com/advanced/request-body-limits/).
-- **Created**: 2026-11-23T23:23:17+07:00
-- **Last Updated**: 2026-12-02
+Nhận diện bảy biểu cảm khuôn mặt bằng LBP–SVM, so sánh với HOG–SVM. Backend FastAPI phục vụ giao diện ảnh, camera và phân tích các bước xử lý. Phần thực nghiệm đánh giá ảnh hưởng của ánh sáng và các giới hạn của phương pháp.
 
----
+## Tài liệu và bản nộp
 
-**Ảnh cho báo cáo:** xem [mục lục ảnh giao diện](docs/images/demo/README.md). 38 ảnh trước đây nằm trực tiếp trong `.tmp` đã chuyển sang đó, giữ nguyên tên và chất lượng. Biểu đồ, ảnh trung gian và kết quả trong `experiments/results` không thay đổi.
+| Cần xem | Tài liệu |
+|---|---|
+| Báo cáo cuối | [report/main.pdf](report/main.pdf) |
+| Slides offline | [docs/fer_lab_slides.html](docs/fer_lab_slides.html) |
+| Biên dịch và đóng gói báo cáo | [report/README.md](report/README.md) |
+| Hiểu project, thuật toán và hỏi đáp bảo vệ | [HIEU_TOAN_BO_PROJECT.md](docs/HIEU_TOAN_BO_PROJECT.md) |
+| Kiến trúc và đề xuất ban đầu | [Kiến trúc](PIPELINE_ARCHITECTURE.md), [đề xuất](DE_TAI_FACEID_EMOTION.md) |
+| Báo cáo, biểu đồ E1–E4 | [TRINH_BAY_E1_E4.md](docs/TRINH_BAY_E1_E4.md) |
+| Kiểm chứng ảnh thật | [REAL_PHOTOS.md](docs/REAL_PHOTOS.md) |
+| Biến đổi ánh sáng tổng hợp E6 | [SYNTHETIC_LIGHTING_E6.md](docs/SYNTHETIC_LIGHTING_E6.md) |
+| Hợp đồng API phân tích | [ANALYSIS_DEMO.md](docs/ANALYSIS_DEMO.md) |
+| Yêu cầu môn học gốc | [Computer_Vision 32.pdf](<docs/Computer_Vision 32.pdf>) |
 
-**Sau refactor:** các hàm nghiên cứu dùng chung nằm trong [experiment_utils.py](src/experiment_utils.py); các lệnh CLI và thuật toán giữ nguyên. Các ZIP Colab hiện có được giữ làm snapshot code cũ. Muốn đóng gói code refactor, dùng tên mới như `.tmp/fer2013_refactored_colab.zip`, không ghi đè gói trước. E5 kiểm tra hash source nên không resume lượt cũ bằng code đã thay đổi; vẫn đọc được kết quả cũ và không sửa protocol để bỏ qua kiểm tra. Xem [ghi nhận refactor](docs/REFACTOR.md).
+Ảnh minh họa giao diện nằm trong [docs/images/demo](docs/images/demo/README.md); số liệu và bằng chứng gốc nằm trong `experiments/results`. Không cần chạy lại thí nghiệm để mở báo cáo.
+
+Các helper nghiên cứu dùng chung nằm trong [experiment_utils.py](src/experiment_utils.py). ZIP Colab cũ là snapshot tại thời điểm đóng gói; cần code mới thì tạo ZIP tên mới. Không sửa protocol hoặc checksum cũ để ép resume khi source, dữ liệu hay môi trường đã thay đổi. Các bản nguồn được báo cáo tham chiếu vẫn giữ trong `docs/source_snapshots`.
 
 ## 1. Cài đặt và chạy
 
@@ -39,13 +46,13 @@ Dùng Python 3.12, chạy lệnh từ thư mục gốc dự án trên PowerShell
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 Mở [giao diện thử ảnh](http://127.0.0.1:8000/) để chọn JPEG/PNG, xem trước và nhận diện cảm xúc. Frontend dùng HTML/CSS/JavaScript thuần, chạy cùng backend; không cần npm hoặc cổng riêng. Nếu server đang chạy từ trước khi cập nhật, dừng bằng Ctrl+C rồi chạy lại lệnh uvicorn trên.
 
-Giao diện hiển thị trạng thái model, kết quả tiếng Việt, thời gian xử lý và vùng mặt. Khi chưa có model, bạn vẫn xem trước ảnh được nhưng nút nhận diện bị khóa; tải model theo hướng dẫn trên (hoặc tự huấn luyện), khởi động lại backend rồi nhấn **Kiểm tra lại**. Backend thiếu model trả HTTP 503. [Swagger UI](http://127.0.0.1:8000/docs) vẫn dùng được để thử API. Chỉ cần [requirements.txt](requirements.txt) khi chạy ứng dụng, [requirements-dev.txt](requirements-dev.txt) thêm công cụ kiểm thử.
+Giao diện hiển thị trạng thái model, kết quả tiếng Việt, thời gian xử lý và vùng mặt. Khi chưa có model, bạn vẫn xem trước ảnh được nhưng nút nhận diện bị khóa; tải model theo hướng dẫn trên (hoặc tự huấn luyện), khởi động lại backend rồi nhấn **Kiểm tra lại**. Backend thiếu model trả HTTP 503. [Swagger UI](http://127.0.0.1:8000/docs) vẫn dùng được để thử API. Dùng một file [requirements.txt](requirements.txt) cho ứng dụng, thí nghiệm, vẽ biểu đồ và kiểm thử.
 
 **Phân tích & so sánh:** chọn ảnh hoặc chụp ảnh rồi quay về tab Nhận diện, chọn đúng loại ảnh và nhấn nút này. Giao diện hiện mặt 128×128 thực sự dùng để dự đoán, Gamma/DoG/contrast/bản đồ LBP và kết quả model chính cạnh HOG trên cùng ROI. Các bước không dùng trong preset được ghi rõ là bỏ qua. HOG được nạp một lần khi phân tích đầu tiên; thiếu/sai baseline vẫn xem được pipeline chính. Không áp dụng phần phân tích này cho realtime. Xem [API và giới hạn](docs/ANALYSIS_DEMO.md).
 
@@ -195,7 +202,7 @@ Baseline hiện phục vụ CLI train/đánh giá. Backend FE giữ model LBP; k
 
 ### E1: đánh giá theo ba tầng ánh sáng
 
-Cài thư viện phân tích bằng `.venv\Scripts\python -m pip install -r requirements-dev.txt`, rồi chạy:
+Cài thư viện bằng `.venv\Scripts\python -m pip install -r requirements.txt`, rồi chạy:
 
 ```powershell
 .venv\Scripts\python -m src.experiments.exp_01_illumination --data-dir data/raw/test --hog-results experiments/results/20261125_183000_hog_eval --lbp-results experiments/results/20261125_165436_fer_eval
@@ -300,5 +307,9 @@ Colab có giới hạn phiên và có thể ngắt kết nối. Lưu Drive giữ
 ```
 
 ## 8. Trạng thái hiện tại
+
+**E6 bổ sung — ba biến đổi ánh sáng tổng hợp:** xem [giao thức, công thức, lệnh chạy theo chunk và resume](docs/SYNTHETIC_LIGHTING_E6.md). Runner mới đánh giá hai model đóng băng trên ảnh gốc, giảm sáng đều, tối lệch mềm và backlight proxy; không train lại, không thay E1–E4 hoặc bộ ảnh thật. Backlight proxy không được diễn giải như ngược sáng thật.
+
+Lượt E6 chính đã hoàn tất trên **1.000 ảnh test lấy mẫu phân tầng, seed 42**, đủ 8.000 dự đoán: [báo cáo](experiments/results/20261202_E6_subset1000/REPORT.md), [biểu đồ](experiments/results/20261202_E6_subset1000/lighting_metrics.png), [ảnh các điều kiện](experiments/results/20261202_E6_subset1000/lighting_examples.png). Đây là tập con bổ sung, không phải kết quả toàn bộ 7.178 ảnh.
 
 Đã có backend, giao diện thử ảnh, pipeline cổ điển và hỗ trợ chuyển huấn luyện sang Colab. FER2013, hai model LBP/HOG và kết quả đánh giá thực tế đã có; xem [báo cáo E1](experiments/results/20261125_190458_E1/REPORT.md). E2 khảo sát tham số và E3 ablation chạy trên split phát triển; E4 kiểm tra model đóng băng trên ảnh test suy giảm nhân tạo. Tests kiểm tra tính đúng của code bằng ảnh tổng hợp, không thay thế kết quả FER thực tế. Chạy ứng dụng cục bộ để phát triển; chưa triển khai dịch vụ công khai. Nhãn chỉ mô tả biểu cảm quan sát được.

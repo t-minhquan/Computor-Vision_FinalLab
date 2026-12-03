@@ -30,12 +30,12 @@ def deck():
 def test_checked_in_deck_is_reproducible_from_maintained_sources(deck):
     built, _ = deck
     assert (ROOT / "docs/fer_lab_slides.html").read_text(encoding="utf-8") == built["document"]
-    assert len(built["slides"]) == 29
-    assert len(set(built["KEYS"])) == 29
+    assert len(built["slides"]) == 32
+    assert len(set(built["KEYS"])) == 32
     assert set(built["NOTES"]) == set(built["KEYS"])
     assert all(len(note) == 3 and all(note) for note in built["NOTES"].values())
-    assert built["KEYS"][21:25] == ["failures", "real-photos", "demo", "conclusion"]
-    assert all(slide["group"].startswith("06") for slide in built["slides"][25:])
+    assert built["KEYS"][22:28] == ["failures", "e6", "real-photos", "reviewed-roi", "demo", "conclusion"]
+    assert all(slide["group"].startswith("06") for slide in built["slides"][28:])
 
 
 def test_deck_has_unique_ids_resolvable_navigation_and_embedded_images(deck):

@@ -1,10 +1,13 @@
 \chapter{THẢO LUẬN VÀ GIỚI HẠN}
 \section{Mức hỗ trợ cho giả thuyết}
-Giả thuyết mạnh ``chuỗi chuẩn hóa giúp FER tốt hơn HOG trên ảnh thực dưới sáng không đều'' chưa được xác nhận. Toàn test nghiêng về HOG; E1 chưa có ground truth ánh sáng và không cho quan hệ đơn điệu rõ; E3 không ủng hộ việc full luôn hơn raw LBP. Khẳng định hẹp hơn là ``pipeline LBP hiện tại giữ Macro F1 tốt hơn HOG ở năm cap giảm sáng dương trên 350 ảnh'' được E4 hỗ trợ trực tiếp.
+Kết quả phụ thuộc vào cách ánh sáng thay đổi. HOG có Macro F1 cao hơn trên toàn bộ FER2013 và cả ba nhóm mức xám của E1. Khi áp một hệ số giảm sáng 0,5 trong E6, HOG vẫn giữ vị trí dẫn đầu. Khi E4 hạ mức xám trung bình xuống các giới hạn rất thấp, LBP lại đạt điểm cao hơn ở cả năm giới hạn dương. Hai quan sát này cho thấy cần mô tả cụ thể phép biến đổi và mức độ suy giảm khi so sánh hai mô hình.
 
-Sự khác biệt giữa hai kết luận không chỉ là cách dùng từ. Kết luận mạnh cần dữ liệu can thiệp hoặc nhóm ánh sáng thật được xác nhận, kiểm soát các yếu tố ngoài ánh sáng và tính ổn định qua split. Kết luận hẹp chỉ áp dụng cho phép biến đổi số, model và tập con đã đo. Báo cáo giữ ranh giới này để kết quả có thể kiểm tra lại.
-\section{Diễn giải các failure mode}
-Black mask có thể làm histogram vùng mặt thay đổi lớn, tạo biên không có trong train và xóa các vùng phân biệt. Hiện tượng mọi ảnh thành sadness là quan sát đầu ra chắc chắn; cơ chế chi tiết ở từng bước vẫn là giả thuyết. Cần so raw LBP, full, no\_dog trên chính điều kiện mask và cùng protocol mới tách được phần tác động.
+E6 còn cho thấy vai trò của phân bố sáng theo vị trí. HOG giữ lợi thế khi cường độ tăng dần từ trái sang phải, nhưng mất lợi thế khi vùng giữa ảnh bị làm tối mạnh hơn các góc. E3 được thực hiện trên tập phát triển với ảnh đầu vào khác. Vì vậy, kết quả loại thành phần ở E3 chưa cho biết riêng bước DoG hay chuẩn hóa tương phản đóng góp bao nhiêu vào chênh lệch của E6.
+
+Trên 89 ảnh thật, LBP cao hơn HOG về Macro F1 toàn hệ thống, nhưng ở riêng nhóm sáng bên thứ tự đảo nhẹ. Ba nhóm mã người có số ảnh bị từ chối lần lượt là 14/29, 8/30 và 0/30. Điều kiện sáng, người chụp, góc mặt và khung hình cùng thay đổi. Vì vậy, chênh lệch giữa các nhóm chưa cho phép định lượng tác động riêng của ánh sáng. Đánh giá trên ROI được chấp nhận còn chịu ảnh hưởng chọn mẫu: ảnh khó khiến detector từ chối đã rời khỏi mẫu số trước khi so bộ phân loại.
+
+\section{Phân tích các trường hợp dự đoán sai}
+Khi một phần tư bên trái bị che đen, LBP trả về cùng nhãn Buồn bã cho cả tập. Vùng che vừa xóa chi tiết khuôn mặt vừa tạo một biên dọc, có thể làm thay đổi phân bố mã LBP ở các ô gần mép che. Để phân biệt hai ảnh hưởng này, cần so sánh các biến thể dùng LBP trực tiếp, LBP có chuẩn hóa đầy đủ và LBP bỏ DoG trên chính các ảnh đã che.
 
 Ảnh đen hoàn toàn là điều kiện giới hạn hữu ích: nó cho thấy metric có thể khác 0 ngay cả khi không còn thông tin. Tương tự, một model thiên về lớp phổ biến có thể giữ Accuracy nhất định. Do đó, predicted-label counts và ma trận là công cụ chẩn đoán quan trọng, không chỉ hai số tổng hợp.
 \section{Các nguy cơ sai lệch}
@@ -14,6 +17,6 @@ Về đo lường, thời gian fit và latency phụ thuộc phần cứng, lu�
 \section{Giá trị của triển khai và giới hạn kiểm thử}
 Kiểm thử unit/API giúp xác nhận shape, mapping, trạng thái lỗi, request cropped\_faces và chống stale response. Chúng không thay cho thực nghiệm FER thật. Các ca camera giả lập kiểm tra luồng trình duyệt cũng không đo accuracy trên camera vật lý. Báo cáo tách bằng chứng về tính đúng phần mềm khỏi bằng chứng về năng lực model.
 
-Ứng dụng chỉ được mô tả là demo cục bộ. Backend không lưu ảnh upload trong luồng hiện tại, nhưng chưa là hệ thống production có xác thực, giới hạn tải đồng thời và đánh giá riêng tư toàn diện. Không thêm các thành phần đó chỉ để làm báo cáo trông đầy đủ hơn thực tế.
+Ứng dụng hiện phục vụ minh họa cục bộ. Backend xử lý ảnh tải lên trong bộ nhớ. Việc triển khai cho nhiều người dùng sẽ cần đánh giá thêm khả năng chịu tải, quyền truy cập và quy trình xử lý ảnh cá nhân.
 \section{Hướng thực nghiệm tiếp theo}
-Ưu tiên thứ nhất là thu thập hoặc lựa chọn dữ liệu ánh sáng không đều thật, xác nhận điều kiện độc lập với output model. Tiếp đó tách theo danh tính nếu có metadata, giữ một tập đánh giá mới chưa quan sát và lặp trên nhiều seed. Khảo sát contrast và LBP theo từng tham số riêng thay vì đổi đồng thời. Cuối cùng kiểm tra ablation trên chính các điều kiện gây sụp đổ, báo cả phân bố nhãn dự đoán và chi phí xử lý.
+Lượt đánh giá với khung theo quan sát cho thấy kết quả còn nhạy với cách cắt và đưa khuôn mặt về ảnh vuông. Bước tiếp theo là nhờ người thứ hai đánh dấu khung độc lập, đo độ trùng khớp và thử cách giữ tỷ lệ khi chuẩn hóa kích thước. Muốn định lượng riêng tác động của hướng sáng, cần chụp các cặp cùng người, cùng biểu cảm và góc máy, rồi đánh giá trên những người chưa xuất hiện trong tập phát triển.

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "neutral/PrivateTest_11752870.jpg",
+    "true_label": "neutral",
+    "sha256": "b3e94e35ad07137da2eece4554e370edd5b5d56ae6118d830196a1f3ef06f843"
+  },
+  {
+    "file": "happy/PrivateTest_10513598.jpg",
+    "true_label": "happiness",
+    "sha256": "d5f84c0634514f98ab98ca7287dca80e549d11719dc20f2bc63a8ed8bb416999"
+  },
+  {
+    "file": "sad/PrivateTest_10455506.jpg",
+    "true_label": "sadness",
+    "sha256": "02e9348ee1a3dfe886c5d9557e7166861b1bf6de45d82238d95b4cadfbbc8bb4"
+  },
+  {
+    "file": "surprise/PrivateTest_10712253.jpg",
+    "true_label": "surprise",
+    "sha256": "485ee1495c734079360a7a8280d129c5a7526176f3b8e4396a8481646780a1ed"
+  },
+  {
+    "file": "angry/PrivateTest_14444117.jpg",
+    "true_label": "anger",
+    "sha256": "95156b50eba7d30431a7bf5989faae5528a9abcb2bfcf84a8e3dde2deef47721"
+  },
+  {
+    "file": "disgust/PrivateTest_40016880.jpg",
+    "true_label": "disgust",
+    "sha256": "f2268a206a171ce9aebb2985719be3d0e311f6537a58f4694aa87b986ec7ec2e"
+  },
+  {
+    "file": "fear/PrivateTest_10629254.jpg",
+    "true_label": "fear",
+    "sha256": "6993a775c7e66e37e028cbd59a03cb121fe65913655a81884da4c763ab3c66a0"
+  }
+]

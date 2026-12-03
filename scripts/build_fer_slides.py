@@ -1,5 +1,6 @@
 """Build the offline FER deck from existing, recorded project evidence."""
 import base64
+import csv
 import html
 import json
 import re
@@ -106,7 +107,7 @@ light_examples = '<div class="light-examples">' + ''.join(
 ) + '</div>'
 slide('01 · BÀI TOÁN', 'Cùng một người, ba điều kiện sáng',
       light_examples + note('Cả ba ảnh đều là lượt chụp 01 của P01 với biểu cảm được yêu cầu là <b>Vui vẻ</b>. '
-                            'Xem kết quả trên cả 89 ảnh ở trang 23.'),
+                            'Xem kết quả trên cả 89 ảnh ở trang 24.'),
       'data/real_photos/{even_light,side_light,backlight}/P01_happiness_01.JPG · 20261202_real_photos_frozen_v2/predictions_{hog,lbp}.csv')
 
 emotion_strip = '<div class="emotion-strip">' + ''.join('<figure>' + img(f'src/api/static/assets/{key}.svg', LABELS[i]) + f'<figcaption>{LABELS[i]}</figcaption></figure>' for i, key in enumerate(DATA['classes'])) + '</div>'
@@ -129,7 +130,7 @@ slide('03 · CHUẨN HÓA ÁNH SÁNG', 'Nâng vùng tối, giảm nền sáng,<b
 lbp_grid = '<div class="lbp-grid">' + ''.join(f'<i>{"59" if i in [0, 7, 27, 63] else ""}</i>' for i in range(64)) + '</div>'
 slide('03 · SPATIAL UNIFORM LBP', '64 vùng × 59 bins<br>thành vector 3.776 chiều', '<div class="split"><div class="lbp-visual">' + lbp_grid + '<p>Ảnh 128×128 → lưới 8×8 → mỗi ô 16×16 pixel.</p></div><div class="stack"><div class="formula">LBP = Σ s(g<sub>p</sub> − g<sub>c</sub>) · 2<sup>p</sup></div>' + block('8/1', 'P = 8, R = 1', 'So sánh pixel trung tâm với tám điểm lân cận.') + block('59', 'Uniform LBP', '58 mẫu có tối đa hai lần chuyển bit; các mẫu còn lại vào bin thứ 59.') + block('L1', 'Giữ cấu trúc không gian', 'Nối 64 histogram, chuẩn hóa L1; không phải histogram LBP toàn ảnh.') + '</div></div>' + note('LBP giữ quan hệ thứ tự dưới phép biến đổi đơn điệu chung; <b>không bảo đảm bất biến với bóng đổ cục bộ.</b>'), 'src/feature_extraction/lbp_descriptor.py · PIPELINE_ARCHITECTURE.md §2.3')
 
-slide('03 · PHÂN LOẠI', 'Đây là SVM kernel RBF,<br>không phải mạng MLP', '<div class="split"><div class="statement"><b>Đặc trưng thủ công.</b><br>Bộ phân loại học từ nhãn.<div class="formula">K(x, x′) = exp(−γ ‖x − x′‖²)</div></div><div class="stack">' + block('C', 'C = 10', 'Cấu hình mốc: RBF, gamma=scale, class_weight=balanced.') + block('7', 'Phân loại đa lớp', 'scikit-learn SVC, huấn luyện One-vs-One cho bảy nhãn.') + note('API trả <code>emotion</code>, <code>face_box</code>, <code>latency_ms</code>. <b>Không trả xác suất đã hiệu chuẩn.</b>') + '</div></div>', 'src/emotion_recognition/svm_fer_classifier.py · src/training/train.py · docs/PDF_ALIGNMENT_AND_IMPROVEMENT.md §2')
+slide('03 · PHÂN LOẠI', 'Phân loại bảy biểu cảm bằng SVM với kernel RBF', '<div class="split"><div class="statement"><b>Đặc trưng thủ công.</b><br>Bộ phân loại học từ nhãn.<div class="formula">K(x, x′) = exp(−γ ‖x − x′‖²)</div></div><div class="stack">' + block('C', 'C = 10', 'Cấu hình mốc: RBF, gamma=scale, class_weight=balanced.') + block('7', 'Phân loại đa lớp', 'scikit-learn SVC, huấn luyện One-vs-One cho bảy nhãn.') + note('API trả <code>emotion</code>, <code>face_box</code>, <code>latency_ms</code>. <b>Không trả xác suất đã hiệu chuẩn.</b>') + '</div></div>', 'src/emotion_recognition/svm_fer_classifier.py · src/training/train.py · docs/PDF_ALIGNMENT_AND_IMPROVEMENT.md §2')
 
 slide('04 · THIẾT KẾ THỰC NGHIỆM', 'Hai mô hình, hai phạm vi đo;<br>không trộn validation với test', '<div class="two modes"><div><p class="label">TOÀN BỘ TEST · E1</p><h3>7.178 ảnh, hai model cố định</h3><p>HOG–SVM đối chiếu Gamma–DoG–Contrast–LBP–SVM.</p><p>Đo Accuracy, Macro F1, F1 từng lớp và ma trận nhầm lẫn.</p><p>E1 chia ba tầng theo chỉ báo mức xám.</p></div><div><p class="label">E2 / E3 · SPLIT PHÁT TRIỂN</p><h3>2.800 train + 700 validation</h3><p>Khảo sát tham số và loại từng thành phần trên một split.</p><p>E4 dùng riêng 350 ảnh test ở các mức suy giảm.</p><p>Không dùng điểm validation để thay điểm toàn test.</p></div></div>' + note('<b>Accuracy</b> đo tỷ lệ đúng toàn bộ. <b>Macro F1</b> là trung bình F1 không trọng số giữa các lớp.'), 'src/api/static/evidence/results.json · experiments/results/*/REPORT.md · E2 protocol.json')
 
@@ -258,12 +259,24 @@ real_photos = page('04 · KIỂM CHỨNG TRÊN ẢNH THỰC TẾ', 'Ngược sá
       table(['Ánh sáng', 'Một khung / số ảnh', 'HOG Acc.', 'HOG F1', 'LBP Acc.', 'LBP F1'], rows) +
       note('Accuracy và Macro F1 (7 lớp) tính trên mọi ảnh của từng hàng, gồm cả 22 ca lỗi phát hiện trong toàn bộ tập. '
            'Trong 67 ảnh có một khung, HOG đoán sai 45 ảnh và LBP sai 40 ảnh.'), real_source)
+model_choice = page('03 · LỰA CHỌN MÔ HÌNH', 'Vì sao so sánh HOG–SVM với LBP–SVM?',
+    '<div class="two modes"><div><p class="label">HOG–SVM · MỐC SO SÁNH</p>'
+    '<h3>Hướng của đường nét</h3><p>HOG thống kê hướng thay đổi mức xám theo vùng trên ảnh mặt. '
+    'Đường cong của miệng hay độ nghiêng của lông mày có thể làm phân bố hướng thay đổi.</p>'
+    '<p>Chọn HOG làm mốc để đo hiệu quả của đặc trưng đường nét trên ảnh xám gốc.</p></div>'
+    '<div><p class="label">SPATIAL LBP–SVM · PHƯƠNG PHÁP KHẢO SÁT</p>'
+    '<h3>Kết cấu quanh từng điểm ảnh</h3><p>Sau Gamma, DoG và chuẩn hóa tương phản, LBP so sánh mức xám '
+    'với các điểm lân cận rồi đếm mẫu trong từng ô trên mặt.</p>'
+    '<p>Chọn LBP để kiểm tra liệu các so sánh cục bộ còn giữ dấu hiệu biểu cảm khi độ sáng thay đổi.</p></div></div>'
+    + note('Hai nhánh học trên cùng tập train, dùng SVM RBF với cùng quy tắc đặt tham số và được chấm trên cùng ảnh test. '
+           'Chênh lệch đo cả tiền xử lý lẫn đặc trưng. E3 khảo sát riêng đóng góp của từng bước.'),
+    'README.md · PIPELINE_ARCHITECTURE.md · Báo cáo đánh giá HOG và LBP trên FER2013')
 slides = [original[0], original[1], original[2], original[3], original[4], protocol,
-          original[5], original[6], gamma, dog, lbp, original[9], metrics_page,
+          original[5], original[6], gamma, dog, lbp, original[9], model_choice, metrics_page,
           original[11], f1, confusion, original[12], original[13], original[14],
           dim, mask, failures, real_photos, original[16], original[17], formulas, settings, faq, references]
 
-KEYS = ['cover','problem','goals','dataset','eda','split','architecture','input','gamma','dog-contrast','lbp','svm','metrics','overall','f1','confusion','e1','e2','e3','dim','mask','failures','real-photos','demo','conclusion','formulas','settings','faq','references']
+KEYS = ['cover','problem','goals','dataset','eda','split','architecture','input','gamma','dog-contrast','lbp','svm','model-choice','metrics','overall','f1','confusion','e1','e2','e3','dim','mask','failures','real-photos','demo','conclusion','formulas','settings','faq','references']
 old_targets = {4:'dataset',6:'architecture',8:'gamma',9:'lbp',12:'overall',13:'e1',16:'dim',17:'demo'}
 slides[0]['content'] = re.sub(r'data-go="(\d+)"', lambda m: f'data-go="{old_targets[int(m[1])]}"', slides[0]['content'])
 for key, slide_data in zip(KEYS, slides):
@@ -283,7 +296,8 @@ NOTES = {
  'gamma': ('Gamma dưới 1 nâng các mức xám thấp.', 'Ảnh trên trang là artifact E2 thật. Model mốc dùng 0,2; 0,5 chỉ là ứng viên tốt trên validation đã đo.', 'Nâng sáng chưa xử lý hết nền và biên bóng.'),
  'dog-contrast': ('DoG và contrast thay đổi biểu diễn, không bảo đảm xóa bóng.', 'DoG phải giữ số âm. Contrast dùng chuẩn hóa hai lần và tanh; không thêm CLAHE.', 'Sau chuẩn hóa, mã hóa kết cấu bằng LBP.'),
  'lbp': ('LBP so sánh lân cận; lưới giữ vị trí vùng mặt.', 'Ví dụ 3×3 chỉ minh họa bit, không phải ảnh thực nghiệm. Code lấy mẫu vòng tròn P8/R1 có nội suy; 64×59=3.776.', 'Vector này đi vào SVM, không vào MLP.'),
- 'svm': ('Bộ phân loại là scikit-learn SVC kernel RBF.', 'C và gamma của SVM khác gamma xử lý ảnh. Điểm decision_function không phải xác suất.', 'Định nghĩa baseline và cách đọc metric.'),
+ 'model-choice': ('HOG mô tả hướng biên, Spatial LBP mô tả kết cấu cục bộ theo vị trí.', 'Hai SVM được huấn luyện riêng theo cùng quy tắc. Khi gamma=scale, gamma hiệu dụng phụ thuộc vào biểu diễn đặc trưng.', 'Tiếp theo là các chỉ số dùng để so sánh hai mô hình.'),
+ 'svm': ('Bộ phân loại là scikit-learn SVC kernel RBF.', 'C và gamma của SVM khác gamma xử lý ảnh. Điểm decision_function không phải xác suất.', 'Vì sao chọn hai cách biểu diễn khuôn mặt cho cùng bộ phân loại?'),
  'metrics': ('Accuracy và Macro F1 trả lời hai góc nhìn khác nhau.', 'Macro F1 tính mỗi lớp như nhau. HOG và LBP dùng cùng loại bộ phân loại nhưng cách trích đặc trưng khác.', 'Đọc kết quả toàn bộ test trước khi xét từng lớp.'),
  'overall': ('HOG đạt Accuracy 59,77% và Macro F1 59,85%; đều cao hơn LBP.', 'Cùng 7.178 ảnh, không lỗi xử lý trong hai lượt đo. Không khẳng định phương pháp đề xuất vượt baseline.', 'Nhìn vào F1 từng lớp để biết điểm yếu.'),
  'f1': ('Hai mô hình mạnh ở Vui vẻ, Sợ hãi có F1 thấp.', 'Hover hoặc focus một thanh để xem đúng giá trị. Số trên bảng là F1 lớp, không phải confidence của ảnh.', 'Ma trận cho biết những nhãn nào bị nhầm.'),
@@ -302,16 +316,94 @@ NOTES = {
  'references': ('Phân biệt tài liệu phương pháp với artifact thực nghiệm của nhóm.', 'Ba công trình lấy từ đề cương có sẵn; chưa truy cập internet để xác minh lại. Mọi hình và số liệu có nguồn cục bộ.', 'Kết thúc hoặc quay lại trang kết luận qua mục lục.'),
 }
 
-assert len(slides) == 29 and set(NOTES) == set(KEYS)
+assert len(slides) == 30 and set(NOTES) == set(KEYS)
 
-CSS = (ROOT / 'scripts/fer_slides.css').read_text(encoding='utf-8')
+# Synchronize the maintained deck with the report and its additional evaluations.
+title = 'Nhận diện biểu cảm khuôn mặt trong nhiều điều kiện ánh sáng'
+members = [
+    ('075206015931', 'Tống Minh Quân'),
+    ('049206010752', 'Ngô Văn Tuấn'),
+    ('075206008044', 'Trần Hoàng Thông'),
+    ('089206002261', 'Thái Đăng Khôi'),
+    ('077206003281', 'Phạm Văn Tiền'),
+]
+slides[0]['content'] = (
+    '<div class="cover-grid"><div><p class="course">Xử lý ảnh và Thị giác máy tính · UTH</p>'
+    '<h1>Nhận diện<br>biểu cảm<br><span>khuôn mặt.</span></h1>'
+    '<p class="cover-lede">Trong nhiều điều kiện ánh sáng</p>'
+    '<p class="micro">FER2013 · HOG–SVM · Spatial LBP–SVM</p></div>'
+    '<div class="team"><h3>GVHD · TS. Võ Thượng Anh</h3><p class="label">SINH VIÊN THỰC HIỆN</p>'
+    + ''.join(f'<p><span>{student}</span><b>{name}</b></p>' for student, name in members)
+    + '<p class="micro">TP. Hồ Chí Minh · 03/12/2026</p></div></div>'
+)
+slides[0]['source'] = 'Báo cáo FER Lab · report/main.pdf'
+slides[KEYS.index('split')]['title'] = 'Validation để chọn tham số;<br>test đã dùng cho đánh giá bổ sung'
+NOTES['cover'] = (title, 'GVHD là TS. Võ Thượng Anh. Giới thiệu năm thành viên trước khi vào bài toán.', 'Bắt đầu từ ảnh chụp ở ba điều kiện sáng.')
+NOTES['split'] = ('Các lượt đo có phạm vi và mục đích riêng.', 'E6 dùng lại 1.000 ảnh từ tập test đã được quan sát. Lượt này khảo sát độ nhạy của hai mô hình cố định.', 'Theo dõi hai đường chuẩn bị ảnh.')
+
+e6_dir = ROOT / 'experiments/results/20261202_E6_subset1000'
+with (e6_dir / 'metrics.csv').open(encoding='utf-8-sig') as stream:
+    e6_rows = list(csv.DictReader(stream))
+lookup = {(r['model'], r['condition']): r for r in e6_rows}
+e6_table = []
+for condition, label in [('original', 'Ảnh gốc'), ('uniform_dim', 'Giảm sáng × 0,5'),
+                         ('soft_side_light', 'Sáng bên'), ('backlight_proxy', 'Ngược sáng mô phỏng')]:
+    values = [lookup[model, condition] for model in ('hog', 'lbp')]
+    e6_table.append([label, *[pct(float(r['macro_f1'])) for r in values],
+                     *[f"{float(r['delta_macro_f1_pp']):+.2f}".replace('.', ',') for r in values]])
+e6 = page('04 · E6 · ÁNH SÁNG TỔNG HỢP', 'HOG dẫn đầu khi sáng bên;<br>LBP giữ điểm tốt hơn ở phép ngược sáng',
+    '<p>Cùng 1.000 ảnh test phân tầng, seed 42; 8.000 dự đoán, hai mô hình cố định.</p>'
+    + table(['Điều kiện', 'HOG F1', 'LBP F1', 'Δ HOG (điểm %)', 'Δ LBP (điểm %)'], e6_table)
+    + note('Sáng bên nhân cường độ với hệ số tăng từ 0,25 đến 1. Ngược sáng mô phỏng làm tối vùng giữa ảnh và cộng mức nền 20.')
+    + '<p class="micro">Chênh lệch so với ảnh gốc của cùng mô hình. Mẫu có 15 ảnh Ghê tởm. Phép biến đổi mức xám cần được kiểm chứng thêm trên ảnh chụp.</p>',
+    '20261202_E6_subset1000/metrics.csv · protocol.json · report/main.pdf §7.5, §8.7')
+with (ROOT / 'report/evidence/reviewed_predictions.csv').open(encoding='utf-8-sig') as stream:
+    reviewed = list(csv.DictReader(stream))
+from sklearn.metrics import f1_score
+roi_table = []
+for kind in ('lbp', 'hog'):
+    for mode, label in [('haar', 'Haar'), ('reviewed', 'Khung theo quan sát')]:
+        truth = [r['true_label'] for r in reviewed]
+        predicted = [r[f'{mode}_{kind}'] for r in reviewed]
+        correct = sum(a == b for a, b in zip(truth, predicted))
+        score = f1_score(truth, predicted, labels=DATA['classes'], average='macro', zero_division=0)
+        roi_table.append([kind.upper(), label, f'{correct}/89', pct(correct/89), pct(score)])
+roi = page('04 · VÙNG CẮT VÀ PHÂN LOẠI', 'Có đủ khuôn mặt trong đầu vào<br>chưa bảo đảm phân loại tốt hơn',
+    table(['Mô hình', 'Cách lấy vùng mặt', 'Ảnh đúng', 'Accuracy', 'Macro F1'], roi_table)
+    + '<div class="two"><p>Trong 22 ảnh Haar từ chối, mỗi mô hình đoán đúng thêm 4 ảnh khi có khung theo quan sát.</p>'
+    '<p>Trên 67 ảnh còn lại, LBP giảm từ 27 xuống 17 ảnh đúng; HOG giảm từ 22 xuống 21.</p></div>'
+    + note('Khung được cố định trước khi chạy mô hình và rà trực quan trên đủ 89 ảnh. Một lượt đánh dấu, chưa có người thứ hai đối chiếu. Thu vùng chữ nhật về ảnh vuông cũng thay đổi hình dạng.'),
+    'report/evidence/reviewed_boxes.csv · reviewed_predictions.csv · report/main.pdf §8.8.1')
+for key, content, anchor in [('e6', e6, 'real-photos'), ('reviewed-roi', roi, 'demo')]:
+    index = KEYS.index(anchor)
+    content['key'] = key
+    KEYS.insert(index, key)
+    slides.insert(index, content)
+NOTES['e6'] = ('Đọc cả điểm đạt được và độ thay đổi so với ảnh gốc.', 'HOG vẫn cao hơn ở sáng bên dù giảm nhiều hơn LBP. LBP dẫn đầu ở ngược sáng mô phỏng. Các biến đổi giữ nguyên ảnh và mô hình.', 'So sánh với bộ ảnh chụp thật.')
+NOTES['reviewed-roi'] = ('HOG tăng Accuracy nhưng Macro F1 giảm sau khi đổi khung.', 'LBP đúng 21 ảnh, HOG đúng 25 ảnh. Cách cắt và biến dạng khi resize có thể ảnh hưởng đặc trưng. Khung mới cần đối chiếu độc lập.', 'Chuyển sang ứng dụng minh họa.')
+slides[KEYS.index('conclusion')]['title'] = 'Hiệu năng phụ thuộc ánh sáng<br>và cách lấy vùng mặt'
+slides[KEYS.index('conclusion')]['content'] = (
+    '<div class="three conclusion"><div><p class="label">FER2013</p><h3>HOG dẫn đầu trên test gốc</h3>'
+    '<p>Macro F1 59,85% với HOG, 56,96% với LBP trên 7.178 ảnh.</p></div>'
+    '<div><p class="label">BIẾN ĐỔI ÁNH SÁNG</p><h3>Lợi thế thay đổi theo phép thử</h3>'
+    '<p>E6 ngược sáng mô phỏng làm HOG giảm 7,67 điểm F1 và LBP giảm 0,61 điểm. E4 che trái 25% khiến LBP dự đoán cùng một lớp.</p></div>'
+    '<div><p class="label">ẢNH CHỤP</p><h3>Vùng cắt cũng ảnh hưởng kết quả</h3>'
+    '<p>Khung theo quan sát đưa đủ 89 ảnh đến bộ phân loại, nhưng Macro F1 của cả hai giảm. Cần đối chiếu khung độc lập và tăng số người.</p></div></div>'
+    '<div class="closing"><b>Dự đoán biểu cảm trên ảnh cần được diễn giải trong phạm vi dữ liệu đã đo.</b></div>'
+)
+NOTES['conclusion'] = ('Tổng hợp test gốc, biến đổi tổng hợp và ảnh chụp.', 'Kết quả phụ thuộc phép biến đổi và cách cắt. Hai mô hình chưa cho thấy ưu thế nhất quán trên các điều kiện.', 'Mở phụ lục khi cần công thức hoặc giao thức.')
+slides[KEYS.index('settings')]['content'] += '<p class="micro">E6 · 1.000 ảnh test, bốn điều kiện · Khung theo quan sát · Cùng 89 ảnh chụp, hai mô hình cố định.</p>'
+slides[KEYS.index('problem')]['content'] = slides[KEYS.index('problem')]['content'].replace('ở trang 24', f"ở trang {KEYS.index('real-photos')+1}")
+assert len(slides) == 32 and set(NOTES) == set(KEYS)
+
+CSS = (ROOT / 'scripts/viewport-base.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'scripts/fer_slides.css').read_text(encoding='utf-8')
 JS = (ROOT / 'scripts/fer_slides.js').read_text(encoding='utf-8')
 FAMILY = {1:(BLUE,'#e1e7fc'),2:(BLUE,'#e1e7fc'),3:(PURPLE,'#ece6fd'),4:(ORANGE,'#fde6d6'),5:(GREEN,'#dcf2e1'),6:('#111','#ececec')}
 sections = [('problem','Bài toán'),('dataset','Dữ liệu'),('architecture','Phương pháp'),('metrics','Thực nghiệm'),('demo','Demo')]
 positions = {key:i+1 for i,key in enumerate(KEYS)}
 
 # The overall page now summarizes aggregate metrics; class detail has its own page.
-slides[13]['content'] = '<div class="split overall-summary"><div class="stack"><div class="large-number">7.178 <span>ảnh test</span></div>' + comparison + '<p class="micro">Cùng ảnh đã cắt mặt, hai model cố định, không lỗi xử lý trong hai lượt đánh giá.</p></div><div class="stack">' + block('H', 'HOG–SVM: 59,77% Accuracy', 'Macro F1 59,85%; ảnh xám thô, đặc trưng hướng gradient.') + block('L', 'LBP–SVM: 57,84% Accuracy', 'Macro F1 56,96%; Gamma–DoG–contrast–Spatial LBP.') + note('Trên test gốc, <b>HOG cao hơn ở cả hai chỉ số</b>. Không kết luận pipeline đề xuất tốt hơn baseline.') + '</div></div>'
+slides[KEYS.index('overall')]['content'] = '<div class="split overall-summary"><div class="stack"><div class="large-number">7.178 <span>ảnh test</span></div>' + comparison + '<p class="micro">Cùng ảnh đã cắt mặt, hai model cố định, không lỗi xử lý trong hai lượt đánh giá.</p></div><div class="stack">' + block('H', 'HOG–SVM: 59,77% Accuracy', 'Macro F1 59,85%; ảnh xám thô, đặc trưng hướng gradient.') + block('L', 'LBP–SVM: 57,84% Accuracy', 'Macro F1 56,96%; Gamma–DoG–contrast–Spatial LBP.') + note('Trên test gốc, <b>HOG cao hơn ở cả hai chỉ số</b>. Không kết luận pipeline đề xuất tốt hơn baseline.') + '</div></div>'
 
 parts=[]
 for i,s in enumerate(slides,1):
@@ -339,11 +431,11 @@ for i,s in enumerate(slides,1):
 parts[0]=parts[0].replace('<h1 tabindex="-1">','<h1 tabindex="-1" id="title-1">')
 controls='''<div class="controls" role="group" aria-label="Điều khiển trình chiếu"><button id="previous" aria-label="Trang trước">←</button><select id="slide-picker" aria-label="Chọn trang"></select><span id="position"></span><button id="next" aria-label="Trang sau">→</button><button id="overview" title="Mục lục (O)">Mục lục</button><button id="notes-toggle" aria-expanded="false" aria-controls="notes-panel" title="Ghi chú người nói (N)">Ghi chú</button><button id="fullscreen" aria-pressed="false" title="Toàn màn hình (F)">Toàn màn hình</button><button id="print">In / PDF</button><span class="key-hint">← → · O · N · F</span></div><div class="progress" id="progress" aria-hidden="true"></div><p class="sr-only" id="announcement" role="status"></p><aside id="notes-panel" class="notes-panel" aria-label="Ghi chú người nói" hidden><h2 id="notes-title"></h2><div id="notes-content"></div><p class="notes-help">N: bật/tắt ghi chú · O: mục lục · ← →: chuyển trang · Escape: đóng ghi chú. Ghi chú không được in.</p></aside><dialog id="slide-dialog" aria-labelledby="dialog-title"><header class="dialog-head"><h2 id="dialog-title"></h2><button id="dialog-close" aria-label="Đóng hộp thoại">Đóng · Esc</button></header><div id="dialog-content"></div></dialog><p id="chart-tooltip" class="chart-tooltip" role="status" hidden></p>'''
 snapshot=json.dumps(DATA,ensure_ascii=False).replace('</','<\\/')
-document='<!DOCTYPE html>\n<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="FER Lab: 25 trang báo cáo và 4 phụ lục, dữ liệu thực nghiệm cục bộ."><title>FER Lab · Nhận diện biểu cảm khuôn mặt</title><style>\n'+CSS+'\n</style></head><body><main class="deck" aria-label="Báo cáo dự án FER Lab">\n'+'\n'.join(parts)+'\n</main>'+controls+'<script type="application/json" id="evidence-snapshot">'+snapshot+'</script><script>\n'+JS+'\n</script></body></html>'
+document='<!DOCTYPE html>\n<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="FER Lab: 28 trang báo cáo và 4 phụ lục, dữ liệu thực nghiệm cục bộ."><title>'+title+'</title><style>\n'+CSS+'\n</style></head><body><main class="deck" aria-label="Báo cáo dự án FER Lab">\n'+'\n'.join(parts)+'\n</main>'+controls+'<script type="application/json" id="evidence-snapshot">'+snapshot+'</script><script>\n'+JS+'\n</script></body></html>'
 
 def main():
     import argparse
-    parser=argparse.ArgumentParser(description='Build 25 main FER slides and 4 appendices, fully offline.')
+    parser=argparse.ArgumentParser(description='Build 28 main FER slides and 4 appendices, fully offline.')
     parser.add_argument('--output',type=Path,default=ROOT/'docs/fer_lab_slides.html')
     parser.add_argument('--replace',action='store_true',help='Explicitly allow replacing the requested output file.')
     args=parser.parse_args()

@@ -9,9 +9,11 @@
 \node[below=of d] (e) {SVM RBF → nhãn, khung xử lý, latency};
 \draw[->] (a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](d)--(e);
 \end{tikzpicture}\caption{Nhánh inference mặc định; HOG bỏ nhánh chuẩn hóa ánh sáng và thay bộ trích đặc trưng.}\ReportNote{Nguồn: src/pipeline.py.}\end{figure}
-Pipeline được chia theo trách nhiệm: chuẩn bị mặt, xử lý quang học, trích đặc trưng, phân loại và lớp phục vụ HTTP. Hàm trích đặc trưng dùng chung trong huấn luyện và inference, giúp giảm nguy cơ train một biểu diễn nhưng phục vụ biểu diễn khác. Mỗi module kiểm tra kích thước, kiểu hoặc tính hữu hạn phù hợp với ranh giới của nó.
+Sau khi chuẩn bị vùng mặt, hệ thống chọn một trong hai nhánh. Nhánh LBP đưa ảnh qua ba bước chuẩn hóa quang học rồi nối các biểu đồ tần suất LBP theo vị trí để tạo véc-tơ 3.776 chiều. Nhánh HOG tính trực tiếp đặc trưng gradient 1.764 chiều trên cùng ảnh xám. Mỗi véc-tơ đi vào SVM đã huấn luyện cho đúng cách biểu diễn đó. Mã huấn luyện và mã dự đoán gọi cùng hàm trích đặc trưng.
 \section{Hai đường chuẩn bị ảnh}
 Đường ảnh thường giải mã nội dung rồi dùng Haar Cascade tìm vùng mặt. Không có mặt hay nhiều mặt là lỗi cụ thể, không âm thầm dùng nguyên ảnh. Đường cropped dùng toàn ảnh, chuyển xám và resize; nó không xác minh ảnh thực sự là một mặt. Vì vậy, việc người dùng bật sai chế độ có thể tạo một đầu vào ngoài giả định mà vẫn đi được qua bộ phân loại.
+
+Backend kiểm tra định dạng JPEG/PNG và kích thước ảnh trước khi giải mã sang BGR. Ở nhánh Haar, ảnh xám kích thước $H\times W$ được thu theo $s=\min(1,960/\max(H,W))$ để giới hạn số pixel phải quét. Cascade mặt chính diện dùng bước tỷ lệ 1,1, yêu cầu 5 láng giềng và cửa sổ tối thiểu $24\times24$. Tọa độ và kích thước vùng phát hiện được chia cho $s$, làm tròn rồi giới hạn chiều rộng, chiều cao ở mép ảnh. Pipeline cắt trên ảnh xám ban đầu và resize ROI về $128\times128$ uint8. Nhánh cropped chuyển toàn bộ ảnh BGR sang xám rồi resize trực tiếp.
 
 Vùng \texttt{face\_box} được tính trên ảnh gửi đến backend. Trong cropped mode, vùng này là toàn ảnh, không phải kết quả detector. Frontend có thể thu nhỏ ảnh trước khi gửi, do đó tọa độ backend không được vẽ trực tiếp lên kích thước file gốc khi hai bản khác nhau. Preview và overlay của ứng dụng cùng dựa vào bản đã chuẩn bị.
 \section{Huấn luyện và artifact}
@@ -19,12 +21,12 @@ Lệnh train đọc đúng bảy thư mục, hỗ trợ alias của FER2013 và 
 
 Khi nạp artifact, code kiểm tra kiểu SVC, trạng thái đã fit, số đặc trưng và tập nhãn. Một artifact HOG 1.764 chiều không thể dùng như artifact LBP 3.776 chiều. Các preset lbp, lbp\_gamma05, lbp\_raw và hog có version riêng. Kiểm tra version ngăn lỗi cấu hình, nhưng joblib vẫn là định dạng có thể thực thi mã; chỉ nạp file tin cậy từ nguồn cục bộ.
 \section{API và trạng thái lỗi}
-\begin{table}[htbp]\caption{Giao diện API hiện có.}\centering\begin{tabularx}{\textwidth}{l l X}\toprule
-Method & Endpoint & Vai trò\\\midrule
-GET & /health & status và model\_ready.\\
-GET & /api/v1/emotions & Danh sách nhãn chuẩn.\\
-POST & /api/v1/predict & Multipart file; query cropped\_faces tùy chọn.\\
-GET & / & Giao diện HTML được phục vụ cùng backend.\\\bottomrule
+\begin{table}[htbp]\caption{Giao diện API hiện có.}\centering\begin{tabularx}{\textwidth}{|l|l|X|}\hline
+Method & Endpoint & Vai trò\\\hline
+GET & /health & status và model\_ready.\\\hline
+GET & /api/v1/emotions & Danh sách nhãn chuẩn.\\\hline
+POST & /api/v1/predict & Multipart file; query cropped\_faces tùy chọn.\\\hline
+GET & / & Giao diện HTML được phục vụ cùng backend.\\\hline
 \end{tabularx}\ReportNote{Nguồn: src/api/main.py; không có endpoint confidence hoặc tracking riêng.}\end{table}
 Phản hồi dự đoán có emotion, face\_box và latency\_ms. Latency backend đo giải mã, chuẩn bị mặt, trích đặc trưng và dự đoán; không bao gồm toàn bộ thời gian upload hoặc dựng giao diện. HTTP 413 biểu thị quá dung lượng; 422 gồm ảnh lỗi, kiểu ảnh không hợp lệ, quá số pixel hoặc số mặt không đúng; 503 khi model chưa sẵn sàng. Thiếu model được kiểm tra trước khi giải mã ảnh.
 \section{Frontend, camera và tính nhất quán trạng thái}

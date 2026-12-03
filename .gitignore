@@ -67,6 +67,13 @@ tools/
 !data_mining/tools/
 .kilo/
 
+# Local AI agent configuration, skills and reusable templates.
+/.agents/
+/.codex/
+/agents/
+/.taste-skill/
+/AGENTS.md
+
 # Application and Mining Runtime Logs
 *.log
 /logs/

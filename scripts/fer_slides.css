@@ -46,6 +46,12 @@ code { font:21px/1.4 var(--mono); background:#f0f0f0; padding:3px 6px; overflow-
 .cover .slide-content { padding:65px 72px; }
 .cover-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:65px; align-items:center; }
 .cover-lede { font-size:30px; line-height:1.5; margin:32px 0 22px; }
+.team { border-top:4px solid var(--ink); padding-top:30px; }
+.team > p:not(.label):not(.micro) { display:grid; grid-template-columns:220px 1fr; gap:20px; font-size:26px; padding:13px 0; border-bottom:1px solid var(--line); }
+.team .label { margin-top:34px; }
+.team .micro { margin-top:32px; }
+.slide[data-key="e6"] h2, .slide[data-key="reviewed-roi"] h2 { font-size:58px; }
+.slide[data-key="e6"] td, .slide[data-key="reviewed-roi"] td { font-size:26px; }
 .periodic { display:grid; grid-template-columns:repeat(4,1fr); border-top:4px solid var(--ink); border-left:4px solid var(--ink); }
 .tile { display:flex; flex-direction:column; text-align:left; aspect-ratio:1; padding:16px 18px; border-right:4px solid var(--ink); border-bottom:4px solid var(--ink); }
 .tile small { font:800 22px var(--display); color:#333; }

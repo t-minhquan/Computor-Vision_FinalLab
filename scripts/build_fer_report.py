@@ -52,7 +52,23 @@ def table(name, title, headers, rows, source):
     )
     text += "\n".join(" & ".join(row) + r"\\" for row in rows)
     text += "\n" + r"\end{longtable}\ReportNote{Nguồn: " + tex(source) + ".}\n"
-    (OUT / "tables" / f"{name}.tex").write_text(text, encoding="utf-8")
+    count = len(headers)
+    weights = [0.28, 0.72] if count == 2 else [1 / count] * count
+    if name == "selection":
+        weights = [0.4, 0.2, 0.2, 0.2]
+    columns = "|" + "|".join(
+        r">{\raggedright\arraybackslash}p{\dimexpr"
+        + f"{weight:.6f}" + r"\textwidth-2\tabcolsep-"
+        + f"{(count + 1) / count:.6f}" + r"\arrayrulewidth\relax}"
+        for weight in weights
+    ) + "|"
+    import re
+    text = re.sub(r"\\begin\{longtable\}\{((?:[^{}]|\{[^{}]*\})*)\}",
+                  lambda _: r"\begin{longtable}{" + columns + "}", text)
+    for rule in ("toprule", "midrule", "bottomrule"):
+        text = text.replace("\\" + rule, r"\hline")
+    text = text.replace(r"\\", r"\\\hline").replace(r"\hline\hline", r"\hline")
+    (OUT / "tables" / f"{name}.tex").write_text(r"\FloatBarrier" + "\n" + text, encoding="utf-8")
 
 
 def main():
@@ -98,6 +114,63 @@ def main():
         assert summary["confusion_matrix"] == data["full"][i]["matrix"]
         assert summary["labels"] == data["classes"]
     selection = read("experiments/results/fer_selection_v1/summary.json")
+    real_run = "20261202_real_photos_frozen_v2"
+    real_dir = f"experiments/results/{real_run}"
+    real = read(f"{real_dir}/summary.json")
+    for filename in ("protocol.json", "manifest.csv", "preparation.csv", "predictions_lbp.csv",
+                     "predictions_hog.csv", "ERROR_ANALYSIS.md"):
+        read(f"{real_dir}/{filename}")
+    lighting_run = "20261202_E6_subset1000"
+    lighting_dir = f"experiments/results/{lighting_run}"
+    lighting = list(csv.DictReader(read(f"{lighting_dir}/metrics.csv").splitlines()))
+    for filename in ("protocol.json", "summary.json", "samples.csv", "example_sources.json"):
+        read(f"{lighting_dir}/{filename}")
+    conditions = {
+        "original": "Ảnh gốc",
+        "uniform_dim": "Giảm sáng đều",
+        "soft_side_light": "Sáng bên mô phỏng",
+        "backlight_proxy": "Ngược sáng mô phỏng",
+    }
+    rows = []
+    for row in lighting:
+        model, condition = row["model"], row["condition"]
+        read(f"{lighting_dir}/predictions_{model}_{condition}.csv")
+        delta = float(row["delta_macro_f1_pp"])
+        rows.append([model.upper(), conditions[condition], pct(float(row["accuracy"])),
+                     pct(float(row["macro_f1"])), f"{delta:+.2f}".replace(".", ",")])
+    table("e6", "Hai mô hình trên cùng 1.000 ảnh ở bốn điều kiện của E6.",
+          ["Mô hình", "Điều kiện", "Accuracy", "Macro F1", "Chênh lệch*"], rows,
+          "E6, metrics.csv. *Chênh lệch Macro F1 so với ảnh gốc của cùng mô hình (điểm phần trăm)")
+    photo_rows = []
+    reviewed = list(csv.DictReader(read("report/evidence/reviewed_predictions.csv").splitlines()))
+    read("report/evidence/reviewed_boxes.csv")
+    from sklearn.metrics import f1_score
+
+    roi_rows = []
+    for model in ("lbp", "hog"):
+        for mode, name in (("haar", "Haar"), ("reviewed", "Khung theo quan sát")):
+            truth = [row["true_label"] for row in reviewed]
+            predicted = [row[f"{mode}_{model}"] for row in reviewed]
+            correct = sum(a == b for a, b in zip(truth, predicted))
+            macro = f1_score(truth, predicted, labels=data["classes"], average="macro", zero_division=0)
+            roi_rows.append([model.upper(), name, f"{correct}/{len(truth)}",
+                             pct(correct / len(truth)), pct(macro)])
+    table("reviewed_roi", "Ảnh hưởng của cách lấy vùng mặt trên cùng 89 ảnh chụp.",
+          ["Mô hình", "Vùng mặt", "Đúng/N", "Accuracy", "Macro F1"], roi_rows,
+          "reviewed_predictions.csv. Lỗi định vị của Haar được tính trên toàn bộ ảnh")
+    for key, label in [("overall", "Toàn bộ"), ("even_light", "Sáng đều"),
+                       ("side_light", "Sáng bên"), ("backlight", "Ngược sáng")]:
+        for model, result in real["results"].items():
+            scores = result["overall"] if key == "overall" else result["by_condition"][key]
+            accepted = scores["classification_given_detection"]
+            photo_rows.append([
+                label, model.upper(), f"{scores['detected_faces']}/{scores['images']}",
+                pct(scores["accuracy"]), pct(scores["macro_f1"]),
+                pct(accepted["accuracy"]), pct(accepted["macro_f1"]),
+            ])
+    table("real_photos", "Ảnh thật theo điều kiện sáng và phạm vi chấm điểm.",
+          ["Nhóm", "Model", "ROI/N", "Acc", "F1", "Acc ROI", "F1 ROI"], photo_rows,
+          "Lượt ảnh thật v2, summary.json. F1 là trung bình macro trên bảy lớp")
     fits = list(
         csv.DictReader(read("experiments/results/fer_selection_v1/metrics.csv").splitlines())
     )
@@ -198,6 +271,8 @@ def main():
                 ("E1", "Cùng test; phân nhóm bằng sigma xám và tỷ lệ pixel tối."),
                 ("E2 / E3", "2.800 train / 700 validation; 3.500 ảnh từ train, seed 42."),
                 ("E4", "350 ảnh test; cùng ảnh qua các mức dim/mask; không fit lại."),
+                ("E6", "1.000 ảnh kiểm thử phân tầng, seed 42. Hai mô hình cố định, bốn điều kiện trên cùng ảnh mặt đã cắt."),
+                ("Ảnh thật v2", "89 ảnh sau lọc trùng; Haar trên ảnh thường; hai model đóng băng dùng cùng vùng cắt."),
                 (
                     "Model selection",
                     "Lọc trùng/xung đột trước chia; 8.000 train / 2.000 validation; 10 fit.",
@@ -218,7 +293,11 @@ def main():
                 ("E1", f"experiments/results/{data['ids'][2]}/tier_metrics.csv"),
                 ("E2 / E3", "experiments/results/ (ids trong evidence/manifest.json)"),
                 ("E4", f"experiments/results/{data['ids'][5]}/OBSERVATIONS.md"),
+                ("E6", f"{lighting_dir}/metrics.csv"),
                 ("Chọn model", "experiments/results/fer_selection_v1/summary.json"),
+                ("Ảnh thật", f"{real_dir}/summary.json"),
+                ("Khung theo quan sát", "report/evidence/reviewed_boxes.csv"),
+                ("So sánh hai vùng cắt", "report/evidence/reviewed_predictions.csv"),
                 ("Source snapshot", "report/listings/core.py"),
                 ("Tất cả hash nguồn", "report/evidence/manifest.json"),
             ]
@@ -341,6 +420,7 @@ def main():
         ("experiments/results/20261125_190458_E1/failure_examples.png", "e1_failures.png"),
         ("src/api/static/evidence/failure-examples.png", "failures.png"),
         ("docs/images/demo/fer-slides-demo.png", "demo.png"),
+        (f"{lighting_dir}/lighting_examples.png", "e6_examples.png"),
     ]:
         path = ROOT / source
         tracked[source] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -363,14 +443,15 @@ def main():
                 )
     (OUT / "listings/core.py").write_text("\n\n".join(code) + "\n", encoding="utf-8")
     (OUT / "evidence/snapshot.json").write_text(
-        json.dumps({"frontend": data, "model_selection": selection}, ensure_ascii=False, indent=2),
+        json.dumps({"frontend": data, "model_selection": selection, "real_photos_v2": real, "e6": lighting},
+                   ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     (OUT / "evidence/manifest.json").write_text(
         json.dumps(
             {
                 "source_sha256": tracked,
-                "experiment_ids": data["ids"],
+                "experiment_ids": [*data["ids"], lighting_run, real_run],
                 "models_retrained": False,
                 "internet_used": False,
             },

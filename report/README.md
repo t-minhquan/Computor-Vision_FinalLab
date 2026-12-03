@@ -1,5 +1,7 @@
 # Báo cáo FER Lab
 
+Bản báo cáo hiện tại là [main.pdf](main.pdf). Mục 8.8 có sơ đồ ca lỗi định vị và kết quả đánh giá hai mô hình với khung theo quan sát trên đủ 89 ảnh. Có thể tái tạo dự đoán bằng cách chạy `scripts/evaluate_report_rois.py` trong môi trường Python của dự án trước khi dựng bảng.
+
 `main.tex` là điểm vào, biên dịch bằng **XeLaTeX + BibTeX**. Toàn bộ hình, bảng, font Times New Roman và khung UTH đã có trong thư mục này; không cần repo Data Mining khi biên dịch. Source lấy định dạng từ mẫu, nội dung hoàn toàn dành cho FER.
 
 Từ gốc dự án, tái tạo hình/bảng và manifest:
@@ -18,6 +20,14 @@ Bộ Tectonic portable được tải theo đồng ý của người dùng tại
 Chỉ thêm `--allow-downloads` khi đã đồng ý tải các gói TeX còn thiếu. Tectonic tự chạy các lượt LaTeX/BibTeX cần thiết; cache nằm trong `.tools/tex-cache`. Portable và cache không được đưa vào ZIP source.
 
 Có thể truyền `--engine đường_dẫn_xelatex.exe`. Script biên dịch chỉ dùng công cụ đã cài, không cài gói hay yêu cầu nâng quyền. `BUILD_VALIDATION.json` ghi trạng thái thực; không xem source là PDF đã kiểm tra.
+
+## Đóng gói bản báo cáo hiện tại
+
+```powershell
+.venv\Scripts\python report/package.py
+```
+
+Lệnh tạo lại `fer_report_source.zip` ở gốc project từ source và `report/main.pdf` hiện có. ZIP bỏ cache, log biên dịch, preview và các bản PDF cũ ở cấp gốc report; chỉ thay gói trước sau khi ghi xong gói mới. Script không biên dịch hoặc tự sửa báo cáo.
 
 Để build thủ công từ thư mục report: XeLaTeX main.tex → BibTeX main → XeLaTeX hai lần. Không bật tính năng tự cài package nếu chưa cho phép internet. Có thể tải ZIP lên Overleaf **do người dùng thực hiện** và chọn XeLaTeX; tác vụ hiện tại không tự upload.
 

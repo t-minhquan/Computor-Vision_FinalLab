@@ -1,13 +1,16 @@
-\begin{longtable}{p{.25\textwidth}p{.67\textwidth}}
-\caption{Phân biệt phạm vi các lượt thực nghiệm.}\label{tab:protocol}\\\toprule
-Lượt & Giao thức\\\midrule
-\endfirsthead\toprule
-Lượt & Giao thức\\\midrule
+\FloatBarrier
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.280000\textwidth-2\tabcolsep-1.500000\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.720000\textwidth-2\tabcolsep-1.500000\arrayrulewidth\relax}|}
+\caption{Phân biệt phạm vi các lượt thực nghiệm.}\label{tab:protocol}\\\hline
+Lượt & Giao thức\\\hline
+\endfirsthead\hline
+Lượt & Giao thức\\\hline
 \endhead
-\multicolumn{2}{r}{Còn tiếp ở trang sau}\\\endfoot\bottomrule\endlastfoot
-Toàn test & 7.178 ảnh; hai model đóng băng; cropped\_faces.\\
-E1 & Cùng test; phân nhóm bằng sigma xám và tỷ lệ pixel tối.\\
-E2 / E3 & 2.800 train / 700 validation; 3.500 ảnh từ train, seed 42.\\
-E4 & 350 ảnh test; cùng ảnh qua các mức dim/mask; không fit lại.\\
-Model selection & Lọc trùng/xung đột trước chia; 8.000 train / 2.000 validation; 10 fit.\\
+\multicolumn{2}{r}{Còn tiếp ở trang sau}\\\hline\endfoot\hline\endlastfoot
+Toàn test & 7.178 ảnh; hai model đóng băng; cropped\_faces.\\\hline
+E1 & Cùng test; phân nhóm bằng sigma xám và tỷ lệ pixel tối.\\\hline
+E2 / E3 & 2.800 train / 700 validation; 3.500 ảnh từ train, seed 42.\\\hline
+E4 & 350 ảnh test; cùng ảnh qua các mức dim/mask; không fit lại.\\\hline
+E6 & 1.000 ảnh kiểm thử phân tầng, seed 42. Hai mô hình cố định, bốn điều kiện trên cùng ảnh mặt đã cắt.\\\hline
+Ảnh thật v2 & 89 ảnh sau lọc trùng; Haar trên ảnh thường; hai model đóng băng dùng cùng vùng cắt.\\\hline
+Model selection & Lọc trùng/xung đột trước chia; 8.000 train / 2.000 validation; 10 fit.\\\hline
 \end{longtable}\ReportNote{Nguồn: Các protocol và summary gốc.}

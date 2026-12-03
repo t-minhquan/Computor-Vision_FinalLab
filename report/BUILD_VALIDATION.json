@@ -1,25 +1,8 @@
 {
-  "status": "COMPILED_AND_SAMPLED_VISUAL_REVIEW",
-  "pdf_verified": true,
+  "status": "COMPILED_REQUIRES_VISUAL_REVIEW",
+  "pdf_verified": false,
   "compiler": "Tectonic 0.17.0",
   "internet_used": false,
   "overfull_lines": [],
-  "unresolved": false,
-  "pdf_pages": 45,
-  "pdf_sha256": "4ad95060564f97c3609e469dede2e969fa89b2558ad18eea57b26215e2050e8f",
-  "visual_review_pages": [
-    1,
-    11,
-    21,
-    31,
-    41,
-    45
-  ],
-  "full_visual_review": false,
-  "initial_downloads_consented": true,
-  "latest_compile_only_cached": true,
-  "remaining_notes": [
-    "Identity metadata awaits confirmation",
-    "Some underfull line-spacing warnings remain; no overfull boxes or unresolved references"
-  ]
+  "unresolved": false
 }

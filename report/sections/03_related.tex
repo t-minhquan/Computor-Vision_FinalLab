@@ -2,7 +2,7 @@
 \section{Chuẩn hóa kết cấu dưới chiếu sáng khó}
 Tan và Triggs \cite{tan2010} nghiên cứu tập đặc trưng kết cấu cho nhận dạng mặt dưới chiếu sáng khó. Dự án kế thừa ý tưởng chuẩn hóa quang học trước khi trích kết cấu: Gamma, DoG và chuẩn hóa tương phản bền vững. Cần phân biệt tác vụ của công trình là face recognition, còn báo cáo là facial expression recognition; loại thông tin cần giữ và tác động của chuẩn hóa có thể khác nhau.
 
-Do đó, sự phù hợp về lý thuyết chỉ tạo giả thuyết, không bảo đảm pipeline sẽ vượt HOG. Chính E3 được dùng để kiểm tra liệu từng thành phần còn có ích trong cấu hình FER này hay không. Không trích một chỉ số từ công trình khác để so trực tiếp với FER2013 khi khác dataset và giao thức.
+Trong nhận diện biểu cảm, những nếp nhăn hoặc vùng chuyển sắc quanh mắt và miệng có thể mang thông tin phân lớp. Chuẩn hóa quá mạnh cũng có thể làm yếu các dấu hiệu này. E3 kiểm tra khả năng đó bằng cách giữ nguyên tập phát triển và lần lượt thay đổi các bước xử lý.
 \section{Biểu diễn khuôn mặt bằng LBP không gian}
 Ahonen và cộng sự \cite{ahonen2006} trình bày mô tả khuôn mặt bằng histogram LBP trên các vùng. Dự án dùng ý tưởng giữ cấu trúc không gian thay vì gom toàn bộ mặt thành một histogram. Mỗi vùng mắt, mày hoặc miệng đóng góp vào một vị trí xác định của vector nối. Trong E3, biến thể global LBP đóng vai trò đối chứng cho quyết định này.
 

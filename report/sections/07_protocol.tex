@@ -1,7 +1,7 @@
 \chapter{THIẾT LẬP THỰC NGHIỆM}
 \section{Các phạm vi đo độc lập}
 \input{tables/protocol}
-Các số liệu lịch sử phải được đọc theo phạm vi của từng lượt chạy. Toàn test cung cấp kết quả của hai artifact mốc; E2/E3 là nghiên cứu trên split phát triển nhỏ; E4 là can thiệp tổng hợp trên tập con test. Lượt chọn model mới dùng tập phát triển khác sau xử lý trùng, vì vậy thay đổi điểm số không thể quy hết cho thay tham số.
+Mỗi lượt đo trả lời một câu hỏi riêng. Tập kiểm thử đầy đủ cho biết kết quả trên phân bố FER2013 hiện có. Các tập phát triển dùng để khảo sát tham số và chọn mô hình. E4 và E6 giữ cố định ảnh và bộ phân loại, sau đó thay đổi ảnh đầu vào. Bộ ảnh chụp bổ sung bước định vị và cho phép đo tỷ lệ ảnh đi đến được bộ phân loại.
 \section{Định nghĩa chỉ số}
 Với ma trận $M$, hàng $i$ là nhãn thật và cột $j$ là dự đoán. $TP_i=M_{ii}$, $FP_i=\sum_j M_{ji}-TP_i$, $FN_i=\sum_j M_{ij}-TP_i$. Khi mẫu số bằng 0, phải giữ cùng quy ước thư viện đánh giá đã dùng, không tự đổi để cải thiện điểm.
 \begin{align}
@@ -17,10 +17,23 @@ E2 khảo sát Gamma, DoG và cấu hình LBP quanh reference. Mỗi cấu hình
 
 E3 so full, no\_dog, no\_illumination và global\_lbp. Reference được tái sử dụng từ E2 theo artifact. Vì gamma=scale phụ thuộc phương sai đầu vào, khi thay biểu diễn thì kernel SVM hiệu dụng cũng thay đổi. Ablation là so sánh các pipeline hoàn chỉnh sau can thiệp, không phải kiểm nghiệm thuần một cơ chế độc lập trong mọi điều kiện.
 \section{Thiết kế E4}
-E4 dùng 350 ảnh phân tầng theo nhãn, cùng ảnh ở mọi mức. Hai model được đóng băng, không fit lại theo độ khó. Một nhánh chặn mean xám ở các cap 20, 15, 10, 5, 2, 0; nhánh khác che trái 0, 25, 50, 75, 90, 100\% chiều rộng. Ảnh gốc là tham chiếu riêng của nhánh dim, không gán cap giả cho ảnh gốc để vẽ đường.
+E4 lấy 350 ảnh phân tầng theo nhãn và giữ nguyên hai mô hình. Ở nhánh giảm sáng, cường độ ảnh được điều chỉnh để mức xám trung bình không vượt quá giới hạn đã chọn (20, 15, 10, 5, 2 hoặc 0). Nhánh che khuất phủ đen từ trái sang phải lần lượt 0, 25, 50, 75, 90 và 100\% chiều rộng. Mỗi kết quả được so với ảnh gốc của chính tập con này.
 
-Mean cap là biến đổi pixel có kiểm soát, không là đo lux. Black mask xóa nội dung đồng thời thêm biên cứng. Hai phép thử kiểm tra các failure mode khác nhau; không gộp chúng thành một thước đo chung tên ``ánh sáng thực''.
+Giảm sáng đồng đều giữ lại cấu trúc khuôn mặt cho đến khi lượng tử hóa làm mất chi tiết. Vùng che đen xóa hẳn một phần nội dung và tạo biên thẳng tại mép che. Vì thế hai phép thử có thể làm thay đổi đặc trưng theo những cách khác nhau.
+\section{Thiết kế E6 trên các cặp ảnh}
+E6 lấy 1.000 trong 7.178 ảnh kiểm thử theo tỷ lệ lớp, với hạt giống ngẫu nhiên 42. Mỗi ảnh mặt đã cắt được chuyển sang thang xám $128\times128$. Hai mô hình cố định cùng nhận bốn phiên bản của ảnh, tổng cộng 8.000 dự đoán. Phiên bản gốc giữ nguyên ánh sáng có sẵn trong ảnh. Ba phiên bản còn lại dùng các phép biến đổi sau:
+\begin{itemize}
+\item Giảm sáng đều: nhân toàn bộ mức xám với 0,5.
+\item Sáng bên: nhân mức xám với hệ số tăng tuyến tính từ 0,25 ở mép trái đến 1 ở mép phải.
+\item Ngược sáng mô phỏng: với tọa độ chuẩn hóa $u,v\in[-1,1]$, thay mức xám $I$ bằng $I[0{,}25+0{,}25(u^2+v^2)]+20$. Hệ số nhân nhỏ nhất ở giữa ảnh và tăng về các góc. Kết quả được giới hạn trong $[0,255]$.
+\end{itemize}
+Các phép biến đổi làm tròn kết quả về mức xám nguyên. Hình~\ref{fig:e6examples} cho thấy chúng tác động lên cùng một nội dung khuôn mặt như thế nào. Phép biến đổi thứ ba chỉ tái tạo một kiểu phân bố cường độ. Ảnh chụp ngược sáng còn phụ thuộc vào nền, độ phơi sáng và đáp ứng cảm biến.
+\begin{figure}[htbp]\centering\includegraphics[width=.91\textwidth,height=.54\textheight,keepaspectratio]{figures/e6_examples.png}\caption{Ảnh gốc và ba phép biến đổi mức xám trong E6, minh họa trên bảy lớp biểu cảm.}\label{fig:e6examples}\ReportNote{Nguồn: bộ ảnh minh họa cố định của E6.}\end{figure}
 \section{Lượt chọn model bổ sung}
 Trên tập 8.000/2.000, so ba preset LBP với $C=1,10,100$ và một HOG $C=10$, tổng mười cấu hình. Chỉ ứng viên LBP có Macro F1 cao hơn lbp\_C10 và Accuracy không thấp hơn mới đủ điều kiện; xếp theo F1, Accuracy và C nhỏ hơn. HOG là control, không tự động thay model ứng dụng bằng một loại đặc trưng khác.
 
 Protocol lưu seed, split và môi trường; cache có version/checksum. Resume giữ các fit hoàn tất, không lưu trạng thái bên trong một SVC.fit đang bị ngắt. Refit tùy chọn lưu artifact mới ở output riêng, không ghi đè models/fer.joblib. Báo cáo chỉ xác nhận kết quả đã có artifact, không mặc định refit đã được thực hiện.
+\section{Chấm điểm hệ thống trên ảnh thật}
+Ảnh được xoay theo EXIF trước khi thu nhỏ và chạy Haar. Cả hai model đóng băng dùng chung kết quả phát hiện. Khi Haar trả đúng một khung, hai bộ trích đặc trưng nhận cùng ROI. Khi Haar trả 0 hoặc nhiều khung, ảnh nhận trạng thái lỗi xử lý. Gọi $N$ là số ảnh duy nhất, $A$ là số ảnh có đúng một khung, $T$ là số nhãn đúng. Tỷ lệ chấp nhận là $A/N$, Accuracy toàn hệ thống là $T/N$ và Accuracy có điều kiện là $T/A$ khi $A>0$. Do đó $T/N=(A/N)(T/A)$.
+
+Đối với Macro F1 toàn hệ thống, mỗi lỗi xử lý làm tăng một false negative của lớp thật và không tạo false positive cho lớp biểu cảm nào. Khi chấm trên ROI được chấp nhận, tính lại các bộ đếm trên chính tập con ấy. Cả hai phép tính đều lấy trung bình bảy lớp và gán 0 khi chỉ số lớp không xác định. Công thức tích ở trên áp dụng cho Accuracy. Macro F1 phụ thuộc từng cặp precision và recall nên cần tính riêng cho hai phạm vi.

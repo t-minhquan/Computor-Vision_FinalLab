@@ -40,6 +40,8 @@ def test_report_manifest_and_selection():
 def test_no_donor_identity_or_fake_pdf_validation():
     text = '\n'.join(p.read_text(encoding='utf-8') for p in (REPORT/'sections').glob('*.tex'))
     assert 'Nhữ Phạm Quang Mạnh' not in text
-    assert 'Chưa xác nhận' in (REPORT/'config/metadata.tex').read_text(encoding='utf-8')
+    metadata = (REPORT/'config/metadata.tex').read_text(encoding='utf-8')
+    for command in ('TenTruong', 'TenVien', 'TenDeTai', 'TenNhom', 'DiaDiemThoiGian'):
+        assert re.search(r'\\newcommand\{\\' + command + r'\}\{[^{}\n]+\}', metadata), command
     if not (REPORT/'main.pdf').exists():
         assert not json.loads((REPORT/'BUILD_VALIDATION.json').read_text())['pdf_verified']

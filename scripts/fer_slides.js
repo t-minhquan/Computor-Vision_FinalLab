@@ -167,7 +167,7 @@ class SlidePresentation {
   }
 
   overview() {
-    this.openDialog('Mục lục · 25 trang chính + 4 phụ lục');
+    this.openDialog('Mục lục · 26 trang chính + 4 phụ lục');
     const grid = document.createElement('div'); grid.className = 'overview-grid';
     this.slides.forEach((slide, index) => {
       const button = document.createElement('button');

@@ -1,0 +1,8 @@
+{
+  "rows": 250,
+  "sha256": "16ef5520bf46d087c4adc88314fc746cc72d18f67e1b78fc7f8c36cf39190063",
+  "metrics": {
+    "accuracy": 0.548,
+    "macro_f1": 0.1986947063089195
+  }
+}
