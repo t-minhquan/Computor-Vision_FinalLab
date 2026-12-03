@@ -49,12 +49,31 @@ def test_deck_has_unique_ids_resolvable_navigation_and_embedded_images(deck):
         if "aria-labelledby" in attrs:
             assert all(key in ids for key in attrs["aria-labelledby"].split())
         for name in ("src", "href"):
-            assert not attrs.get(name, "").startswith(("http:", "https:", "//"))
+            target = attrs.get(name, "")
+            if name == "href" and target == "https://github.com/t-minhquan/Computor-Vision_FinalLab":
+                continue
+            assert not target.startswith(("http:", "https:", "//"))
         if tag == "img":
             assert attrs.get("alt")
             header, body = attrs["src"].split(",", 1)
             assert header.startswith("data:image/") and header.endswith(";base64")
             assert len(base64.b64decode(body, validate=True)) > 20
+
+
+def test_sources_survive_report_source_cleanup(deck):
+    built, tags = deck
+    sources = " ".join(s["source"] for s in built["slides"])
+    assert "report/" not in sources
+    assert "PDF_ALIGNMENT_AND_IMPROVEMENT.md" not in sources
+    assert "PIPELINE_ARCHITECTURE.md" not in sources
+    assert "DE_TAI_FACEID_EMOTION.md" not in sources
+    assert built["reviewed_dir"] == "experiments/results/20261203_real_photos_reviewed_roi"
+    for filename in ("reviewed_boxes.csv", "reviewed_predictions.csv"):
+        assert (ROOT / built["reviewed_dir"] / filename).is_file()
+    links = [attrs["href"] for _, attrs in tags if "href" in attrs]
+    assert "main.pdf" in links
+    assert (ROOT / "docs/main.pdf").is_file()
+    assert "https://github.com/t-minhquan/Computor-Vision_FinalLab" in links
 
 
 def test_model_scores_and_class_counts_match_original_evaluation_reports(deck):

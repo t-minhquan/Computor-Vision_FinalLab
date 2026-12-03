@@ -15,7 +15,7 @@ from src.pipeline import extract_features
 from src.preprocessing.face_crop import prepare_cropped_face
 
 RUN = ROOT / "experiments/results/20261202_real_photos_frozen_v2"
-EVIDENCE = ROOT / "report/evidence"
+EVIDENCE = ROOT / "experiments/results/20261203_real_photos_reviewed_roi"
 
 
 def read_rows(path):

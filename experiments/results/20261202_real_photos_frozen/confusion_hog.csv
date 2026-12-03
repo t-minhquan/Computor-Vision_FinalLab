@@ -1,8 +1,0 @@
-true_label,neutral,happiness,sadness,surprise,anger,disgust,fear,processing_error
-neutral,3,3,1,1,0,0,0,5
-happiness,2,3,0,0,0,0,0,9
-sadness,5,0,0,0,0,0,0,4
-surprise,1,0,0,7,1,0,0,8
-anger,4,0,1,0,1,0,0,7
-disgust,3,0,0,0,1,0,0,7
-fear,6,1,0,1,0,0,0,4

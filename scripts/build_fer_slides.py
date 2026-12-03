@@ -336,7 +336,7 @@ slides[0]['content'] = (
     + ''.join(f'<p><span>{student}</span><b>{name}</b></p>' for student, name in members)
     + '<p class="micro">TP. Hồ Chí Minh · 03/12/2026</p></div></div>'
 )
-slides[0]['source'] = 'Báo cáo FER Lab · report/main.pdf'
+slides[0]['source'] = 'Báo cáo FER Lab · docs/main.pdf'
 slides[KEYS.index('split')]['title'] = 'Validation để chọn tham số;<br>test đã dùng cho đánh giá bổ sung'
 NOTES['cover'] = (title, 'GVHD là TS. Võ Thượng Anh. Giới thiệu năm thành viên trước khi vào bài toán.', 'Bắt đầu từ ảnh chụp ở ba điều kiện sáng.')
 NOTES['split'] = ('Các lượt đo có phạm vi và mục đích riêng.', 'E6 dùng lại 1.000 ảnh từ tập test đã được quan sát. Lượt này khảo sát độ nhạy của hai mô hình cố định.', 'Theo dõi hai đường chuẩn bị ảnh.')
@@ -356,8 +356,9 @@ e6 = page('04 · E6 · ÁNH SÁNG TỔNG HỢP', 'HOG dẫn đầu khi sáng bê
     + table(['Điều kiện', 'HOG F1', 'LBP F1', 'Δ HOG (điểm %)', 'Δ LBP (điểm %)'], e6_table)
     + note('Sáng bên nhân cường độ với hệ số tăng từ 0,25 đến 1. Ngược sáng mô phỏng làm tối vùng giữa ảnh và cộng mức nền 20.')
     + '<p class="micro">Chênh lệch so với ảnh gốc của cùng mô hình. Mẫu có 15 ảnh Ghê tởm. Phép biến đổi mức xám cần được kiểm chứng thêm trên ảnh chụp.</p>',
-    '20261202_E6_subset1000/metrics.csv · protocol.json · report/main.pdf §7.5, §8.7')
-with (ROOT / 'report/evidence/reviewed_predictions.csv').open(encoding='utf-8-sig') as stream:
+    'experiments/results/20261202_E6_subset1000/metrics.csv · protocol.json')
+reviewed_dir = 'experiments/results/20261203_real_photos_reviewed_roi'
+with (ROOT / reviewed_dir / 'reviewed_predictions.csv').open(encoding='utf-8-sig') as stream:
     reviewed = list(csv.DictReader(stream))
 from sklearn.metrics import f1_score
 roi_table = []
@@ -373,7 +374,7 @@ roi = page('04 · VÙNG CẮT VÀ PHÂN LOẠI', 'Có đủ khuôn mặt trong �
     + '<div class="two"><p>Trong 22 ảnh Haar từ chối, mỗi mô hình đoán đúng thêm 4 ảnh khi có khung theo quan sát.</p>'
     '<p>Trên 67 ảnh còn lại, LBP giảm từ 27 xuống 17 ảnh đúng; HOG giảm từ 22 xuống 21.</p></div>'
     + note('Khung được cố định trước khi chạy mô hình và rà trực quan trên đủ 89 ảnh. Một lượt đánh dấu, chưa có người thứ hai đối chiếu. Thu vùng chữ nhật về ảnh vuông cũng thay đổi hình dạng.'),
-    'report/evidence/reviewed_boxes.csv · reviewed_predictions.csv · report/main.pdf §8.8.1')
+    f'{reviewed_dir}/reviewed_boxes.csv · reviewed_predictions.csv')
 for key, content, anchor in [('e6', e6, 'real-photos'), ('reviewed-roi', roi, 'demo')]:
     index = KEYS.index(anchor)
     content['key'] = key
@@ -394,6 +395,48 @@ slides[KEYS.index('conclusion')]['content'] = (
 NOTES['conclusion'] = ('Tổng hợp test gốc, biến đổi tổng hợp và ảnh chụp.', 'Kết quả phụ thuộc phép biến đổi và cách cắt. Hai mô hình chưa cho thấy ưu thế nhất quán trên các điều kiện.', 'Mở phụ lục khi cần công thức hoặc giao thức.')
 slides[KEYS.index('settings')]['content'] += '<p class="micro">E6 · 1.000 ảnh test, bốn điều kiện · Khung theo quan sát · Cùng 89 ảnh chụp, hai mô hình cố định.</p>'
 slides[KEYS.index('problem')]['content'] = slides[KEYS.index('problem')]['content'].replace('ở trang 24', f"ở trang {KEYS.index('real-photos')+1}")
+for slide_data in slides:
+    slide_data['source'] = slide_data['source'].replace(
+        'docs/PDF_ALIGNMENT_AND_IMPROVEMENT.md §2', 'src/emotion_recognition/svm_fer_classifier.py'
+    ).replace(
+        'docs/PDF_ALIGNMENT_AND_IMPROVEMENT.md', 'docs/main.pdf'
+    ).replace(
+        'PIPELINE_ARCHITECTURE.md §2.2', 'src/pipeline.py'
+    ).replace(
+        'PIPELINE_ARCHITECTURE.md §2.3', 'src/feature_extraction/lbp_descriptor.py'
+    ).replace(
+        'PIPELINE_ARCHITECTURE.md', 'src/pipeline.py'
+    )
+slides[KEYS.index('conclusion')]['source'] = (
+    'docs/main.pdf · experiments/results/20261202_E6_subset1000/metrics.csv · '
+    f'{reviewed_dir}/reviewed_predictions.csv'
+)
+slides[KEYS.index('lbp')]['source'] = 'src/feature_extraction/lbp_descriptor.py · Ví dụ số minh họa nguyên lý'
+slides[KEYS.index('svm')]['source'] = 'src/emotion_recognition/svm_fer_classifier.py · src/training/train.py'
+slides[KEYS.index('dog-contrast')]['source'] = (
+    'src/preprocessing/dog_filter.py · src/preprocessing/contrast_equalization.py · src/pipeline.py'
+)
+slides[KEYS.index('references')]['content'] = (
+    '<div class="split references"><div><h3>Tài liệu phương pháp</h3><ol>'
+    '<li><b>[1] Tan &amp; Triggs, 2010.</b> Enhanced local texture feature sets for face recognition under difficult lighting conditions. IEEE TIP, 19(6), 1635–1650. DOI: 10.1109/TIP.2010.2042645.</li>'
+    '<li><b>[2] Ahonen, Hadid &amp; Pietikainen, 2006.</b> Face description with local binary patterns: Application to face recognition. IEEE TPAMI, 28(12), 2037–2041. DOI: 10.1109/TPAMI.2006.244.</li>'
+    '<li><b>[3] Shan, Gong &amp; McOwan, 2009.</b> Facial expression recognition based on Local Binary Patterns: A comprehensive study. Image and Vision Computing, 27(6), 803–816. DOI: 10.1016/j.imavis.2008.08.005.</li>'
+    '</ol></div><div class="stack"><h3>Mã nguồn và báo cáo</h3>'
+    '<p><a href="https://github.com/t-minhquan/Computor-Vision_FinalLab" target="_blank" rel="noopener noreferrer">github.com/t-minhquan/<br>Computor-Vision_FinalLab</a></p>'
+    '<p><a href="main.pdf" target="_blank" rel="noopener">Báo cáo đầy đủ · docs/main.pdf</a></p>'
+    '<p><b>FER2013 và E1–E4:</b> tệp summary, metrics và dự đoán trong experiments/results/.</p>'
+    '<p><b>E6:</b> experiments/results/20261202_E6_subset1000/.</p>'
+    '<p><b>Ảnh chụp:</b> 20261202_real_photos_frozen_v2/ và 20261203_real_photos_reviewed_roi/ trong experiments/results/.</p>'
+    '</div></div>'
+)
+slides[KEYS.index('references')]['source'] = (
+    'docs/main.pdf · src/pipeline.py · experiments/results/'
+)
+NOTES['references'] = (
+    'Các đường dẫn thực nghiệm tính từ thư mục gốc của kho mã nguồn.',
+    'Báo cáo PDF và kho GitHub có liên kết để mở. Các số liệu và ảnh cần cho trình chiếu đã nhúng trong HTML.',
+    'Quay lại kết luận qua mục lục khi cần.'
+)
 assert len(slides) == 32 and set(NOTES) == set(KEYS)
 
 CSS = (ROOT / 'scripts/viewport-base.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'scripts/fer_slides.css').read_text(encoding='utf-8')
